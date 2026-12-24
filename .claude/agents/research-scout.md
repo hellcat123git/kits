@@ -1,0 +1,1 @@
+../../kits/research/agents/research-scout.md

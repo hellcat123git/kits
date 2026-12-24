@@ -1,0 +1,65 @@
+name: Monthly kit refresh
+# 1) check-drift.py compares pins.json with npm/PyPI/git (no LLM, no cost).
+# 2) Only if something drifted (or pins are stale), Claude reviews changelogs, updates pins/docs, runs tests
+#    and opens a PR. It never merges. A human reviews and merges, then tags the release.
+on:
+  schedule:
+    - cron: "23 5 1 * *"          # 05:23 UTC on the 1st of every month
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Run the Claude step even if nothing drifted"
+        type: boolean
+        default: false
+concurrency: { group: monthly-refresh, cancel-in-progress: false }
+permissions: { contents: read }
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      has_drift: ${{ steps.d.outputs.has_drift }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: d
+        run: python3 scripts/check-drift.py --out drift
+      - uses: actions/upload-artifact@v4
+        with: { name: drift, path: drift/ }
+      - run: cat drift/drift.md >> "$GITHUB_STEP_SUMMARY"
+
+  refresh:
+    needs: drift
+    if: needs.drift.outputs.has_drift == 'true' || inputs.force
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/download-artifact@v4
+        with: { name: drift, path: drift/ }
+      - uses: astral-sh/setup-uv@v5
+      - run: uv tool install --python 3.13 'skillspector==2.14.0'
+      - uses: anthropics/claude-code-action@v1
+        with:
+          # One of these secrets is required (Settings → Secrets → Actions):
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Optional: a fine-grained PAT so CI runs on the PR (PRs made with GITHUB_TOKEN don't trigger workflows).
+          github_token: ${{ secrets.KITS_BOT_TOKEN || github.token }}
+          branch_prefix: "claude/refresh-"
+          prompt: |
+            /refresh-kits
+            Drift report: drift/drift.md (Claude Code changelog slice, if any: drift/claude-code-changelog.md).
+            Today: ${{ github.run_started_at }}.
+          claude_args: |
+            --model sonnet
+            --max-turns 40
+            --permission-mode acceptEdits
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,Bash(git:*),Bash(gh pr create:*),Bash(gh pr view:*),Bash(python3 scripts/*),Bash(bash tests/*),Bash(skillspector scan:*),Bash(jq:*),Bash(curl -s https://registry.npmjs.org/*),Bash(curl -s https://pypi.org/*),Bash(curl -s https://raw.githubusercontent.com/*)"
+            --disallowedTools "Bash(gh pr merge:*),Bash(rm -rf:*),Bash(git push --force:*)"

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kits": [
+    {
+      "name": "research",
+      "type": "local",
+      "path": "research",
+      "summary": "Research what already exists (repos, starter kits, tools, MCP servers, videos, community) before building; cited report.",
+      "use_when": ["before building something new", "what exists for X", "find/compare repos, tools, starter kits"],
+      "status": "stable"
+    },
+    {
+      "name": "hackathon",
+      "type": "external",
+      "title": "Hackathon kit",
+      "repo": "hellcat123git/hackathon-kit",
+      "ref": "main",
+      "sha": "8d3f74bffd1602f2873ea7d7e5bd081efc1a9e41",
+      "entry": "BOOTSTRAP.md",
+      "summary": "Team hackathon setup for Claude Code: roles per team size, lanes, API contract, model-routed subagents, safety hooks, demo/pitch/submit.",
+      "use_when": ["hackathon or game jam", "ship a demo fast as a team or solo"],
+      "status": "stable"
+    }
+  ]
+}

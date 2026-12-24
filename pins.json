@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "checked_at": "2026-12-24",
+  "checked_against": {
+    "claude-code": "2.1.357",
+    "codex": "0.180.0"
+  },
+  "pins": [
+    { "id": "claude-code", "type": "npm", "name": "@anthropic-ai/claude-code", "version": "2.1.357", "role": "baseline",
+      "changelog": "https://raw.githubusercontent.com/anthropics/claude-code/HEAD/CHANGELOG.md",
+      "why": "The kits' file formats (skills, agents, hooks, settings, .mcp.json) are checked against this version." },
+    { "id": "codex", "type": "npm", "name": "@openai/codex", "version": "0.180.0", "role": "baseline",
+      "why": "Codex support (experimental): AGENTS.md, .agents/skills." },
+    { "id": "hackathon-kit", "type": "github-branch", "repo": "hellcat123git/hackathon-kit", "ref": "main",
+      "sha": "8d3f74bffd1602f2873ea7d7e5bd081efc1a9e41", "used_in": ["kits/index.json"], "scan": true,
+      "why": "External hackathon kit; bump the sha in kits/index.json together with this pin." },
+    { "id": "claude-code-action", "type": "github-tag", "repo": "anthropics/claude-code-action", "version": "v1.0.298",
+      "used_in": [".github/workflows/monthly-refresh.yml"], "why": "Runs the monthly refresh (workflow uses the floating v1 major)." },
+    { "id": "skillspector", "type": "pypi", "name": "skillspector", "version": "2.14.0",
+      "used_in": [".github/workflows/monthly-refresh.yml", "kits/research/kit.json"], "why": "Static scanner for third-party skills." },
+    { "id": "yt-dlp", "type": "pypi", "name": "yt-dlp", "version": "2026.12.12", "role": "watch",
+      "why": "Optional research tool; YouTube changes often break older versions." },
+    { "id": "ponytail", "type": "github-tag", "repo": "DietrichGebert/ponytail", "version": "v5.4.0", "role": "watch",
+      "why": "Third-party plugin used by the hackathon kit." },
+    { "id": "superpowers", "type": "github-tag", "repo": "obra/superpowers", "version": "v7.1.0", "role": "watch",
+      "why": "Third-party plugin used by the hackathon kit." },
+    { "id": "impeccable", "type": "github-tag", "repo": "pbakaus/impeccable", "version": "skill-v4.13.20", "role": "watch",
+      "why": "Third-party design skill used by the hackathon kit." },
+    { "id": "anthropics-skills", "type": "github-branch", "repo": "anthropics/skills", "ref": "main",
+      "sha": "719bc4d770751e89b8937629f83a2f87bcdef070", "role": "watch", "why": "Official skills and skill-authoring guidance." },
+    { "id": "deepwiki-mcp", "type": "url", "url": "https://mcp.deepwiki.com/mcp", "used_in": ["kits/research/kit.json"] },
+    { "id": "exa-mcp", "type": "url", "url": "https://mcp.exa.ai/mcp", "used_in": ["kits/research/kit.json"] }
+  ]
+}

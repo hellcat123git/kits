@@ -1,0 +1,704 @@
+#!/usr/bin/env python3
+"""kits: install and update scenario kits for AI coding agents. Python 3.8+ stdlib only.
+
+Run it from a checkout of the kits repo; it installs INTO a target project (default: current dir).
+
+  kits list                              kits available in this checkout
+  kits show KIT                          manifest summary (skills, agents, tools, keys, hosts)
+  kits plan KIT... [opts]                dry run: what install would write
+  kits install KIT... [opts] [--yes]     install into the target project
+  kits doctor KIT...                     check required/optional CLI tools and keys
+  kits status [--target DIR]             installed kits; files edited locally or missing
+  kits check [--target DIR]              is a newer kits release available? (exit 10 = yes)
+  kits sync [--target DIR] [--dry-run] [--yes] [--merge]   update installed kits, keeping local edits
+  kits uninstall KIT [--target DIR] [--yes]
+
+Options: --target DIR, --harness claude|codex|both (default claude), --with-mcp, --no-hook,
+         --force (overwrite files you did not install with kits), --commit (git commit the result).
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent          # kits checkout
+KITS_DIR = ROOT / "kits"
+INDEX = KITS_DIR / "index.json"
+LOCK_NAME = "kits.lock"
+DEFAULT_REPO = "https://github.com/hellcat123git/kits"
+BEGIN = "<!-- kits:begin {name} -->"
+END = "<!-- kits:end {name} -->"
+HOOK_CMD = '"$CLAUDE_PROJECT_DIR"/.kits/check-update.sh'
+
+
+# ---------------------------------------------------------------- helpers
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def fhash(p: Path):
+    return sha256(p.read_bytes()) if p.is_file() else None
+
+
+def say(msg=""):
+    print(msg, flush=True)
+
+
+def die(msg, code=1):
+    print(f"kits: {msg}", file=sys.stderr)
+    sys.exit(code)
+
+
+def load_json(p: Path, default=None):
+    if not p.exists():
+        return default
+    try:
+        return json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        die(f"{p} is not valid JSON: {e}")
+
+
+def write_json(p: Path, data):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(p.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, indent=2) + "\n")
+    tmp.replace(p)
+
+
+def git(*args, cwd=None, check=False):
+    try:
+        r = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if check and r.returncode != 0:
+        die(f"git {' '.join(args)} failed: {r.stderr.strip()}")
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
+def source_version():
+    v = (ROOT / "VERSION").read_text().strip() if (ROOT / "VERSION").exists() else "0.0.0"
+    return v, git("rev-parse", "HEAD", cwd=ROOT) or "unknown"
+
+
+def index():
+    data = load_json(INDEX)
+    if not data:
+        die(f"missing {INDEX}")
+    return {k["name"]: k for k in data["kits"]}
+
+
+def manifest(name):
+    idx = index()
+    if name not in idx:
+        die(f"unknown kit '{name}'. Available: {', '.join(sorted(idx))}")
+    entry = idx[name]
+    if entry.get("type") == "external":
+        return entry
+    m = load_json(KITS_DIR / entry["path"] / "kit.json")
+    m["_dir"] = KITS_DIR / entry["path"]
+    m["type"] = "local"
+    return m
+
+
+def ver_key(v):
+    return [int(x) for x in re.findall(r"\d+", v)] or [0]
+
+
+# ---------------------------------------------------------------- planning
+class Action:
+    """One planned change. kind: file | block | json | gitignore | external"""
+
+    def __init__(self, kind, dest, **kw):
+        self.kind, self.dest, self.kw = kind, dest, kw
+        self.status = ""
+
+    def __repr__(self):
+        return f"{self.kind}:{self.dest}"
+
+
+def kit_files(m, harness):
+    """(relative dest path, source Path) for every file a local kit installs."""
+    out = []
+    d = m["_dir"]
+    skill_roots = {"claude": [".claude/skills"], "codex": [".agents/skills"],
+                   "both": [".claude/skills", ".agents/skills"]}[harness]
+    for s in m.get("skills", []):
+        src = d / "skills" / s
+        if not src.is_dir():
+            die(f"kit {m['name']}: missing skill folder {src}")
+        for f in sorted(src.rglob("*")):
+            if f.is_file():
+                for r in skill_roots:
+                    out.append((f"{r}/{s}/{f.relative_to(src).as_posix()}", f))
+    if harness in ("claude", "both"):
+        for a in m.get("agents", []):
+            out.append((f".claude/agents/{a}.md", d / "agents" / f"{a}.md"))
+    return out
+
+
+def plan_kit(name, target: Path, harness, with_mcp, hook, lock, force):
+    m = manifest(name)
+    acts = []
+    if m["type"] == "external":
+        acts.append(Action("external", m["repo"], kit=m))
+        return m, acts
+    owned = lock.get("kits", {}).get(name, {}).get("files", {})
+    for rel, src in kit_files(m, harness):
+        dst = target / rel
+        new = fhash(src)
+        cur = fhash(dst)
+        a = Action("file", rel, src=src, sha=new)
+        if cur is None:
+            a.status = "create"
+        elif cur == new:
+            a.status = "same"
+        elif rel in owned and owned[rel]["sha256"] == cur:
+            a.status = "update"
+        elif force:
+            a.status = "overwrite"
+        else:
+            a.status = "skip-exists"
+        acts.append(a)
+    if m.get("instructions"):
+        text = (m["_dir"] / m["instructions"]).read_text().strip()
+        acts.append(Action("block", "AGENTS.md", name=f"kit:{name}", text=text))
+    if harness in ("claude", "both"):
+        acts.append(Action("block", "CLAUDE.md", name="agents-import", text="@AGENTS.md"))
+    if with_mcp and m.get("mcp", {}).get("servers"):
+        if harness in ("claude", "both"):
+            acts.append(Action("json", ".mcp.json", path=["mcpServers"], value=m["mcp"]["servers"]))
+        if harness in ("codex", "both"):
+            acts.append(Action("note", ".codex/config.toml", text=codex_mcp_toml(m["mcp"]["servers"])))
+    if m.get("gitignore"):
+        acts.append(Action("gitignore", ".gitignore", lines=m["gitignore"]))
+    if hook and harness in ("claude", "both"):
+        src = ROOT / "scripts" / "check-update.sh"
+        a = Action("file", ".kits/check-update.sh", src=src, sha=fhash(src), mode=0o755, shared=True)
+        cur = fhash(target / ".kits/check-update.sh")
+        a.status = "create" if cur is None else ("same" if cur == a.kw["sha"] else "update")
+        acts.append(a)
+        acts.append(Action("hook", ".claude/settings.json"))
+    return m, acts
+
+
+def codex_mcp_toml(servers):
+    lines = ["# Add to .codex/config.toml (Codex support is experimental; verify against Codex docs)"]
+    for n, s in servers.items():
+        lines += [f"[mcp_servers.{n}]", f'url = "{s["url"]}"', ""]
+    return "\n".join(lines)
+
+
+def describe(acts):
+    for a in acts:
+        if a.kind == "file":
+            say(f"  {a.status:<12} {a.dest}")
+        elif a.kind == "block":
+            say(f"  {'block':<12} {a.dest}  (managed section '{a.kw['name']}')")
+        elif a.kind == "json":
+            say(f"  {'merge':<12} {a.dest}  mcpServers: {', '.join(a.kw['value'])}")
+        elif a.kind == "gitignore":
+            say(f"  {'append':<12} .gitignore  {' '.join(a.kw['lines'])}")
+        elif a.kind == "hook":
+            say(f"  {'hook':<12} .claude/settings.json  SessionStart → .kits/check-update.sh (daily update check)")
+        elif a.kind == "note":
+            say(f"  {'manual':<12} {a.dest}:\n" + "\n".join("      " + l for l in a.kw["text"].splitlines()))
+        elif a.kind == "external":
+            k = a.kw["kit"]
+            say(f"  {'external':<12} {k['repo']} @ {k['sha'][:12]} → then follow its {k.get('entry', 'README.md')}")
+
+
+# ---------------------------------------------------------------- applying
+def set_block(path: Path, name, text, header=None):
+    """Insert or replace a managed block. Returns sha256 of the block body."""
+    b, e = BEGIN.format(name=name), END.format(name=name)
+    body = f"{b}\n{text.strip()}\n{e}"
+    cur = path.read_text() if path.exists() else (header or "")
+    pat = re.compile(re.escape(b) + r".*?" + re.escape(e), re.S)
+    if pat.search(cur):
+        new = pat.sub(lambda _: body, cur, count=1)
+    else:
+        sep = "" if not cur or cur.endswith("\n\n") else ("\n" if cur.endswith("\n") else "\n\n")
+        new = f"{cur}{sep}{body}\n"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(new)
+    return sha256(text.strip().encode())
+
+
+def get_block(path: Path, name):
+    if not path.exists():
+        return None
+    b, e = BEGIN.format(name=name), END.format(name=name)
+    m = re.search(re.escape(b) + r"\n(.*?)\n" + re.escape(e), path.read_text(), re.S)
+    return m.group(1) if m else None
+
+
+def remove_block(path: Path, name):
+    if not path.exists():
+        return
+    b, e = BEGIN.format(name=name), END.format(name=name)
+    txt = re.sub(r"\n?" + re.escape(b) + r".*?" + re.escape(e) + r"\n?", "\n", path.read_text(), flags=re.S)
+    path.write_text(txt.strip() + "\n" if txt.strip() else "")
+
+
+AGENTS_HEADER = "# AGENTS.md\n\nInstructions for AI coding agents working in this repo.\n\n"
+
+
+def apply(m, acts, target: Path, lock, harness):
+    name = m["name"]
+    if m["type"] == "external":
+        return apply_external(m, target, lock)
+    entry = lock.setdefault("kits", {}).setdefault(name, {})
+    files = entry.setdefault("files", {})
+    blocks = entry.setdefault("blocks", {})
+    for a in acts:
+        dst = target / a.dest
+        if a.kind == "file":
+            if a.status in ("create", "update", "overwrite"):
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(a.kw["src"], dst)
+                if a.kw.get("mode") or os.access(a.kw["src"], os.X_OK):
+                    dst.chmod(a.kw.get("mode", 0o755))
+            if a.status != "skip-exists":
+                (lock.setdefault("shared", {}) if a.kw.get("shared") else files)[a.dest] = {"sha256": a.kw["sha"]}
+        elif a.kind == "block":
+            hdr = AGENTS_HEADER if a.dest == "AGENTS.md" else None
+            h = set_block(dst, a.kw["name"], a.kw["text"], header=hdr)
+            if a.kw["name"] == "agents-import":
+                lock.setdefault("shared", {})["CLAUDE.md#agents-import"] = {"sha256": h}
+            else:
+                blocks[a.dest] = {"id": a.kw["name"], "sha256": h}
+        elif a.kind == "json":
+            data = load_json(dst, {})
+            node = data
+            for k in a.kw["path"]:
+                node = node.setdefault(k, {})
+            node.update(a.kw["value"])
+            write_json(dst, data)
+            entry["mcp"] = sorted(a.kw["value"])
+        elif a.kind == "gitignore":
+            cur = dst.read_text() if dst.exists() else ""
+            missing = [l for l in a.kw["lines"] if l not in cur.splitlines()]
+            if missing:
+                dst.write_text(cur + ("" if cur.endswith("\n") or not cur else "\n") + "\n".join(missing) + "\n")
+        elif a.kind == "hook":
+            add_hook(dst)
+            lock.setdefault("shared", {})["hook"] = {"event": "SessionStart", "command": HOOK_CMD}
+    v, c = source_version()
+    entry.update({"version": m["version"], "commit": c, "harness": harness,
+                  "source": {"type": "kits-repo", "path": f"kits/{name}"},
+                  "installed_at": time.strftime("%Y-%m-%d")})
+
+
+def apply_external(m, target, lock):
+    cache = Path(os.environ.get("KITS_CACHE", Path.home() / ".cache" / "kits")) / "external" / f"{m['name']}-{m['sha'][:12]}"
+    if not (cache / ".git").exists():
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        say(f"  cloning {m['repo']} …")
+        git("clone", "-q", f"https://github.com/{m['repo']}", str(cache), check=True)
+    git("-C", str(cache), "fetch", "-q", "origin", m["sha"])
+    git("-C", str(cache), "checkout", "-q", m["sha"], check=True)
+    lock.setdefault("kits", {})[m["name"]] = {
+        "version": m["sha"][:7], "commit": m["sha"], "installed_at": time.strftime("%Y-%m-%d"),
+        "source": {"type": "external", "repo": m["repo"], "entry": m.get("entry", "README.md")},
+        "files": {}, "blocks": {}}
+    say(f"\n  {m['title']} is checked out at:\n    {cache}\n"
+        f"  NEXT: read {cache / m.get('entry', 'README.md')} and follow it to finish setup in {target}.")
+
+
+def add_hook(settings: Path):
+    data = load_json(settings, {})
+    ss = data.setdefault("hooks", {}).setdefault("SessionStart", [])
+    for grp in ss:
+        for h in grp.get("hooks", []):
+            if ".kits/check-update.sh" in h.get("command", ""):
+                return
+    ss.append({"matcher": "startup", "hooks": [{"type": "command", "command": HOOK_CMD, "timeout": 10}]})
+    write_json(settings, data)
+
+
+def remove_hook(settings: Path):
+    data = load_json(settings, None)
+    if not data:
+        return
+    ss = data.get("hooks", {}).get("SessionStart", [])
+    keep = []
+    for grp in ss:
+        grp["hooks"] = [h for h in grp.get("hooks", []) if ".kits/check-update.sh" not in h.get("command", "")]
+        if grp["hooks"]:
+            keep.append(grp)
+    if keep:
+        data["hooks"]["SessionStart"] = keep
+    else:
+        data.get("hooks", {}).pop("SessionStart", None)
+        if not data.get("hooks"):
+            data.pop("hooks", None)
+    write_json(settings, data)
+
+
+def new_lock():
+    v, c = source_version()
+    return {"schema": 1, "kits_repo": os.environ.get("KITS_REPO", DEFAULT_REPO),
+            "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "kits": {}}
+
+
+def finish(target, lock, commit_msg, do_commit):
+    lock["generated_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    v, _ = source_version()
+    lock["source_version"] = v
+    write_json(target / LOCK_NAME, lock)
+    if do_commit and git("rev-parse", "--git-dir", cwd=target) is not None:
+        git("add", "-A", cwd=target)
+        git("commit", "-q", "-m", commit_msg, cwd=target)
+        say(f"committed: {commit_msg}")
+
+
+def confirm(yes, prompt="Proceed?"):
+    if yes:
+        return True
+    if not sys.stdin.isatty():
+        die("not a terminal: re-run with --yes after reviewing the plan (kits plan …)")
+    return input(f"{prompt} [y/N] ").strip().lower() in ("y", "yes")
+
+
+# ---------------------------------------------------------------- commands
+def cmd_list(_):
+    for k in index().values():
+        tag = "external" if k.get("type") == "external" else "local"
+        say(f"{k['name']:<12} {tag:<9} {k['summary']}")
+        say(f"{'':<22}use when: {'; '.join(k.get('use_when', []))}")
+
+
+def cmd_show(a):
+    m = manifest(a.kit)
+    if m["type"] == "external":
+        say(json.dumps({k: v for k, v in m.items() if not k.startswith('_')}, indent=2))
+        return
+    say(f"{m['title']} ({m['name']} {m['version']})\n{m['summary']}\n")
+    say(f"skills : {', '.join(m.get('skills', []))}\nagents : {', '.join(m.get('agents', []))}")
+    say(f"mcp    : {', '.join(m.get('mcp', {}).get('servers', {})) or '-'} (optional: --with-mcp)")
+    say("tools  : " + ", ".join(f"{t['name']}{'' if t.get('required') else '?'}" for t in m.get("tools", [])))
+    say("keys   : " + (", ".join(f"{k['env']} (optional)" for k in m.get("keys", [])) or "-"))
+    say("hosts  : " + ", ".join(m.get("hosts", [])))
+    say("harness: " + ", ".join(f"{h}={s}" for h, s in m.get("harnesses", {}).items()))
+
+
+def target_of(a):
+    t = Path(a.target).resolve()
+    if not t.is_dir():
+        die(f"target is not a directory: {t}")
+    if t == ROOT:
+        die("target is the kits checkout itself; pass --target <your project>")
+    return t
+
+
+def do_plan(a, apply_it):
+    target = target_of(a)
+    lock = load_json(target / LOCK_NAME, None) or new_lock()
+    plans = []
+    for k in a.kits:
+        m, acts = plan_kit(k, target, a.harness, a.with_mcp, not a.no_hook, lock, a.force)
+        plans.append((m, acts))
+        say(f"\n{m.get('title', k)} → {target}  (harness: {a.harness})")
+        describe(acts)
+    skipped = [x for _, acts in plans for x in acts if x.status == "skip-exists"]
+    if skipped:
+        say(f"\n  {len(skipped)} file(s) already exist with different content and will be left alone "
+            f"(use --force to overwrite).")
+    for m, _ in plans:
+        if m["type"] == "local":
+            doctor(m, quiet=True)
+    if not apply_it:
+        say("\nDry run only. Install with: kits install " + " ".join(a.kits) + f" --target {a.target}"
+            + (" --with-mcp" if a.with_mcp else "") + ("" if a.harness == "claude" else f" --harness {a.harness}"))
+        return
+    if not confirm(a.yes):
+        die("cancelled", 0)
+    for m, acts in plans:
+        apply(m, acts, target, lock, a.harness)
+    finish(target, lock, f"chore(kits): install {' '.join(a.kits)}", a.commit)
+    say("\nDone. Restart your agent session in the project so new skills, agents and hooks load.")
+    if a.with_mcp:
+        say("Claude Code asks you to approve project MCP servers on first start (or run /mcp).")
+
+
+def doctor(m, quiet=False):
+    missing_req, missing_opt = [], []
+    for t in m.get("tools", []):
+        ok = shutil.which(t["check"].split()[0]) is not None
+        if not ok:
+            (missing_req if t.get("required") else missing_opt).append(t)
+        elif not quiet:
+            say(f"  ok        {t['name']}")
+    for t in missing_req:
+        say(f"  MISSING   {t['name']} (required)  install: {fmt_install(t)}")
+    for t in missing_opt:
+        say(f"  optional  {t['name']}: {t.get('why', '')}  install: {fmt_install(t)}")
+    if not quiet:
+        for k in m.get("keys", []):
+            say(f"  {'set' if os.environ.get(k['env']) else 'unset':<9} {k['env']} (optional): {k['why']}")
+    return not missing_req
+
+
+def fmt_install(t):
+    return " | ".join(f"{k}: {v}" for k, v in t.get("install", {}).items()) or "see docs"
+
+
+def cmd_doctor(a):
+    ok = True
+    for k in a.kits:
+        m = manifest(k)
+        if m["type"] == "external":
+            say(f"{k}: external kit; run its own setup checks")
+            continue
+        say(f"{m['title']}:")
+        ok &= doctor(m)
+    sys.exit(0 if ok else 1)
+
+
+def cmd_status(a):
+    target = target_of(a)
+    lock = load_json(target / LOCK_NAME)
+    if not lock:
+        die(f"no {LOCK_NAME} in {target}", 0)
+    for name, e in lock.get("kits", {}).items():
+        say(f"{name} {e.get('version')} ({e.get('source', {}).get('type')}, installed {e.get('installed_at')})")
+        for rel, info in e.get("files", {}).items():
+            h = fhash(target / rel)
+            st = "missing" if h is None else ("ok" if h == info["sha256"] else "modified")
+            if st != "ok" or a.verbose:
+                say(f"  {st:<9} {rel}")
+        for dest, b in e.get("blocks", {}).items():
+            body = get_block(target / dest, b["id"])
+            st = "missing" if body is None else ("ok" if sha256(body.strip().encode()) == b["sha256"] else "modified")
+            if st != "ok" or a.verbose:
+                say(f"  {st:<9} {dest} [{b['id']}]")
+
+
+def latest_remote_tag(repo):
+    out = git("ls-remote", "--tags", "--refs", repo)
+    if not out:
+        return None
+    tags = [l.split("refs/tags/")[1] for l in out.splitlines() if "refs/tags/v" in l]
+    return max(tags, key=ver_key) if tags else None
+
+
+def cmd_check(a):
+    target = target_of(a)
+    lock = load_json(target / LOCK_NAME)
+    if not lock:
+        die(f"no {LOCK_NAME} in {target}", 0)
+    have = lock.get("source_version", "0")
+    local, _ = source_version()
+    remote = None if a.offline else latest_remote_tag(lock.get("kits_repo", DEFAULT_REPO))
+    newest = max([x for x in (local, (remote or "").lstrip("v")) if x], key=ver_key)
+    say(f"installed: {have}   this checkout: {local}   latest release: {remote or 'unknown'}")
+    if ver_key(newest) > ver_key(have):
+        say(f"update available → {newest}. Run: kits sync --target {a.target} --dry-run")
+        sys.exit(10)
+    say("up to date")
+
+
+def cmd_sync(a):
+    target = target_of(a)
+    lock = load_json(target / LOCK_NAME)
+    if not lock:
+        die(f"no {LOCK_NAME} in {target}")
+    report = []
+    pending = []   # (callable) applied after confirmation
+    for name, e in list(lock.get("kits", {}).items()):
+        if e.get("source", {}).get("type") == "external":
+            m = manifest(name)
+            if m["sha"] != e["commit"]:
+                report.append(f"{name}: external kit pinned {e['commit'][:12]} → {m['sha'][:12]} (re-run its setup after)")
+                pending.append(lambda m=m: apply_external(m, target, lock))
+            continue
+        m = manifest(name)
+        old_files = e.get("files", {})
+        new_files = dict(kit_files(m, e.get("harness", "claude")))
+        for rel, src in new_files.items():
+            dst, h_new = target / rel, fhash(src)
+            h_old = old_files.get(rel, {}).get("sha256")
+            h_disk = fhash(dst)
+            if h_disk is None:
+                st = "create"
+            elif h_disk == h_new:
+                st = "current"
+            elif h_old is not None and h_disk == h_old:
+                st = "update"
+            elif h_old is not None and h_new == h_old:
+                st = "keep-local"      # only the user changed it
+            else:
+                st = "conflict"
+            if st != "current":
+                report.append(f"{name}: {st:<10} {rel}")
+            pending.append(lambda st=st, rel=rel, src=src, dst=dst, h_new=h_new, e=e, h_old=h_old:
+                           sync_file(st, rel, src, dst, h_new, e, h_old, a.merge))
+        for rel in set(old_files) - set(new_files):
+            dst = target / rel
+            st = "remove" if fhash(dst) == old_files[rel]["sha256"] else "orphan"
+            report.append(f"{name}: {st:<10} {rel}")
+            pending.append(lambda st=st, rel=rel, dst=dst, e=e: drop_file(st, rel, dst, e))
+        if m.get("instructions"):
+            text = (m["_dir"] / m["instructions"]).read_text().strip()
+            b = e.get("blocks", {}).get("AGENTS.md")
+            body = get_block(target / "AGENTS.md", f"kit:{name}")
+            if body is None or sha256(body.strip().encode()) != sha256(text.encode()):
+                edited = b and body is not None and sha256(body.strip().encode()) != b["sha256"]
+                report.append(f"{name}: {'conflict' if edited else 'update':<10} AGENTS.md [kit:{name}]")
+                if not edited:
+                    pending.append(lambda text=text, name=name, e=e: e.setdefault("blocks", {}).update(
+                        {"AGENTS.md": {"id": f"kit:{name}", "sha256": set_block(target / "AGENTS.md", f"kit:{name}", text, AGENTS_HEADER)}}))
+        pending.append(lambda m=m, e=e: e.update({"version": m["version"], "commit": source_version()[1]}))
+    sh = lock.get("shared", {}).get(".kits/check-update.sh")
+    if sh:
+        src = ROOT / "scripts" / "check-update.sh"
+        if fhash(target / ".kits/check-update.sh") == sh["sha256"] and fhash(src) != sh["sha256"]:
+            report.append("shared: update     .kits/check-update.sh")
+            pending.append(lambda: (shutil.copyfile(src, target / ".kits/check-update.sh"),
+                                    (target / ".kits/check-update.sh").chmod(0o755),
+                                    lock["shared"].update({".kits/check-update.sh": {"sha256": fhash(src)}})))
+    v, _ = source_version()
+    say(f"kits sync: {lock.get('source_version', '?')} → {v}")
+    for r in report or ["everything is current"]:
+        say("  " + r)
+    if a.dry_run:
+        return
+    if report and not confirm(a.yes):
+        die("cancelled", 0)
+    for p in pending:
+        p()
+    finish(target, lock, f"chore(kits): sync to {v}", a.commit)
+    if any("conflict" in r for r in report):
+        say("Conflicts: your edited files were kept; the new versions are next to them as *.kits-new"
+            + (" (or merged with conflict markers)" if a.merge else "") + ". Review, then delete the .kits-new files.")
+
+
+def sync_file(st, rel, src, dst, h_new, e, h_old, merge):
+    files = e.setdefault("files", {})
+    if st in ("create", "update"):
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dst)
+        if os.access(src, os.X_OK):
+            dst.chmod(0o755)
+        files[rel] = {"sha256": h_new}
+    elif st == "current":
+        files[rel] = {"sha256": h_new}
+    elif st == "conflict":
+        newp = dst.with_name(dst.name + ".kits-new")
+        shutil.copyfile(src, newp)
+        base = base_content(e, rel)
+        if merge and base is not None:
+            bp = dst.with_name(dst.name + ".kits-base")
+            bp.write_bytes(base)
+            subprocess.run(["git", "merge-file", str(dst), str(bp), str(newp)], capture_output=True)
+            bp.unlink()
+        files[rel] = {"sha256": h_new}   # next sync compares against the new upstream version
+    # keep-local: lock keeps old hash so a future upstream change is detected
+
+
+def base_content(e, rel):
+    """Old upstream file content at the locked commit (for 3-way merge), if the checkout has it."""
+    c = e.get("commit")
+    if not c:
+        return None
+    m = re.match(r"\.(claude|agents)/skills/([^/]+)/(.*)", rel)
+    if m:
+        path = f"kits/{e['source']['path'].split('/')[-1]}/skills/{m.group(2)}/{m.group(3)}"
+    elif rel.startswith(".claude/agents/"):
+        path = f"{e['source']['path']}/agents/{rel.split('/')[-1]}"
+    else:
+        return None
+    try:
+        return subprocess.run(["git", "-C", str(ROOT), "show", f"{c}:{path}"], capture_output=True, check=True).stdout
+    except (subprocess.CalledProcessError, OSError):
+        return None
+
+
+def drop_file(st, rel, dst, e):
+    if st == "remove" and dst.exists():
+        dst.unlink()
+    e.get("files", {}).pop(rel, None)
+
+
+def cmd_uninstall(a):
+    target = target_of(a)
+    lock = load_json(target / LOCK_NAME)
+    if not lock or a.kit not in lock.get("kits", {}):
+        die(f"{a.kit} is not installed in {target}")
+    e = lock["kits"][a.kit]
+    edited = [r for r, i in e.get("files", {}).items() if (target / r).exists() and fhash(target / r) != i["sha256"]]
+    say(f"Uninstall {a.kit}: remove {len(e.get('files', {})) - len(edited)} file(s), keep {len(edited)} edited file(s), remove managed sections.")
+    for r in edited:
+        say(f"  keep (edited) {r}")
+    if not confirm(a.yes):
+        die("cancelled", 0)
+    for r, i in e.get("files", {}).items():
+        p = target / r
+        if p.exists() and fhash(p) == i["sha256"]:
+            p.unlink()
+            for parent in p.parents:
+                if parent == target or any(parent.iterdir()):
+                    break
+                parent.rmdir()
+    for dest, b in e.get("blocks", {}).items():
+        remove_block(target / dest, b["id"])
+    if e.get("mcp"):
+        mj = load_json(target / ".mcp.json", {})
+        for s in e["mcp"]:
+            mj.get("mcpServers", {}).pop(s, None)
+        write_json(target / ".mcp.json", mj)
+    del lock["kits"][a.kit]
+    if not lock["kits"]:
+        remove_hook(target / ".claude/settings.json")
+        remove_block(target / "CLAUDE.md", "agents-import")
+        hk = target / ".kits/check-update.sh"
+        if hk.exists():
+            hk.unlink()
+        (target / LOCK_NAME).unlink()
+        say("Removed the last kit; kits.lock and the update hook are gone.")
+        return
+    finish(target, lock, f"chore(kits): uninstall {a.kit}", a.commit)
+
+
+def main():
+    p = argparse.ArgumentParser(prog="kits", description=__doc__.split("\n")[0],
+                                formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
+    sp = p.add_subparsers(dest="cmd", required=True)
+
+    def common(x, kits=True):
+        if kits:
+            x.add_argument("kits", nargs="+")
+        x.add_argument("--target", default=".")
+        x.add_argument("--harness", choices=["claude", "codex", "both"], default="claude")
+        x.add_argument("--with-mcp", action="store_true")
+        x.add_argument("--no-hook", action="store_true")
+        x.add_argument("--force", action="store_true")
+        x.add_argument("--yes", "-y", action="store_true")
+        x.add_argument("--commit", action="store_true")
+
+    sp.add_parser("list")
+    s = sp.add_parser("show"); s.add_argument("kit")
+    common(sp.add_parser("plan"))
+    common(sp.add_parser("install"))
+    s = sp.add_parser("doctor"); s.add_argument("kits", nargs="+")
+    s = sp.add_parser("status"); s.add_argument("--target", default="."); s.add_argument("--verbose", "-v", action="store_true")
+    s = sp.add_parser("check"); s.add_argument("--target", default="."); s.add_argument("--offline", action="store_true")
+    s = sp.add_parser("sync"); s.add_argument("--target", default=".")
+    for f in ("--dry-run", "--yes", "--merge", "--commit"):
+        s.add_argument(f, action="store_true")
+    s = sp.add_parser("uninstall"); s.add_argument("kit"); s.add_argument("--target", default=".")
+    s.add_argument("--yes", "-y", action="store_true"); s.add_argument("--commit", action="store_true")
+    a = p.parse_args()
+    {"list": cmd_list, "show": cmd_show, "plan": lambda x: do_plan(x, False), "install": lambda x: do_plan(x, True),
+     "doctor": cmd_doctor, "status": cmd_status, "check": cmd_check, "sync": cmd_sync,
+     "uninstall": cmd_uninstall}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    main()

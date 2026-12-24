@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "name": "research",
+  "version": "2026.12.0",
+  "title": "Technical research kit",
+  "summary": "Research what already exists (repos, starter kits, tools, MCP servers, videos, community) before building, token-efficiently, and write a cited report.",
+  "use_when": [
+    "before building a new project, feature or kit",
+    "what already exists for X / find repos, tools or starter kits",
+    "compare libraries, services or approaches"
+  ],
+  "harnesses": { "claude-code": "supported", "codex": "experimental" },
+  "skills": ["tech-research", "github-scout"],
+  "agents": ["research-scout", "research-verifier"],
+  "instructions": "instructions.md",
+  "mcp": {
+    "optional": true,
+    "servers": {
+      "deepwiki": { "type": "http", "url": "https://mcp.deepwiki.com/mcp" },
+      "exa": { "type": "http", "url": "https://mcp.exa.ai/mcp" }
+    },
+    "note": "Optional: the skill reaches both through scripts/web.sh without MCP config. Each MCP server costs context every turn."
+  },
+  "gitignore": ["research/cache/"],
+  "tools": [
+    { "name": "bash", "check": "bash --version", "required": true },
+    { "name": "curl", "check": "curl --version", "required": true, "install": { "apt": "curl", "brew": "curl" } },
+    { "name": "jq", "check": "jq --version", "required": true, "install": { "apt": "jq", "brew": "jq", "dnf": "jq" } },
+    { "name": "git", "check": "git --version", "required": true, "install": { "apt": "git", "brew": "git" } },
+    { "name": "gh", "check": "gh --version", "required": false, "why": "optional: gh search, higher limits when logged in", "install": { "apt": "gh", "brew": "gh" } },
+    { "name": "yt-dlp", "check": "yt-dlp --version", "required": false, "why": "optional: YouTube search", "install": { "uv": "uv tool install yt-dlp", "pipx": "pipx install yt-dlp" } },
+    { "name": "skillspector", "check": "skillspector --version", "required": false, "why": "optional: scan third-party skills before install", "install": { "uv": "uv tool install --python 3.13 skillspector" } }
+  ],
+  "keys": [
+    { "env": "GITHUB_TOKEN", "required": false, "why": "higher GitHub search limits, code search" },
+    { "env": "EXA_API_KEY", "required": false, "why": "higher Exa limits" },
+    { "env": "GEMINI_API_KEY", "required": false, "why": "YouTube understanding when transcripts are blocked" }
+  ],
+  "hosts": ["api.github.com", "github.com", "raw.githubusercontent.com", "hn.algolia.com", "mcp.deepwiki.com", "mcp.exa.ai", "registry.npmjs.org", "pypi.org", "registry.modelcontextprotocol.io", "r.jina.ai", "www.youtube.com"]
+}
