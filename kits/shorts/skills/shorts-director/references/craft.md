@@ -48,3 +48,10 @@ values, not research results. All of these are built into director.js helpers.
 | uncanny AI clips | avoid generated video; if used, ≤ 1.5-3 s, one action, no hands, no faces |
 | robotic pacing | per-beat voice with pauses after reveals; accents on stressed words |
 | same template every video | three storylines per brief; vary world and archetype, keep only the brand |
+
+## Lessons from the worked example (critic round 1, cold-battery)
+- A state meter (bar, needle) must reach its new value **on the stressed word**, not drift there over the beat.
+- Hero among a crowd: hero ≥ 1.6x the crowd's size, crowd at ≤ 60% opacity, so tile focus is unambiguous.
+- Interiors need structure the hero interacts with (slabs it leaves and docks into), or they read as a particle void.
+- HUD text ≥ 46 px at 1080 wide; a gauge or meter ≥ 40% of frame width.
+- Frame the hero above the caption band (centre y ≈ 640), and end on the exact framing of frame 0.

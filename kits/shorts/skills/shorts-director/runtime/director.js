@@ -134,10 +134,12 @@
     // ---- element helpers (all logged, all on the one timeline) --------------------------------
     var seen = {};
     /** First appearance of an element: hide it from frame 0 so it doesn't flash before its entrance. */
+    function parts(sel) { return typeof sel === "string" ? sel.split(",").map(function (x) { return x.trim(); }) : []; }
+    function mark(sel) { parts(sel).forEach(function (x) { seen[x] = true; }); }
     function firstAppearance(sel, at) {
-      if (seen[sel] || at <= 0) { seen[sel] = true; return; }
-      seen[sel] = true;
-      tl.set(sel, { autoAlpha: 0 }, 0);
+      var fresh = parts(sel).filter(function (x) { return !seen[x]; });
+      mark(sel);
+      if (at > 0 && fresh.length) tl.set(fresh.join(", "), { autoAlpha: 0 }, 0);
     }
     function show(sel, at, dur) {
       firstAppearance(sel, at);
@@ -146,7 +148,7 @@
       log("show", sel, at, dur); return api;
     }
     function hide(sel, at, dur) {
-      seen[sel] = true;
+      mark(sel);
       if (dur) tl.to(sel, { autoAlpha: 0, duration: dur, ease: EASE.exit }, at);
       else tl.set(sel, { autoAlpha: 0 }, at);
       log("hide", sel, at, dur); return api;
@@ -164,7 +166,7 @@
       tl.to(sel, Object.assign({ duration: dur == null ? DUR.base : dur, ease: ease || EASE.move }, vars), at);
       log("to", sel, at, dur == null ? DUR.base : dur); return api;
     }
-    function set(sel, vars, at) { if (at <= 0) seen[sel] = true; tl.set(sel, vars, at); log("set", sel, at); return api; }
+    function set(sel, vars, at) { if (at <= 0) mark(sel); tl.set(sel, vars, at); log("set", sel, at); return api; }
     /** Draw an SVG stroke on (path, line, circle, polyline). */
     function draw(sel, at, dur, ease) {
       document.querySelectorAll(sel).forEach(function (p) {
