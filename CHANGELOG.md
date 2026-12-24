@@ -21,6 +21,12 @@ CalVer: `YYYY.M.PATCH`. Each entry says what it was checked against.
   `gates.py` (HyperFrames check with craft findings escalated, then freeze/black/loudness/per-beat motion on the MP4),
   `snap.sh`, `sheet.py`, `review.py`, `upload.py` (private by default, dry run unless `--yes`), generated SFX),
   `shorts-critic` and `shorts-fact-checker` agents, worked example `cold-battery`.
+- Shorts kit after 4 critic rounds on the example (score 6 → 11/15): chunked rendering with per-chunk timeout/retry,
+  synthesized SFX library + ambience beds (`sfx.py`), voice chain and sidechain ducking (`mix.py`), `-2 dBTP` AAC
+  headroom, `critique/decisions.md` for human-locked choices, every sheet listed in `sheets/index.json`.
+- Validator: `versions.env` must match `pins.json` (shorts toolchain).
+- Context: AGENTS.md/CLAUDE.md kit list and shorts notes, ARCHITECTURE (per-project toolchains, gates → critic → human),
+  MONTHLY + `refresh-kits` step for shorts pins, 3 media candidates in CANDIDATES.md, research OVERVIEW status.
 - Installer: `output_styles` in kit.json → `.claude/output-styles/`. Validator checks them.
 - Tests: kits CLI 68 cases (shorts install, scaffold, storyboard lint accepts the example and rejects a slideshow);
   earlier: 60 cases (learning and content installs side by side, review queue, Anki export, Codex target, length and voice checks).

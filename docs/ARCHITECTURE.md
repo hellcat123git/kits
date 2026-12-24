@@ -16,6 +16,12 @@
 - **MCP is optional.** Every MCP server costs context on every turn. The research kit reaches DeepWiki and Exa through
   `web.sh` (plain curl JSON-RPC), so `--with-mcp` is only a convenience.
 - **Scripts over frameworks.** bash + curl + jq + git, Python stdlib for the installer. No package installs needed.
+- **Heavy toolchains stay per project, pinned.** The shorts kit needs a renderer (HyperFrames + headless Chrome), GSAP,
+  fonts and a TTS venv. `new.sh` installs them into each video folder (`shorts/<slug>/`) at exact versions from
+  `scripts/versions.env` (mirrored in `pins.json`); nothing global, nothing at install time. Its scripts are stdlib Python.
+- **Measure, then critique, then a human.** Media kits gate on numbers first (layout, safe zone, loudness, motion),
+  then a fresh critic agent that sees only rendered evidence, then human review. Human-locked choices live in
+  `critique/decisions.md` so later critics don't re-open them.
 
 ## kit.json
 | field | meaning |

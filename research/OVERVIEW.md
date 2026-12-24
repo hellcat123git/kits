@@ -1,5 +1,10 @@
 # Kits repo: bird's-eye overview
 
+> **Status (2026-12-24):** built and shipped: `research`, `hackathon` (external), `learning`, `content`, `shorts`.
+> Research behind them: `research/raw/` (this overview), `hackathon-starter-kits/`, `ai-ui-quality/`, `learning-kit/`,
+> `content-kit/`, `youtube-pipeline/` and `shorts-quality/` (each has `report.md` + `03-verification.md`).
+> The rest of this file is the original 2026-12-10 overview and is kept as written.
+
 Date: 2026-12-10. Built from 7 research files in `research/raw/` (01 to 07). No new web research was done.
 
 **Read this first:** the research sandbox blocked the GitHub API and several other hosts. So most GitHub star counts are **UNVERIFIED**. Freshness data (npm/PyPI dates, CHANGELOGs, raw READMEs) is better, and I mark it when I use it.

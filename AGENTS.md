@@ -22,7 +22,12 @@ You (the agent) read this file, figure out what the user is doing, and set yours
 - Run `bash tests/run-all.sh` before committing. Keep kit skills portable (frontmatter: name,
   description, license, compatibility, metadata, allowed-tools only), SKILL.md under 500 lines.
 - Research for new kits: use the research kit on this repo itself (`.claude/skills/tech-research`).
-  Raw research notes live in `research/`.
+  Raw research notes live in `research/` (index: `research/OVERVIEW.md`).
+- Kits today: `research`, `hackathon` (external, pinned SHA), `learning`, `content`, `shorts`. Routing lives in
+  `kits/index.json`; each kit's own rules in `kits/<name>/instructions.md`.
+- Shorts kit: its toolchain (HyperFrames, GSAP, fonts, Kokoro venv) installs per video project via `new.sh`, pinned in
+  `scripts/versions.env`, which must match `pins.json` (the validator checks). Worked example + critic history:
+  `kits/shorts/skills/shorts-director/examples/cold-battery/`. Mac checklist: `kits/shorts/MAC-TEST.md`.
 
 ## Rules for every agent using this repo
 - Install into the user's chosen project only. Nothing global unless the user explicitly asks.

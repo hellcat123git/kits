@@ -73,5 +73,18 @@ ext = next((k for k in idx["kits"] if k["name"] == "hackathon"), None)
 if hk and ext and hk["sha"] != ext["sha"]: err("pins.json hackathon-kit sha != kits/index.json sha")
 if not re.fullmatch(r"\d{4}\.\d{1,2}\.\d+", (ROOT / "VERSION").read_text().strip()): err("VERSION must be CalVer")
 
+ve = ROOT / "kits/shorts/skills/shorts-director/scripts/versions.env"
+if ve.exists():
+    env = dict(re.findall(r"^([A-Z_]+)=\"?([^\"\n]*)\"?", ve.read_text(), re.M))
+    byid = {p["id"]: p for p in pins["pins"]}
+    for key, pid in (("HYPERFRAMES_VERSION", "hyperframes"), ("GSAP_VERSION", "gsap"), ("KOKORO_ONNX_VERSION", "kokoro-onnx"), ("SOUNDFILE_VERSION", "soundfile")):
+        if pid in byid and env.get(key) != byid[pid]["version"]:
+            err(f"versions.env {key}={env.get(key)} != pins.json {pid} {byid[pid]['version']}")
+    for pkg in env.get("FONTSOURCE_PACKAGES", "").split():
+        name, _, ver = pkg.rpartition("@")
+        pid = "fontsource-" + name.split("/")[-1]
+        if pid in byid and byid[pid]["version"] != ver:
+            err(f"versions.env {name}@{ver} != pins.json {byid[pid]['version']}")
+
 print("\n".join(errors) or "validate: all manifests, skills and agents OK")
 sys.exit(1 if errors else 0)

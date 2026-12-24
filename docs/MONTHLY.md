@@ -29,3 +29,7 @@ Alternative without GitHub Actions: a Claude Code scheduled task (or just you, m
 7. `bash tests/run-all.sh` green; `python3 scripts/check-drift.py --lint` clean.
 8. `VERSION`, changed `kit.json` versions, `pins.json` `checked_at`/`checked_against`, CHANGELOG entry.
 9. Prune instructions the agents now handle natively (`/doctor prompt-audit` in Claude Code).
+10. Shorts kit: bump HyperFrames/GSAP/Kokoro/fontsource in `pins.json` **and** `scripts/versions.env` together; read the
+    HyperFrames changelog for `check`/`render`/`tts` flag changes, the skills-install default and telemetry; smoke test
+    `new.sh` + `art.py` + `gates.py --pre` on `examples/cold-battery`. Recheck the dated facts in
+    `references/publish.md` (YPP thresholds, AI disclosure rules, API quota) and `references/assets.md` (model licences).
