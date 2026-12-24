@@ -24,6 +24,8 @@ CalVer: `YYYY.M.PATCH`. Each entry says what it was checked against.
 - Shorts kit after 4 critic rounds on the example (score 6 → 11/15): chunked rendering with per-chunk timeout/retry,
   synthesized SFX library + ambience beds (`sfx.py`), voice chain and sidechain ducking (`mix.py`), `-2 dBTP` AAC
   headroom, `critique/decisions.md` for human-locked choices, every sheet listed in `sheets/index.json`.
+- `hackathon` kit pin 8d3f74b → c261204 (merged hellcat123git/hackathon-kit#1: team size setup, lanes, handoff check).
+  Diff reviewed by hand; SkillSpector not available in this session (UNVERIFIED scan).
 - Validator: `versions.env` must match `pins.json` (shorts toolchain).
 - Context: AGENTS.md/CLAUDE.md kit list and shorts notes, ARCHITECTURE (per-project toolchains, gates → critic → human),
   MONTHLY + `refresh-kits` step for shorts pins, 3 media candidates in CANDIDATES.md, research OVERVIEW status.
@@ -39,7 +41,7 @@ Checked against: Claude Code 2.1.357, Codex CLI 0.180.0 (experimental), SkillSpe
   effort; stop rules; scouts sequential by default), `github-scout` skill, `research-scout` and `research-verifier`
   subagents, keyless scripts `gh-scout.sh` (search/meta/score/code/readme/tree/tags), `web.sh` (Exa, DeepWiki,
   HN, YouTube, npm, PyPI, MCP registry, Jina) and `probe.sh`. All recipes live-tested 2026-12-24.
-- `hackathon` kit registered as an external kit (hellcat123git/hackathon-kit @ 8d3f74b).
+- `hackathon` kit registered as an external kit (hellcat123git/hackathon-kit @ 8d3f74b; now c261204).
 - `scripts/kits`: list, show, plan, install, doctor, status, check, sync (keeps local edits; `--merge` 3-way), uninstall.
   Claude Code and Codex (`.agents/skills`, experimental) targets.
 - Daily update-check SessionStart hook for installed projects.

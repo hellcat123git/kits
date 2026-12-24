@@ -28,7 +28,7 @@
       "type": "github-branch",
       "repo": "hellcat123git/hackathon-kit",
       "ref": "main",
-      "sha": "8d3f74bffd1602f2873ea7d7e5bd081efc1a9e41",
+      "sha": "c261204a25143501b6d89eeae812e3f2cf506b57",
       "used_in": [
         "kits/index.json"
       ],
