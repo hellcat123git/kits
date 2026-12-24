@@ -111,5 +111,32 @@ mkdir -p "$P5/.kits"; printf '2099.1.0' > "$P5/.kits/.last-check"
 out=$(cd "$P5" && KITS_NO_CHECK=0 CLAUDE_PROJECT_DIR="$P5" bash .kits/check-update.sh)
 check "hook announces newer release" 'echo "$out" | grep -q "update available"'
 
+echo "learning kit"
+P6="$W/proj6"; mkdir -p "$P6"; (cd "$P6" && git init -q)
+"$K" install learning --target "$P6" --yes > /dev/null
+check "tutor skill installed" '[ -f "$P6/.claude/skills/tutor/SKILL.md" ] && [ -x "$P6/.claude/skills/tutor/scripts/review.sh" ]'
+check "output style installed" '[ -f "$P6/.claude/output-styles/tutor.md" ]'
+check "quiz-maker agent installed" '[ -f "$P6/.claude/agents/quiz-maker.md" ]'
+check "learner data gitignored" 'grep -qx "learning/" "$P6/.gitignore"'
+check "AGENTS.md learning block" 'grep -q "kits:begin kit:learning" "$P6/AGENTS.md"'
+mkdir -p "$P6/learning/cards"
+printf 'a::b\nc:::d\n\nmulti\n?\nline answer\n' > "$P6/learning/cards/t.md"
+out=$(cd "$P6" && LEARN_NO_FSRS=1 .claude/skills/tutor/scripts/review.sh sync)
+check "review sync finds 4 cards" 'echo "$out" | jq -e ".added == 4" >/dev/null'
+id=$(cd "$P6" && LEARN_NO_FSRS=1 .claude/skills/tutor/scripts/review.sh due | jq -r ".[0].id")
+out=$(cd "$P6" && LEARN_NO_FSRS=1 .claude/skills/tutor/scripts/review.sh rate "$id" good)
+check "rating schedules the card later" 'echo "$out" | jq -e ".next_due > \"$(date -u +%Y-%m-%dT%H)\"" >/dev/null'
+out=$(cd "$P6" && LEARN_NO_FSRS=1 .claude/skills/tutor/scripts/review.sh stats)
+check "stats: 3 due after one rating" 'echo "$out" | jq -e ".due_now == 3" >/dev/null'
+(cd "$P6" && LEARN_NO_FSRS=1 .claude/skills/tutor/scripts/review.sh export-anki >/dev/null)
+printf 'What is `xs[::2]`?::every other item\n' > "$P6/learning/cards/code.md"
+out=$(cd "$P6" && LEARN_NO_FSRS=1 .claude/skills/tutor/scripts/review.sh due --limit 50)
+check "'::' inside backticks is not a separator" 'echo "$out" | jq -e "map(select(.back == \"every other item\")) | length == 1" >/dev/null'
+rm "$P6/learning/cards/code.md"
+check "anki export has headers + 4 rows" '[ "$(grep -c . "$P6/learning/anki-export.tsv")" = 8 ]'
+mkdir -p "$W/proj7"; (cd "$W/proj7" && git init -q)
+"$K" install learning --target "$W/proj7" --harness codex --yes > /dev/null
+check "codex harness: skill in .agents/skills, no output style" '[ -f "$W/proj7/.agents/skills/tutor/SKILL.md" ] && [ ! -e "$W/proj7/.claude/output-styles/tutor.md" ]'
+
 echo; echo "kits CLI: $pass passed, $fail failed"
 [ "$fail" = 0 ]

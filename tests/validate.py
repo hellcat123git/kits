@@ -57,6 +57,12 @@ for k in idx["kits"]:
         for f in ("name", "description"):
             if not fm.get(f): err(f"{ag}: {f} required")
         if fm.get("name") != a: err(f"{ag}: name must equal file name")
+    for o in m.get("output_styles", []):
+        os_ = d / "output-styles" / f"{o}.md"
+        if not os_.exists(): err(f"{n}: missing {os_}"); continue
+        fm = frontmatter(os_)
+        for f in ("name", "description"):
+            if not fm.get(f): err(f"{os_}: {f} required")
     if m.get("instructions") and not (d / m["instructions"]).exists(): err(f"{n}: missing {m['instructions']}")
     for s, v in m.get("mcp", {}).get("servers", {}).items():
         if "type" not in v: err(f"{n}: mcp server {s} needs a type (entries without type are skipped)")

@@ -1,0 +1,59 @@
+{"id": "PA1", "url": "https://code.claude.com/docs/en/output-styles", "type": "docs", "lane": "prior-art", "seen": "2026-12-24", "via": "fetch"}
+{"id": "PA2", "url": "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/learning-output-style/README.md", "type": "docs", "lane": "prior-art", "seen": "2026-12-24", "via": "search-snippet"}
+{"id": "PA3", "url": "https://github.com/anthropics/claude-plugins-official", "type": "repo", "lane": "prior-art", "seen": "2026-12-24", "via": "api"}
+{"id": "PA4", "url": "https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md", "type": "repo", "lane": "prior-art", "seen": "2026-12-24", "via": "api"}
+{"id": "PA5", "url": "https://github.com/DrCatHicks/learning-opportunities", "type": "repo", "lane": "prior-art", "seen": "2026-12-24", "via": "api"}
+{"id": "PA6", "url": "https://github.com/ktaletsk/learn-codebase", "type": "repo", "lane": "prior-art", "seen": "2026-12-24", "via": "api"}
+{"id": "PA7", "url": "https://github.com/kirilxd/claude-tutor", "type": "repo", "lane": "prior-art", "seen": "2026-12-24", "via": "api"}
+{"id": "PA8", "url": "https://github.com/mordor-forge/study-skill", "type": "repo", "lane": "prior-art", "seen": "2026-12-24", "via": "api"}
+{"id": "PA9", "url": "https://github.com/briannajzhang/personal-tutor", "type": "repo", "lane": "prior-art", "seen": "2026-12-24", "via": "api"}
+{"id": "PA10", "url": "https://github.com/Li-Evan/BloomTutor", "type": "repo", "lane": "prior-art", "seen": "2026-12-24", "via": "api"}
+{"id": "PA11", "url": "https://github.com/bevibing/tutor-skills", "type": "repo", "lane": "prior-art", "seen": "2026-12-24", "via": "api"}
+{"id": "PA12", "url": "https://github.com/hluaguo/learn-faster-kit", "type": "repo", "lane": "prior-art", "seen": "2026-12-24", "via": "api"}
+{"id": "PA13", "url": "https://github.com/ZeKaiNie/universal-examprep-skill", "type": "repo", "lane": "prior-art", "seen": "2026-12-24", "via": "api"}
+{"id": "PA14", "url": "https://github.com/EricJujianZou/rederive", "type": "repo", "lane": "prior-art", "seen": "2026-12-24", "via": "api"}
+{"id": "PA15", "url": "https://github.com/mohi-devhub/antivibe", "type": "repo", "lane": "prior-art", "seen": "2026-12-24", "via": "api"}
+{"id": "PA16", "url": "https://docs.github.com/en/get-started/learning-to-code/setting-up-copilot-for-learning-to-code", "type": "docs", "lane": "prior-art", "seen": "2026-12-24", "via": "fetch"}
+{"id": "OS1", "url": "https://github.com/open-spaced-repetition/py-fsrs", "type": "repo", "lane": "oss", "seen": "2026-12-24", "via": "api"}
+{"id": "OS2", "url": "https://github.com/open-spaced-repetition/ts-fsrs", "type": "repo", "lane": "oss", "seen": "2026-12-24", "via": "api"}
+{"id": "OS3", "url": "https://github.com/open-spaced-repetition/fsrs-rs", "type": "repo", "lane": "oss", "seen": "2026-12-24", "via": "api"}
+{"id": "OS4", "url": "https://github.com/st3v3nmw/obsidian-spaced-repetition", "type": "repo", "lane": "oss", "seen": "2026-12-24", "via": "fetch"}
+{"id": "OS5", "url": "https://docs.ankiweb.net/importing/text-files.html", "type": "docs", "lane": "oss", "seen": "2026-12-24", "via": "fetch"}
+{"id": "OS6", "url": "https://www.mochi.cards/docs/import-and-export/importing/", "type": "docs", "lane": "oss", "seen": "2026-12-24", "via": "search-snippet"}
+{"id": "OS7", "url": "https://github.com/kerrickstaley/genanki", "type": "repo", "lane": "oss", "seen": "2026-12-24", "via": "api"}
+{"id": "OS8", "url": "https://github.com/blin/losrs", "type": "repo", "lane": "oss", "seen": "2026-12-24", "via": "api"}
+{"id": "OS9", "url": "https://github.com/rust-lang/rustlings", "type": "repo", "lane": "oss", "seen": "2026-12-24", "via": "fetch"}
+{"id": "OS10", "url": "https://github.com/exercism/python", "type": "repo", "lane": "oss", "seen": "2026-12-24", "via": "api"}
+{"id": "OS11", "url": "https://github.com/microsoft/codetour", "type": "repo", "lane": "oss", "seen": "2026-12-24", "via": "fetch"}
+{"id": "OS12", "url": "https://github.com/yamadashy/repomix", "type": "repo", "lane": "oss", "seen": "2026-12-24", "via": "fetch"}
+{"id": "OS13", "url": "https://github.com/coderamp-labs/gitingest", "type": "repo", "lane": "oss", "seen": "2026-12-24", "via": "api"}
+{"id": "OS14", "url": "https://github.com/ankimcp/anki-mcp-server", "type": "registry", "lane": "oss", "seen": "2026-12-24", "via": "api"}
+{"id": "OS15", "url": "https://github.com/nailuoGG/anki-mcp-server", "type": "repo", "lane": "oss", "seen": "2026-12-24", "via": "api"}
+{"id": "OS16", "url": "https://github.com/kirill-markin/flashcards-open-source-app", "type": "registry", "lane": "oss", "seen": "2026-12-24", "via": "api"}
+{"id":"CM1","url":"https://www.pnas.org/doi/10.1073/pnas.2422633122","type":"docs","lane":"community","seen":"2026-12-24","via":"search-snippet"}
+{"id":"CM2","url":"https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education/","type":"blog","lane":"community","seen":"2026-12-24","via":"search-snippet"}
+{"id":"CM3","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/","type":"docs","lane":"community","seen":"2026-12-24","via":"search-snippet"}
+{"id":"CM5","url":"https://www.anthropic.com/research/AI-assistance-coding-skills","type":"blog","lane":"community","seen":"2026-12-24","via":"fetch"}
+{"id":"CM6","url":"https://dl.acm.org/doi/10.1145/3706598.3713778","type":"docs","lane":"community","seen":"2026-12-24","via":"search-snippet"}
+{"id":"CM7","url":"https://arxiv.org/pdf/2605.14604","type":"docs","lane":"community","seen":"2026-12-24","via":"search-snippet"}
+{"id":"CM8","url":"https://arxiv.org/abs/2506.10297","type":"docs","lane":"community","seen":"2026-12-24","via":"search-snippet"}
+{"id":"CM9","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10950551","type":"docs","lane":"community","seen":"2026-12-24","via":"search-snippet"}
+{"id":"CM10","url":"https://news.ycombinator.com/item?id=48433756","type":"forum","lane":"community","seen":"2026-12-24","via":"api"}
+{"id":"CM11","url":"https://news.ycombinator.com/item?id=47121319","type":"forum","lane":"community","seen":"2026-12-24","via":"api"}
+{"id":"CM12","url":"https://news.ycombinator.com/item?id=46866165","type":"forum","lane":"community","seen":"2026-12-24","via":"api"}
+{"id":"CM13","url":"https://www.anthropic.com/research/anthropic-education-report-how-university-students-use-claude","type":"blog","lane":"community","seen":"2026-12-24","via":"search-snippet"}
+{"id":"CM14","url":"https://arxiv.org/pdf/2612.02860","type":"docs","lane":"community","seen":"2026-12-24","via":"search-snippet"}
+{"id":"CM15","url":"https://en.wikipedia.org/wiki/Expertise_reversal_effect","type":"docs","lane":"community","seen":"2026-12-24","via":"search-snippet"}
+{"id":"RK1","url":"https://github.com/mattpocock/skills","type":"repo","lane":"risks","seen":"2026-12-24","via":"api"}
+{"id":"RK2","url":"https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md","type":"repo","lane":"risks","seen":"2026-12-24","via":"api"}
+{"id":"RK3","url":"https://github.com/DrCatHicks/learning-opportunities/blob/main/LICENSE","type":"repo","lane":"risks","seen":"2026-12-24","via":"api"}
+{"id":"RK4","url":"https://github.com/DrCatHicks/learning-opportunities/blob/main/learning-opportunities-auto/hooks/post-tool-use.sh","type":"repo","lane":"risks","seen":"2026-12-24","via":"api"}
+{"id":"RK5","url":"https://github.com/ktaletsk/learn-codebase","type":"repo","lane":"risks","seen":"2026-12-24","via":"api"}
+{"id":"RK6","url":"https://github.com/kirilxd/claude-tutor","type":"repo","lane":"risks","seen":"2026-12-24","via":"api"}
+{"id":"RK7","url":"https://github.com/mordor-forge/study-skill","type":"repo","lane":"risks","seen":"2026-12-24","via":"api"}
+{"id":"RK8","url":"https://registry.npmjs.org/ts-fsrs/5.4.2","type":"registry","lane":"risks","seen":"2026-12-24","via":"api"}
+{"id":"RK9","url":"https://github.com/st3v3nmw/obsidian-spaced-repetition","type":"repo","lane":"risks","seen":"2026-12-24","via":"api"}
+{"id":"RK10","url":"https://github.com/anthropics/claude-plugins-official/tree/main/plugins/learning-output-style","type":"repo","lane":"risks","seen":"2026-12-24","via":"api"}
+{"id":"RK11","url":"https://github.com/anthropics/claude-code/blob/main/LICENSE.md","type":"repo","lane":"risks","seen":"2026-12-24","via":"api"}
+{"id":"RK12","url":"https://skills.sh/mattpocock/skills/setup-matt-pocock-skills/security/snyk","type":"docs","lane":"risks","seen":"2026-12-24","via":"search-snippet"}
+{"id":"RK13","url":"https://developers.openai.com/codex/config-reference","type":"docs","lane":"risks","seen":"2026-12-24","via":"search-snippet"}

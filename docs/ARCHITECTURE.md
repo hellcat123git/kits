@@ -23,6 +23,7 @@
 | `name`, `version` (CalVer), `title`, `summary`, `use_when[]` | identity and routing |
 | `harnesses` | support level per harness |
 | `skills[]`, `agents[]` | folders in `skills/`, files in `agents/` |
+| `output_styles[]` | files in `output-styles/` → `.claude/output-styles/` (Claude Code only) |
 | `instructions` | markdown file merged into the project's AGENTS.md as a managed section |
 | `mcp.servers` | `.mcp.json` entries (`type` is required) |
 | `gitignore[]` | lines appended to the project's .gitignore |

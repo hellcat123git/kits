@@ -9,7 +9,10 @@ without losing their own edits.
 | Kit | What you get | Status |
 |---|---|---|
 | **research** | `tech-research` (lead + scouts workflow → cited report), `github-scout` (cheap repo discovery and scoring), scout and verifier subagents, keyless web/GitHub/HN/DeepWiki/Exa/YouTube scripts | stable · Claude Code; Codex experimental |
+| **learning** | `tutor` (hints before answers, exercises with tests, explain-back, quizzes, spaced-review flashcards with FSRS and Anki export; modes: start, learn, build, exercise, quiz, review, drill), `learn-codebase` (Socratic onboarding with a journal), `quiz-maker` and `fact-checker` subagents, a `tutor` output style. Progress in `learning/` (private, gitignored) | beta · Claude Code; Codex experimental |
 | **hackathon** | [hackathon-kit](https://github.com/hellcat123git/hackathon-kit): team setup by size and roles, lanes, API contract, model-routed subagents, safety hooks, demo/pitch/submit | external, pinned by commit |
+
+Planned next: **content / writing** (blog posts, docs, social posts, video scripts).
 
 ## Quick start
 
@@ -75,6 +78,7 @@ Setup for the monthly job: add `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` 
 AGENTS.md / CLAUDE.md      how an agent uses this repo (CLAUDE.md just imports AGENTS.md)
 kits/index.json            registry of kits (name, summary, when to use, external pins)
 kits/research/             kit.json, instructions.md, skills/, agents/
+kits/learning/             kit.json, instructions.md, skills/, agents/, output-styles/
 scripts/kits               installer / updater (Python 3, stdlib only)
 scripts/check-drift.py     monthly drift check against pins.json
 scripts/check-update.sh    the daily update-check hook copied into projects

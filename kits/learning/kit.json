@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "name": "learning",
+  "version": "2026.12.0",
+  "title": "Learning kit",
+  "summary": "Turns the agent into a tutor that makes you do the thinking: hints before answers, exercises with tests, explain-back, quizzes and spaced review, with progress kept in plain files.",
+  "use_when": [
+    "learn a new topic, language or framework",
+    "get to know an unfamiliar codebase",
+    "practice for an exam or interview",
+    "keep reviewing what I learned"
+  ],
+  "harnesses": { "claude-code": "supported", "codex": "experimental" },
+  "skills": ["tutor", "learn-codebase"],
+  "agents": ["quiz-maker", "fact-checker"],
+  "output_styles": ["tutor"],
+  "instructions": "instructions.md",
+  "gitignore": ["learning/"],
+  "tools": [
+    { "name": "python3", "check": "python3 --version", "required": true, "why": "review queue (scripts/review.py)", "install": { "apt": "python3", "brew": "python" } },
+    { "name": "uv", "check": "uv --version", "required": false, "why": "optional: FSRS scheduling (fsrs==6.3.4 in an isolated env); without it a simple Leitner schedule is used", "install": { "brew": "uv", "pipx": "pipx install uv" } },
+    { "name": "git", "check": "git --version", "required": false, "why": "optional: codebase learning reads history", "install": { "apt": "git", "brew": "git" } }
+  ],
+  "keys": [],
+  "hosts": ["pypi.org", "files.pythonhosted.org"]
+}

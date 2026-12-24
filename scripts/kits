@@ -139,6 +139,8 @@ def kit_files(m, harness):
     if harness in ("claude", "both"):
         for a in m.get("agents", []):
             out.append((f".claude/agents/{a}.md", d / "agents" / f"{a}.md"))
+        for o in m.get("output_styles", []):   # Claude Code project output styles (.claude/output-styles/)
+            out.append((f".claude/output-styles/{o}.md", d / "output-styles" / f"{o}.md"))
     return out
 
 

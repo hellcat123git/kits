@@ -2,6 +2,15 @@
 
 CalVer: `YYYY.M.PATCH`. Each entry says what it was checked against.
 
+## Unreleased
+### Added
+- `learning` kit (beta), built from `research/learning-kit/` (COMPOSE): `tutor` skill (hint ladder, attempt-first,
+  explain-back, exercises with tests and hidden solutions, quizzes, drill, FSRS review queue via pinned `fsrs==6.3.4` with a
+  Leitner fallback, Anki TSV export), `learn-codebase` skill, `quiz-maker` and `fact-checker` subagents, `tutor` output style.
+  Learner data in `learning/`, gitignored by default.
+- Installer: `output_styles` in kit.json → `.claude/output-styles/`. Validator checks them.
+- Tests: kits CLI 53 cases (learning install, review queue, Anki export, Codex target).
+
 ## 2026.12.0 - 2026-12-24
 Checked against: Claude Code 2.1.357, Codex CLI 0.180.0 (experimental), SkillSpector 2.14.0.
 

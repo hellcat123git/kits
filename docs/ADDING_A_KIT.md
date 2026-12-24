@@ -4,7 +4,8 @@
    agents". Put the report under `research/` and decide build / reuse / compose.
 2. Create `kits/<name>/` with `kit.json`, `instructions.md` (≤15 lines, goes into AGENTS.md), `skills/<skill>/SKILL.md`
    (+ `references/`, `scripts/`), and `agents/<agent>.md` (Claude Code subagents: `name`, `description`, `tools`,
-   `model`, `maxTurns`; give each a short output contract).
+   `model`, `maxTurns`; give each a short output contract). Optional `output-styles/<name>.md` (Claude Code output
+   styles: `name`, `description`, `keep-coding-instructions`) listed in `output_styles`.
 3. Skill descriptions say WHAT and WHEN (trigger phrases), under 1024 characters. Ops-only skills that should never
    auto-trigger belong in a project's own `.claude/skills` with `disable-model-invocation: true`, not in portable kits.
 4. Pin every third-party thing in `pins.json` (exact version or 40-char SHA). No `@latest`, no `curl | sh`.

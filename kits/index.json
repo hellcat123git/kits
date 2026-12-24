@@ -6,8 +6,25 @@
       "type": "local",
       "path": "research",
       "summary": "Research what already exists (repos, starter kits, tools, MCP servers, videos, community) before building; cited report.",
-      "use_when": ["before building something new", "what exists for X", "find/compare repos, tools, starter kits"],
+      "use_when": [
+        "before building something new",
+        "what exists for X",
+        "find/compare repos, tools, starter kits"
+      ],
       "status": "stable"
+    },
+    {
+      "name": "learning",
+      "type": "local",
+      "path": "learning",
+      "summary": "Tutor that makes you do the thinking: hints before answers, exercises with tests, explain-back, quizzes, spaced review; progress in plain files.",
+      "use_when": [
+        "learn a topic, language or framework",
+        "get to know a codebase",
+        "exam or interview practice",
+        "review what I learned"
+      ],
+      "status": "beta"
     },
     {
       "name": "hackathon",
@@ -18,7 +35,10 @@
       "sha": "8d3f74bffd1602f2873ea7d7e5bd081efc1a9e41",
       "entry": "BOOTSTRAP.md",
       "summary": "Team hackathon setup for Claude Code: roles per team size, lanes, API contract, model-routed subagents, safety hooks, demo/pitch/submit.",
-      "use_when": ["hackathon or game jam", "ship a demo fast as a team or solo"],
+      "use_when": [
+        "hackathon or game jam",
+        "ship a demo fast as a team or solo"
+      ],
       "status": "stable"
     }
   ]
