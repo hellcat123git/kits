@@ -15,7 +15,7 @@ CalVer: `YYYY.M.PATCH`. Each entry says what it was checked against.
   0.25.0, TODO check, optional lychee) and `count.py` (X-weighted length, LinkedIn/YouTube limits, chapter check).
   Fixes from a scripted writing session (thread separators, edit-only and short-piece paths, no-subagent fallback, lint noise).
 - Installer: `output_styles` in kit.json → `.claude/output-styles/`. Validator checks them.
-- Tests: kits CLI 60 cases (content kit, learning + content side by side) (learning install, review queue, Anki export, Codex target).
+- Tests: kits CLI 60 cases (learning and content installs side by side, review queue, Anki export, Codex target, length and voice checks).
 
 ## 2026.12.0 - 2026-12-24
 Checked against: Claude Code 2.1.357, Codex CLI 0.180.0 (experimental), SkillSpector 2.14.0.
