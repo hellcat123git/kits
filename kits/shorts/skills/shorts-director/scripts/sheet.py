@@ -109,6 +109,12 @@ def main():
         t += 1.0
     tile(ov, 6, os.path.join(sd, "overview.png"))
     shutil.rmtree(tmp)
+    index["files"] = {f: ("overview: 1 frame per second, 6 per row" if f == "overview.png" else
+                          "safe: Shorts safe box overlaid" if f.startswith("safe") else
+                          "seams: 0.25 s before / at / after each cut" if f.startswith("seams") else
+                          "beats: start / stressed word / end per beat")
+                      for f in sorted(os.listdir(sd)) if f.endswith(".png")}
+    index["overview"] = {"file": "overview.png", "every_s": 1.0, "per_row": 6}
     json.dump(index, open(os.path.join(sd, "index.json"), "w"), indent=1)
     print("sheets:", ", ".join(sorted(f for f in os.listdir(sd) if f.endswith(".png"))))
 

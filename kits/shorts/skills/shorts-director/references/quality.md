@@ -46,6 +46,11 @@ yes / no / cannot-judge; every "no" gives time, beat, element and one code-level
 15. Does the ending visibly reuse or resolve an earlier image?
 Auto-fix priority: 1, 3, 4, 5, 10, then the rest. Items 6, 11, 14 go to the human.
 
+Critics are noisy: two fresh critics disagree on taste (one asked for a countdown, the next for a static number). When the
+human settles such a choice, write it to `critique/decisions.md` (one line each, with the reason); the critic then judges
+execution only. Stop iterating when the score stops rising or findings start contradicting decisions: that is the point
+where the human's eye is worth more than another round.
+
 ## Loop
 render → gates → sheets → critic → apply the top fix (or, when several findings live in the same scene, that
 scene's fixes together) → snapshot the changed beats → re-render. Max 3 rounds; keep the best version (by gates passed,
