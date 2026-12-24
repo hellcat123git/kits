@@ -38,12 +38,9 @@ FOR THE HUMAN:
 SCORE: 6/15
 
 ---
-## Applied (round 1)
-- TOP FIX: the 40% was missing at frame 0 because of a runtime bug (a first-appearance hide keyed on the whole selector
-  list). Fixed in director.js. The phone is now framed at 1.2x, centred at y≈640 above the caption band, and the ending
-  uses the same framing (exact callback).
-## Not yet applied (next rounds / for the human)
-- Beats 5-10 interior reads as "dots on a field": bigger hero, dimmer crowd, ions dock into slab electrodes, follow-cam in b5.
-- Beat 6 the supply bar fills late; beat 9 the needle drops late: move both to the stressed word.
-- HUD labels too small at phone width (46 px+), gauge 2x.
-- Ending seam 11→12 starts from a flat navy frame: start the pull-out with phone + snow already visible.
+## Applied
+- Round 1 (top fix): runtime bug hid "40%" at frame 0 (first-appearance hide keyed on the whole selector list); fixed in
+  director.js. Phone framed at 1.2x above the caption band; ending reuses the frame-0 framing.
+- Round 2 (interior, one scene's fixes together): slab electrodes and a docking slot, hero 1.6x the crowd, crowd dimmed
+  with speed trails, ions jam against the anode on "burst"/"sags", meters/needle land on the stressed word, HUD 46 px+,
+  x-ray seam into the ending, no blurred blobs.

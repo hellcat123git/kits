@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Mix voice + SFX cues + optional music (ducked under the voice) and normalise loudness.
 
-Usage: mix.py <project-dir> [--music path.mp3] [--music-db -20] [--lufs -14] [--tp -1.5]
+Usage: mix.py <project-dir> [--music path.mp3] [--music-db -20] [--lufs -14] [--tp -2.0]
 
 SFX cues come from storyboard beats: "sfx": [{"name": "whoosh", "at": "stress"|"start"|"end"|"word:battery", "offset": -0.1, "db": -4}]
   db is relative to the kit's levelled sounds: 0 ≈ a few dB under the voice; accents -2..-6, texture -8..-14.
@@ -73,7 +73,7 @@ def main():
     ap.add_argument("--music")
     ap.add_argument("--music-db", type=float)
     ap.add_argument("--lufs", type=float, default=-14.0)
-    ap.add_argument("--tp", type=float, default=-1.5)
+    ap.add_argument("--tp", type=float, default=-2.0)  # AAC encoding adds ~0.5-1 dB of overshoot; the MP4 gate wants <= -1
     ap.add_argument("--no-voice-fx", action="store_true", help="skip the voice chain (high-pass, de-ess, compression, presence)")
     a = ap.parse_args()
     p = a.project

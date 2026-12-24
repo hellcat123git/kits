@@ -19,6 +19,7 @@ import argparse
 import json
 import os
 import re
+import signal
 import subprocess
 import sys
 
@@ -86,12 +87,57 @@ def pre(p):
 
 
 def render(p):
-    extra = ["--workers", os.environ.get("SHORTS_RENDER_WORKERS", "auto"), "--quality", os.environ.get("SHORTS_RENDER_QUALITY", "looks")]
-    # Linux/cloud boxes without a GPU can stall with many workers: SHORTS_RENDER_WORKERS=2
-    r = run(hf(p) + ["render", "-o", "render.mp4"] + extra, cwd=p, check=False, env=env())
-    tail = (r.stdout + r.stderr).strip().splitlines()[-6:]
-    print("\n".join(tail))
-    return r.returncode == 0 and os.path.exists(os.path.join(p, "render.mp4"))
+    """Render in chunks (SHORTS_RENDER_CHUNK seconds, default 6; 0 = one pass), join losslessly, mux audio/mix.wav.
+    Chunks keep browser memory bounded on long or heavy compositions and a stall only costs one chunk."""
+    workers = os.environ.get("SHORTS_RENDER_WORKERS", "auto")  # GPU-less Linux/cloud boxes: 1-2
+    quality = os.environ.get("SHORTS_RENDER_QUALITY", "looks")
+    chunk = float(os.environ.get("SHORTS_RENDER_CHUNK", "6"))
+    limit = float(os.environ.get("SHORTS_RENDER_CHUNK_TIMEOUT", "600"))  # seconds; a stalled chunk is killed and retried
+    dur = json.load(open(os.path.join(p, "timing.json")))["duration"]
+    fps = 30
+    extra = ["--workers", workers, "--quality", quality, "--fps", str(fps)]
+    out = os.path.join(p, "render.mp4")
+    if chunk <= 0 or dur <= chunk * 1.25:
+        r = run(hf(p) + ["render", "-o", "render.mp4"] + extra, cwd=p, check=False, env=env())
+        print("\n".join((r.stdout + r.stderr).strip().splitlines()[-4:]))
+        return r.returncode == 0 and os.path.exists(out)
+    cdir = os.path.join(p, ".hyperframes", "chunks")
+    os.makedirs(cdir, exist_ok=True)
+    frames = int(round(dur * fps))
+    step = int(chunk * fps)
+    parts = []
+    for i, f0 in enumerate(range(0, frames, step)):
+        f1 = min(frames, f0 + step)
+        t0, t1 = f0 / fps, f1 / fps
+        part = os.path.join(cdir, f"c{i:02d}.mp4")
+        for attempt in (1, 2, 3):
+            pr = subprocess.Popen(hf(p) + ["render", "--start", f"{t0:.4f}", "--end", f"{t1:.4f}", "-o", os.path.abspath(part)] + extra,
+                                  cwd=p, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env(), start_new_session=True)
+            try:
+                o, _ = pr.communicate(timeout=limit)
+                ok, why = pr.returncode == 0 and os.path.exists(part), " | ".join(o.strip().splitlines()[-2:])
+            except subprocess.TimeoutExpired:
+                os.killpg(pr.pid, signal.SIGKILL)  # only this chunk's renderer and its browsers
+                pr.communicate()
+                ok, why = False, f"timed out after {limit:.0f} s (stalled browser?)"
+            if ok:
+                break
+            print(f"  chunk {i} attempt {attempt} failed: {why}", flush=True)
+        else:
+            return False
+        print(f"  chunk {i}: {t0:.2f}-{t1:.2f} s ok", flush=True)
+        parts.append(part)
+    lst = os.path.join(cdir, "list.txt")
+    open(lst, "w").write("".join(f"file '{os.path.abspath(x)}'\n" for x in parts))
+    joined = os.path.join(cdir, "video.mp4")
+    run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-map", "0:v", "-c", "copy", joined])
+    mix = os.path.join(p, "audio", "mix.wav")
+    if os.path.exists(mix):
+        run(["ffmpeg", "-y", "-v", "error", "-i", joined, "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+             "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out])
+    else:
+        run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", out])
+    return os.path.exists(out)
 
 
 def ff_lines(cmd):

@@ -23,6 +23,9 @@ self-refinement can make things worse, so one prioritised fix per round, at most
 | change per beat | frame difference (10 fps, 270x480) | peak < 0.6 fails, mean < 0.08 warns | the beat needs a visible change at its stressed word |
 | longest still stretch | frame difference | > 3 s fails | |
 
+Render settings: `SHORTS_RENDER_CHUNK` (seconds, default 6; `SHORTS_RENDER_CHUNK_TIMEOUT` 600 s per chunk, then retry; chunks keep browser memory bounded and are joined
+losslessly with the final mix muxed on), `SHORTS_RENDER_WORKERS` (default auto; 1-2 on GPU-less Linux), `SHORTS_RENDER_QUALITY`.
+
 ## Critic (`shorts-critic` agent)
 Inputs: `sheets/*.png`, `storyboard.json`, `art/sheet.json`. Never the builder's reasoning or code. Answer each with
 yes / no / cannot-judge; every "no" gives time, beat, element and one code-level fix.

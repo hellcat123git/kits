@@ -12,11 +12,15 @@
     #lights-out { position: absolute; inset: 0; background: #02040B; opacity: 0; pointer-events: none; }
     #word { position: absolute; left: 72px; top: 300px; font-family: var(--font-display); font-size: 132px;
       letter-spacing: 0.02em; color: var(--warm); visibility: hidden; }
-    #meters { position: absolute; left: 72px; top: 460px; width: 760px; visibility: hidden; }
+    #reads { position: absolute; left: 260px; top: 300px; width: 560px; text-align: center; font-family: var(--font-display);
+      font-size: 56px; color: var(--ink); background: rgba(14,27,61,0.85); border-radius: 28px; padding: 10px 0 16px; visibility: hidden; }
+    #reads b { color: var(--hero); }
+    #meters { box-sizing: border-box; padding: 14px 28px 26px; border-radius: 28px; background: rgba(14,27,61,0.82);
+      position: absolute; left: 60px; top: 452px; width: 800px; visibility: hidden; }
     .meter { height: 44px; border-radius: 22px; background: rgba(255,255,255,0.14); margin: 18px 0 6px; position: relative; overflow: hidden; }
     .meter i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 22px; }
     .mlabel { font-family: var(--font-body); font-weight: 600; font-size: 46px; color: var(--ink); opacity: 0.9; }
-    #gauge { left: 260px; top: 300px; width: 560px; height: 428px; visibility: hidden; }
+    #gauge { left: 290px; top: 390px; width: 500px; height: 382px; visibility: hidden; }
     #liquid-tag { position: absolute; left: 72px; top: 330px; font-family: var(--font-display); font-size: 72px; color: var(--ink); visibility: hidden; }
     #liquid-tag b { color: var(--hero); }
     #pct { position: absolute; left: 0; right: 0; text-align: center; top: 0; font-family: var(--font-display);
@@ -86,9 +90,9 @@
           </svg>
         </div>
         <svg class="out" width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0">
-          <path d="M150 1090 C 300 990 470 1030 600 1005 C 760 975 880 1030 990 1110 C 1060 1170 1100 1260 1120 1400 L -40 1400 C -20 1250 60 1150 150 1090 Z" fill="#E8F1FF"/>
+          <g transform="translate(0 40)"><path d="M150 1090 C 300 990 470 1030 600 1005 C 760 975 880 1030 990 1110 C 1060 1170 1100 1260 1120 1400 L -40 1400 C -20 1250 60 1150 150 1090 Z" fill="#E8F1FF"/>
           <path d="M330 1040 C 420 1015 520 1030 600 1020" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.8"/>
-          <ellipse cx="560" cy="1060" rx="250" ry="26" fill="#9FB4DA" opacity="0.35"/>
+          <ellipse cx="560" cy="1060" rx="250" ry="26" fill="#9FB4DA" opacity="0.35"/></g>
         </svg>
         <svg class="in" width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0">
           <rect id="liquid" x="210" y="-600" width="660" height="3120" fill="#7A3E12"/>
@@ -111,24 +115,28 @@
           <path d="M-500 1640 C -100 1480 200 1560 420 1700 C 600 1810 900 1560 1600 1620 L1600 2600 L-500 2600 Z" fill="#F4F8FF"/>
           <ellipse cx="-30" cy="1250" rx="170" ry="120" fill="#F4F8FF" opacity="0.9"/>
         </svg>
+        <svg class="out" width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0"><g id="flakes" fill="#FFFFFF"></g></svg>
         <svg class="in" width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0"><g id="frost-in" style="opacity:0">
           <g stroke="#CFE9FF" stroke-width="9" stroke-linecap="round" fill="none">
             <path d="M-40 -40 L220 160 M60 -60 L120 260 M-60 120 L260 60 M1120 -40 L860 180 M1000 -60 L940 250 M1140 140 L820 70"/>
             <path d="M-40 1960 L230 1740 M70 1990 L130 1660 M-60 1790 L270 1860 M1120 1960 L850 1730 M1010 1990 L950 1680 M1140 1800 L810 1850"/>
           </g>
-          <defs><radialGradient id="edgehaze" cx="0.5" cy="0.5" r="0.7"><stop offset="0.6" stop-color="#CFE9FF" stop-opacity="0"/><stop offset="1" stop-color="#CFE9FF" stop-opacity="0.55"/></radialGradient></defs>
-          <rect x="-200" y="-200" width="1480" height="2320" fill="url(#edgehaze)"/></g>
+</g>
         </svg>
       </div>
     </div>
+    <div id="frost-edge" style="position:absolute;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 180px 60px rgba(207,233,255,0.55)"></div>
     <div id="lights-out"></div>
+    <div id="warm-glow" style="position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(120% 55% at 50% 108%, rgba(255,159,28,0.75), rgba(255,159,28,0) 70%)"></div>
     <div id="hud">
-      <div id="liquid-tag">the liquid <b>→</b></div><div id="word">WARM</div><div id="word-cold" style="position:absolute;left:72px;top:300px;font-family:var(--font-display);font-size:132px;letter-spacing:0.02em;color:var(--cold);visibility:hidden">COLD</div>
+      <div id="reads">phone reads <b id="readsN">40%</b></div><div id="liquid-tag">the liquid <b>→</b></div><div id="word">WARM</div><div id="word-cold" style="position:absolute;left:72px;top:300px;font-family:var(--font-display);font-size:132px;letter-spacing:0.02em;color:var(--cold);visibility:hidden">COLD</div>
       <div id="meters">
         <div class="mlabel">power the battery can give</div><div class="meter"><i id="supply" style="background:var(--hero)"></i></div>
-        <div class="mlabel" id="dlabel" style="opacity:0"><svg width="54" height="40" viewBox="0 0 54 40" style="position:relative;vertical-align:-4px;margin-right:12px"><rect x="2" y="8" width="50" height="30" rx="7" fill="#FB5607"/><rect x="17" y="2" width="20" height="10" rx="3" fill="#FB5607"/><circle cx="27" cy="23" r="9" fill="#0E1B3D"/><circle cx="27" cy="23" r="4" fill="#F1F5F9"/></svg>power the camera needs</div><div class="meter" id="dmeter" style="opacity:0"><i id="demand" style="background:var(--accent)"></i></div>
       </div>
-      <svg id="gauge" viewBox="0 0 380 290">
+      <div id="dwrap" style="position:absolute;left:60px;top:612px;width:800px;box-sizing:border-box;padding:14px 28px 26px;border-radius:28px;background:rgba(14,27,61,0.82);opacity:0">
+        <div class="mlabel" id="dlabel"><svg width="54" height="40" viewBox="0 0 54 40" style="position:relative;vertical-align:-4px;margin-right:12px"><rect x="2" y="8" width="50" height="30" rx="7" fill="#FB5607"/><rect x="17" y="2" width="20" height="10" rx="3" fill="#FB5607"/><circle cx="27" cy="23" r="9" fill="#0E1B3D"/><circle cx="27" cy="23" r="4" fill="#F1F5F9"/></svg>power the camera needs</div><div class="meter" id="dmeter"><i id="demand" style="background:var(--accent)"></i></div>
+      </div>
+      <svg id="gauge" viewBox="0 0 380 290"><rect x="0" y="0" width="380" height="290" rx="34" fill="#0E1B3D" opacity="0.82"/>
         <path d="M30 210 A160 160 0 0 1 350 210" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="34" stroke-linecap="round"/>
         <path d="M30 210 A160 160 0 0 1 80 95" fill="none" stroke="#EF233C" stroke-width="34" stroke-linecap="round"/>
         <text x="190" y="280" text-anchor="middle" font-size="34" fill="#F1F5F9" style="font-family:var(--font-body)">voltage</text>
@@ -186,10 +194,16 @@
       return sm(S.t(7), S.stress(7)) * (1 - sm(S.t(11), S.stress(11)));
     };
     const mix = (a, b, k) => "#" + [0, 2, 4].map(i => Math.round(parseInt(a.substr(i + 1, 2), 16) * (1 - k) + parseInt(b.substr(i + 1, 2), 16) * k).toString(16).padStart(2, "0")).join("");
+    const flakesG = document.getElementById("flakes"), flakes = [];
+    for (let i = 0; i < 34; i++) { const f = document.createElementNS(NS, "circle"); const r = 3 + rnd() * 6;
+      f.setAttribute("r", r); f.setAttribute("opacity", 0.45 + r / 18); flakesG.appendChild(f);
+      flakes.push({ el: f, x: rnd() * 1200 - 60, y: rnd() * 2300, v: 40 + r * 14, ph: rnd() * 6.28 }); }
     const clock = { t: 0 };
     S.tl.to(clock, { t: TIMING.duration, duration: TIMING.duration, ease: "none", onUpdate: () => {
       const d = dist[Math.min(dist.length - 1, Math.round(clock.t / DT))];
       const jitter = speedAt(clock.t) < 60 ? 0.35 : 1;
+      for (const f of flakes) { f.el.setAttribute("cx", f.x + Math.sin(clock.t * 0.9 + f.ph) * 26);
+        f.el.setAttribute("cy", ((f.y + clock.t * f.v) % 2300) - 190); }
       const v = speedAt(clock.t), jam = jamAt(clock.t), len = Math.min(110, v * 0.18), k = coldAt(clock.t);
       const shake = jam > 0.3 && clock.t < S.t(10) ? 7 * jam : 0, col = mix("#D9961A", "#7FB8E0", k);
       for (const o of ions) {
@@ -204,9 +218,10 @@
     // ---- beat 1 (hook): frame 0 already shows the phone at 40%. Push in; the battery cell fills on "forty".
     // critique-1 top fix: big phone, high in frame (centre y≈640, above the caption band), 40% lit from frame 0.
     S.set("#pct, #pct-wrap, #screen-on", { autoAlpha: 1 }, 0);
-    const pctN = { v: 47 }, pctEl = document.getElementById("pct");
+    S.set("#frost", { opacity: 0.3 }, 0); // tension from frame 0: frost is already on the phone
+    const pctN = { v: 43 }, pctEl = document.getElementById("pct");
     const showPct = () => { pctEl.textContent = Math.round(pctN.v) + "%"; };
-    S.tl.fromTo(pctN, { v: 47 }, { v: 40, duration: S.stress(1) - 0.25, ease: "power2.in", onUpdate: showPct, immediateRender: true }, 0.2);
+    S.tl.fromTo(pctN, { v: 43 }, { v: 40, duration: S.stress(1) - 0.25, ease: "power2.in", onUpdate: showPct, immediateRender: true }, 0.2);
     S.tl.set(pctN, { v: 40, onComplete: showPct }, S.t(12));
     S.lookAt("#phone", 0, { z: 1.2, dy: 267, dur: 0.001 });
     S.lookAt("#phone", 0.2, { z: 1.34, dy: 239, dur: 3.6, ease: "power2.inOut" });
@@ -215,7 +230,7 @@
     S.tl.fromTo("#cellfill", { fill: "#FFB703" }, { keyframes: [{ fill: "#FFE08A", duration: 0.12 }, { fill: "#FFB703", duration: 0.3 }] }, S.stress(1, -0.05));
 
     // ---- beat 2: frost creeps over the phone; the screen snaps off on "dies".
-    S.to("#frost", { opacity: 1 }, S.t(2), S.stress(2) - S.t(2), "power1.in");
+    S.to("#frost", { opacity: 0.85 }, S.t(2), S.stress(2) - S.t(2), "power1.in");
     S.hide("#screen-on, #pct-wrap", S.stress(2));
     S.kick(S.stress(2), 9);
 
@@ -225,12 +240,15 @@
     S.set("#battery", { opacity: 1 }, S.t(3));
     S.draw("#battery .draw", S.t(3), 0.9);
     S.pop("#mini circle", S.w(3, "still", -0.4), { stagger: 0.06, dur: 0.3 });
-    S.lookAt("#battery", S.t(3) + 0.3, { fill: 0.45, dur: S.stress(3) - S.t(3) });
+    S.set("#battery rect.draw", { attr: { "fill-opacity": 0 } }, 0);
+    S.to("#battery rect.draw", { attr: { "fill-opacity": 1 } }, S.t(3) + 0.8, 0.4);
+    S.lookAt("#battery", S.t(3) + 0.3, { fill: 0.36, dy: 170, dur: S.stress(3) - S.t(3) });
 
     // ---- beat 4: zoom-through into the battery; we land inside, the same amber dots now big ions.
     S.zoomThrough("#battery", S.t(4), { z: 14, dur: 1.0, hide: ".out", show: ".in", reset: { x: 540, y: 960, z: 1.35, r: 0 } });
     S.move({ z: 1.12 }, S.t(4) + 1.0, 1.2, "power3.out");
-        S.pop("#hero-ion", S.w(4, "ions"), { from: 0.4, dur: 0.45 });
+        S.pop("#hero-ion", S.t(4) + 0.75, { from: 0.4, dur: 0.45 });
+    S.set(".layer.far", { filter: "none" }, S.t(4) + 1.0);
 
     // ---- beat 5: the hero ion swims left to right; the camera follows it.
     const hero = { x: 300, y: 760 };
@@ -249,39 +267,50 @@
     S.to("#supply", { width: "100%" }, S.w(6, "fast", -0.05), 0.35, "power3.out");
 
     // ---- beat 7: cold. Colour script flips to icy, frost grows in from the edges, ions crawl; push to the hero.
-    S.to("#liquid", { attr: { fill: C.liquid_cold } }, S.t(7), S.stress(7) - S.t(7), "power1.inOut");
-    S.to("#deep", { attr: { fill: "#0B1E38" } }, S.t(7), S.stress(7) - S.t(7), "power1.inOut");
-    S.to("#frost-in", { opacity: 1 }, S.t(7), S.stress(7) - S.t(7), "power1.in");
-    S.hide("#word", S.t(7)); S.pop("#word-cold", S.t(7) + 0.02, { from: 0.8, dur: 0.35 });
-    S.to("#supply", { width: "30%", backgroundColor: C.cold }, S.t(7), S.stress(7) - S.t(7));
+    const c7 = S.w(7, "cold", -0.1);
+    S.to("#liquid", { attr: { fill: C.liquid_cold } }, c7, 0.7, "power2.out");
+    S.to("#deep", { attr: { fill: "#0B1E38" } }, c7, 0.7, "power2.out");
+    S.to("#frost-in, #frost-edge", { opacity: 1 }, c7, S.stress(7) - c7, "power1.in");
+    S.hide("#word", c7); S.pop("#word-cold", c7 + 0.02, { from: 0.8, dur: 0.35 });
+    S.to("#supply", { width: "30%", backgroundColor: C.cold }, c7, 0.7, "power2.out");
     S.tl.to(hero, { x: 590, duration: S.end(10) - S.t(7), ease: "power1.out", onUpdate: placeHero }, S.t(7));
     S.move({ x: 560, y: 860, z: 1.45 }, S.t(7), S.stress(7) - S.t(7) + 0.3, "power2.inOut");
 
     // ---- beat 8: the camera needs a burst. Demand bar shoots past supply on "burst".
     S.move({ z: 1.3 }, S.t(8), 1.0);
-    S.to("#dlabel, #dmeter", { opacity: 1 }, S.t(8), 0.3);
+    S.to("#hero-ion", { scale: 0.7, transformOrigin: "50% 50%" }, S.t(8), 0.6);
+    S.to("#dwrap", { opacity: 1 }, S.t(8), 0.3);
     S.to("#demand", { width: "95%" }, S.stress(8), 0.45, "power4.out");
     S.kick(S.stress(8) + 0.3, 4);
 
     // ---- beat 9 (twist): ions jam, voltage needle falls on "sags".
-    S.to("#word-cold, #meters", { autoAlpha: 0 }, S.t(9) - 0.05, 0.25);
+    S.to("#word-cold, #meters, #dwrap", { autoAlpha: 0 }, S.t(9) - 0.05, 0.25);
     S.show("#gauge", S.t(9) + 0.22); S.pop("#gauge", S.t(9) + 0.22, { from: 0.85, dur: 0.4 });
     S.to("#needle", { attr: { transform: "rotate(-20 190 210)" } }, S.t(9) + 0.45, S.stress(9) - S.t(9) - 0.45, "power2.in");
     S.kick(S.stress(9), 5);
-    S.move({ x: 520, y: 770, z: 1.25 }, S.t(9), 1.6, "power2.inOut");
+    S.lookAt("#hero-pos", S.t(9), { z: 1.25, dx: 280, dy: 24, dur: 1.6, ease: "power2.inOut" }); // hero between gauge and captions
 
     // ---- beat 10: needle into the red on "empty"; lights out on "shuts".
     S.to("#needle", { attr: { transform: "rotate(-62 190 210)" } }, S.w(10, "empty") - 0.1, 0.5, "power3.in");
     S.to("#lights-out", { opacity: 0.8 }, S.stress(10), 0.25, "power2.in");
     S.kick(S.stress(10), 6);
-    S.drift(S.t(10), S.end(10) - S.t(10), 0.04);
+    S.pop("#reads", S.t(10) + 0.1, { from: 0.85, dur: 0.35 });
+    const rd = { v: 40 }, rdEl = document.getElementById("readsN");
+    S.tl.fromTo(rd, { v: 40 }, { v: 0, duration: 0.5, ease: "power2.in", immediateRender: false,
+      onUpdate: () => { rdEl.textContent = Math.round(rd.v) + "%"; } }, S.w(10, "empty", -0.1));
+    S.to("#readsN", { color: C.danger }, S.w(10, "empty", 0.3), 0.15);
+    S.lookAt("#hero-pos", S.t(10), { z: 1.6, dx: 288, dy: 19, dur: S.stress(10) - S.t(10), ease: "sine.inOut" });
 
     // ---- beat 11 (payoff): warm it up. Lights back, colour script back to amber, frost melts, ions zip.
-    S.to("#lights-out", { opacity: 0 }, S.t(11), 0.6);
+    S.to("#lights-out", { opacity: 0 }, S.t(11), 0.35);
+    S.to("#warm-glow", { opacity: 1 }, S.t(11), 0.5, "power2.out");
+    S.to("#warm-glow", { opacity: 0 }, S.stress(11) + 0.6, 0.8);
+    S.hide("#reads", S.t(11));
+    S.to("#hero-ion", { scale: 1 }, S.t(11), 0.5);
     S.to("#gauge", { autoAlpha: 0 }, S.t(11), 0.4);
     S.to("#liquid", { attr: { fill: C.liquid_warm } }, S.t(11), S.stress(11) - S.t(11));
     S.to("#deep", { attr: { fill: "#3A1D08" } }, S.t(11), S.stress(11) - S.t(11));
-    S.to("#frost-in", { opacity: 0 }, S.t(11), S.stress(11) - S.t(11));
+    S.to("#frost-in, #frost-edge", { opacity: 0 }, S.t(11), S.stress(11) - S.t(11));
     S.tl.to(hero, { x: 900, duration: 0.7, ease: "power3.inOut", onUpdate: placeHero }, S.stress(11) - 0.1);
     S.to("#dock-glow", { opacity: 1 }, S.stress(11) + 0.6, 0.15);
     S.to("#dock-glow", { opacity: 0 }, S.stress(11) + 0.8, 0.5);
@@ -289,6 +318,7 @@
 
     // ---- beat 12 (button): pull back out of the battery to the same phone; screen relights at 40% (callback to beat 1).
     S.hide(".in", S.t(12)); S.show(".out", S.t(12));
+    S.set(".layer.far", { filter: "blur(2px) saturate(0.75)" }, S.t(12));
     // seam 11->12: we leave through the same x-ray battery we entered by, then it fades back into the phone.
     S.set("#battery", { opacity: 1 }, S.t(12)); S.set("#body", { opacity: 0.35 }, S.t(12)); S.set("#frost", { opacity: 0 }, S.t(12));
     S.to("#battery", { opacity: 0 }, S.t(12) + 0.5, 0.6); S.to("#body", { opacity: 1 }, S.t(12) + 0.5, 0.6);

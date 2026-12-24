@@ -71,3 +71,10 @@ values, not research results. All of these are built into director.js helpers.
 - Speed reads through trails: a line behind each moving thing, length ∝ speed, gone when it stops.
 - Leave a world the way you entered it: the zoom-out of the ending starts on the same x-ray/door/portal you went in by.
 - After a fix, `snap.sh` the changed beats (seconds) before paying for a full render.
+- Aim the camera with `lookAt(selector)`, never hand-computed world coordinates: the rig's layer depths make mental
+  maths wrong. For a moving subject, pass `dx`/`dy` for its position at that time relative to its build-time position.
+- HUD over a busy stage gets a solid plate (`rgba(bg, 0.82)`, radius 28). Each row that appears later gets its own plate,
+  so no empty box waits on screen.
+- A number the story turns on (the phone *thinks* it's empty) is shown as a readout that changes on the word.
+- Fills under transforming layers are expensive in software rendering: put edge glows/haze on a fixed overlay outside
+  `#camera`, and switch off the far-layer blur where the far layer is flat colour.

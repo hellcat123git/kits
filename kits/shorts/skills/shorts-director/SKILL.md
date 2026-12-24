@@ -98,7 +98,8 @@ dead stretches, text outside the Shorts safe zone, occlusion, missing media ids)
 `data-layout-allow-*` escape hatches only for deliberate layering, never to silence a real problem.
 `python3 $S/gates.py . --render --post` renders `render.mp4`, then checks size (1080x1920), length (≤ 180 s), frozen
 stretches > 3 s, black frames, loudness (-14 ±1.5 LUFS, peak ≤ -1 dBFS), silences and **visible change in every beat**.
-Thresholds and what each failure means: `references/quality.md`.
+Thresholds and what each failure means: `references/quality.md`. Renders run in 6 s chunks (bounded memory, stalled chunks retried). During
+critic rounds render with `SHORTS_RENDER_QUALITY=draft` (several times faster); do the final render at the default quality.
 
 ### 10. Critic (max 3 rounds)
 `python3 $S/sheet.py .` makes contact sheets (beats, seams, safe area, overview). Run the `shorts-critic` agent with only the
