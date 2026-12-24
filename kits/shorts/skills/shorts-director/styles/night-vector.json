@@ -1,0 +1,92 @@
+{
+  "name": "night-vector",
+  "best_for": [
+    "what-if science",
+    "space",
+    "biology",
+    "scale comparisons"
+  ],
+  "not_for": [
+    "true crime",
+    "finance advice",
+    "code tutorials"
+  ],
+  "stage_hint": "an illustrated scene that FILLS the frame (planet surface, body cross-section, city at night); never an empty void",
+  "colors": {
+    "bg": "#0E1B3D",
+    "bg2": "#1B2F66",
+    "ink": "#F1F5F9",
+    "hero": "#FFB703",
+    "accent": "#FB5607",
+    "muted": "#5B6FB5",
+    "danger": "#EF233C",
+    "caption_ink": "#FFFFFF",
+    "caption_active": "#FFB703",
+    "caption_stroke": "10px #0E1B3D"
+  },
+  "fonts": {
+    "display": {
+      "family": "Bricolage Grotesque",
+      "package": "@fontsource/bricolage-grotesque",
+      "weight": 800
+    },
+    "body": {
+      "family": "Bricolage Grotesque",
+      "package": "@fontsource/bricolage-grotesque",
+      "weight": 500
+    },
+    "caption": {
+      "family": "Bricolage Grotesque",
+      "package": "@fontsource/bricolage-grotesque",
+      "weight": 800
+    }
+  },
+  "type": {
+    "title": 104,
+    "number": 220,
+    "label": 46,
+    "caption": 78
+  },
+  "shape": {
+    "stroke": 0,
+    "radius": 28,
+    "shadow": "none",
+    "glow": "soft, only on light sources"
+  },
+  "texture": {
+    "grain": 0.06
+  },
+  "motion": {
+    "personality": "bouncy and warm: things pop with overshoot, camera glides",
+    "ease": {
+      "enter": "back.out(1.6)",
+      "move": "power3.inOut",
+      "exit": "power2.in",
+      "settle": "power2.out",
+      "camera": "power3.inOut"
+    },
+    "dur": {
+      "fast": 0.3,
+      "base": 0.55,
+      "slow": 1.0,
+      "camera": 1.4
+    }
+  },
+  "camera": [
+    "slow push during holds",
+    "zoom-through into objects",
+    "pull back to reveal scale"
+  ],
+  "transitions": [
+    "zoom_through",
+    "match",
+    "cut"
+  ],
+  "bans": [
+    "empty dark void with small floating things",
+    "particle fields as filler",
+    "purple-to-blue gradients",
+    "glow on everything"
+  ],
+  "assets": "svg"
+}

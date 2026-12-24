@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "name": "shorts",
+  "version": "2026.12.0",
+  "title": "Shorts director kit",
+  "summary": "Directs YouTube Shorts that look human-made, not AI slop: three storylines, one world with a hero that changes state, a style chosen and locked as numbers, an A/V storyboard where the voice is the clock, code-built camera moves with parallax depth, word-synced captions and timed sound, measured gates, a fresh critic, review page, private upload. Free local stack (HyperFrames, GSAP, Kokoro, FFmpeg).",
+  "use_when": [
+    "make a YouTube Short, Reel or TikTok-style explainer",
+    "turn an idea or script into a video",
+    "faceless explainer channel",
+    "my AI videos look like slop / have no camera motion or depth",
+    "upload a finished Short"
+  ],
+  "harnesses": { "claude-code": "supported", "codex": "experimental" },
+  "skills": ["shorts-director"],
+  "agents": ["shorts-critic", "shorts-fact-checker"],
+  "instructions": "instructions.md",
+  "gitignore": [".shorts-secrets/", "shorts/*/node_modules/", "shorts/*/.venv/", "shorts/*/.hyperframes/", "shorts/*/render*.mp4", "shorts/*/audio/beats/"],
+  "tools": [
+    { "name": "node", "check": "node --version", "required": true, "why": "HyperFrames 0.10.68 renderer (Node >= 22.19), installed per project", "install": { "brew": "node", "apt": "nodejs" } },
+    { "name": "ffmpeg", "check": "ffmpeg -version", "required": true, "why": "render encoding, audio mix, loudness and frame gates, contact sheets", "install": { "brew": "ffmpeg", "apt": "ffmpeg" } },
+    { "name": "python3", "check": "python3 --version", "required": true, "why": "storyboard lint, voice, mix, gates, sheets, review, upload (standard library only)", "install": { "brew": "python", "apt": "python3" } },
+    { "name": "uv", "check": "uv --version", "required": false, "why": "creates the per-project venv for local Kokoro voice (falls back to python3 -m venv)", "install": { "brew": "uv", "pipx": "pipx install uv==0.11.32" } },
+    { "name": "chrome", "check": "npx --no-install hyperframes doctor", "required": false, "why": "HyperFrames finds or manages a headless Chrome itself; run its doctor inside a project", "install": {} }
+  ],
+  "keys": [],
+  "hosts": ["registry.npmjs.org", "pypi.org", "files.pythonhosted.org", "github.com", "objects.githubusercontent.com", "huggingface.co", "www.googleapis.com", "oauth2.googleapis.com", "accounts.google.com"]
+}

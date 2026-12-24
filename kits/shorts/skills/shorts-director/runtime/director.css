@@ -1,0 +1,36 @@
+/* director.css: base frame, layers and captions for a 1080x1920 Short. Colours and fonts come from art.css
+ * (generated from the locked art sheet by scripts/art.py). Shorts kit, MIT. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg);
+  font-family: var(--font-body); color: var(--ink); }
+#camera, .layer { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+#camera { overflow: visible; }
+.layer { will-change: transform; }
+/* Depth cues: far layers are softer and lower in contrast (atmospheric perspective). */
+.layer.far { filter: blur(var(--far-blur, 2px)) saturate(0.75); opacity: 0.85; }
+.layer.near { filter: blur(var(--near-blur, 0px)); }
+.abs { position: absolute; }
+.scene { position: absolute; inset: 0; }
+
+/* Text that stays still on the frame (titles, numbers): put it in #hud, never in a moving layer. */
+#hud { position: absolute; inset: 0; pointer-events: none; }
+.title { position: absolute; left: 72px; right: 72px; top: 300px; font-family: var(--font-display);
+  font-size: var(--type-title, 96px); line-height: 1.02; letter-spacing: -0.02em; color: var(--ink); }
+.big-number { font-family: var(--font-display); font-size: var(--type-number, 200px); line-height: 0.9; color: var(--hero); }
+.label { font-family: var(--font-body); font-size: var(--type-label, 44px); font-weight: 600; color: var(--ink); }
+
+/* Captions: inside the Shorts safe box (x 48-888, y 288-1248). Band 1060-1240 px. Centred with GSAP xPercent -50. */
+#captions { position: absolute; left: 60px; width: 820px; top: 1060px; height: 180px; display: flex;
+  align-items: center; justify-content: center; text-align: center; }
+.cap-chunk { position: absolute; left: 50%; width: max-content; max-width: 820px;
+  padding: 10px 26px 16px; border-radius: 22px; background: var(--caption-pill, rgba(8, 12, 32, 0.62));
+  font-family: var(--font-caption, var(--font-display));
+  font-size: var(--type-caption, 76px); font-weight: 800; line-height: 1.05; color: var(--caption-ink, #fff);
+  -webkit-text-stroke: var(--caption-stroke, 0); paint-order: stroke fill;
+  text-shadow: var(--caption-shadow, 0 6px 0 rgba(0,0,0,0.35)); text-transform: var(--caption-case, none); }
+.cap-word.on { color: var(--caption-active, var(--hero)); }
+
+/* Optional texture overlay (grain/paper) from the art sheet. */
+#grain { position: absolute; inset: -50%; pointer-events: none; opacity: var(--grain, 0);
+  background-image: var(--grain-image, none); mix-blend-mode: overlay; }

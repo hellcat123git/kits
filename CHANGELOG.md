@@ -14,8 +14,16 @@ CalVer: `YYYY.M.PATCH`. Each entry says what it was checked against.
   772ddef), `editor` and `claim-checker` agents, `lint.sh` (Vale 3.33.1 + write-good/Readability/ai-tells, markdownlint-cli2
   0.25.0, TODO check, optional lychee) and `count.py` (X-weighted length, LinkedIn/YouTube limits, chapter check).
   Fixes from a scripted writing session (thread separators, edit-only and short-piece paths, no-subagent fallback, lint noise).
+- `shorts` kit (beta), built from `research/shorts-quality/` and `research/youtube-pipeline/`: `shorts-director` skill
+  (12-step directed workflow with human gates; `director.js` runtime: camera rig over depth layers, lookAt/push/drift/
+  zoomThrough, word-timed captions, state-change helpers; 8 locked style presets; `storyboard_lint.py`, per-beat
+  `voice.py` (Kokoro via HyperFrames 0.10.68), `mix.py` (SFX at stressed words, ducking, two-pass -14 LUFS),
+  `gates.py` (HyperFrames check with craft findings escalated, then freeze/black/loudness/per-beat motion on the MP4),
+  `snap.sh`, `sheet.py`, `review.py`, `upload.py` (private by default, dry run unless `--yes`), generated SFX),
+  `shorts-critic` and `shorts-fact-checker` agents, worked example `cold-battery`.
 - Installer: `output_styles` in kit.json → `.claude/output-styles/`. Validator checks them.
-- Tests: kits CLI 60 cases (learning and content installs side by side, review queue, Anki export, Codex target, length and voice checks).
+- Tests: kits CLI 68 cases (shorts install, scaffold, storyboard lint accepts the example and rejects a slideshow);
+  earlier: 60 cases (learning and content installs side by side, review queue, Anki export, Codex target, length and voice checks).
 
 ## 2026.12.0 - 2026-12-24
 Checked against: Claude Code 2.1.357, Codex CLI 0.180.0 (experimental), SkillSpector 2.14.0.

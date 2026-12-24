@@ -1,0 +1,440 @@
+{
+ "video": {
+  "title_working": "Why your phone dies in the cold (at 40%)",
+  "duration_target_s": 45,
+  "wps": 2.8,
+  "archetype": "mechanism",
+  "question": "Why does a phone shut down in the cold when it still says 40%?",
+  "payoff": "The charge is still there; cold liquid slows the ions so the battery can't deliver bursts, voltage sags and the phone shuts itself off. Warm it and the 40% comes back.",
+  "hook": {
+   "type": "claim",
+   "frame0": "a phone lying in night snow, screen showing a battery at 40%",
+   "line": "Your phone says forty percent."
+  },
+  "open_loops": [
+   {
+    "opened_beat": 2,
+    "paid_beat": 11
+   }
+  ],
+  "stage": {
+   "id": "phone",
+   "desc": "one phone in the snow; its battery inside is the same world, entered by zoom-through",
+   "states": [
+    "phone-40",
+    "phone-dead",
+    "xray",
+    "inside",
+    "flow",
+    "warm-fast",
+    "cold-slow",
+    "demand",
+    "sag",
+    "shutdown",
+    "warming",
+    "phone-back"
+   ]
+  },
+  "hero": {
+   "id": "hero-ion",
+   "desc": "one amber lithium ion, slightly bigger, with a highlight",
+   "fixed_color": "hero"
+  },
+  "continuity": {
+   "primary": "stage",
+   "transitions": [
+    "cut",
+    "zoom_through"
+   ]
+  },
+  "color_script": [
+   {
+    "beats": [
+     1,
+     3
+    ],
+    "bg": "night snow",
+    "mood": "calm, then dread"
+   },
+   {
+    "beats": [
+     4,
+     6
+    ],
+    "bg": "warm amber liquid",
+    "mood": "lively"
+   },
+   {
+    "beats": [
+     7,
+     10
+    ],
+    "bg": "icy blue liquid",
+    "mood": "stuck"
+   },
+   {
+    "beats": [
+     11,
+     12
+    ],
+    "bg": "warm again",
+    "mood": "relief"
+   }
+  ],
+  "ending": {
+   "type": "callback",
+   "echoes_beat": 1
+  },
+  "style": "night-vector",
+  "voice": {
+   "id": "am_michael",
+   "speed": 1.0
+  }
+ },
+ "beats": [
+  {
+   "n": 1,
+   "role": "hook",
+   "vo": "Your phone says forty percent.",
+   "stress": "forty",
+   "pause_after_s": 0.15,
+   "on_screen": "phone in snow, big 40% on its screen",
+   "change": "count",
+   "change_desc": "battery number counts down to 40 as the camera pushes in",
+   "state_before": "phone-40",
+   "state_after": "phone-40",
+   "camera": {
+    "verb": "push",
+    "target": "phone"
+   },
+   "persists": [
+    "phone"
+   ],
+   "transition_in": "none",
+   "text_overlay": null,
+   "sfx": [
+    {
+     "name": "tick",
+     "at": "stress"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "role": "setup",
+   "vo": "Then the cold hits, and it just dies.",
+   "stress": "dies",
+   "pause_after_s": 0.35,
+   "on_screen": "frost creeps over the phone; the screen snaps to black",
+   "change": "state",
+   "change_desc": "frost grows, screen off on 'dies'",
+   "state_before": "phone-40",
+   "state_after": "phone-dead",
+   "camera": {
+    "verb": "kick",
+    "target": "phone"
+   },
+   "persists": [
+    "phone"
+   ],
+   "transition_in": "none",
+   "text_overlay": null,
+   "sfx": [
+    {
+     "name": "thud",
+     "at": "stress",
+     "db": -4
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "role": "turn",
+   "vo": "But the charge didn't vanish. It's still in there.",
+   "stress": "still",
+   "pause_after_s": 0.2,
+   "on_screen": "x-ray: the battery inside the dead phone glows, still full of amber dots",
+   "change": "reveal",
+   "change_desc": "phone body fades to x-ray, battery outline draws on",
+   "state_before": "phone-dead",
+   "state_after": "xray",
+   "camera": {
+    "verb": "push",
+    "target": "battery"
+   },
+   "persists": [
+    "phone"
+   ],
+   "transition_in": "none",
+   "text_overlay": null,
+   "sfx": [
+    {
+     "name": "riser",
+     "at": "start",
+     "db": -14
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "role": "mechanism",
+   "vo": "Zoom in, and it's full of lithium ions.",
+   "stress": "ions",
+   "pause_after_s": 0.15,
+   "on_screen": "we dive into the battery: a liquid between two walls, full of amber ions",
+   "change": "camera",
+   "change_desc": "zoom-through into the battery",
+   "state_before": "xray",
+   "state_after": "inside",
+   "camera": {
+    "verb": "zoom_through",
+    "target": "battery"
+   },
+   "persists": [
+    "phone",
+    "hero-ion"
+   ],
+   "transition_in": "zoom_through",
+   "text_overlay": null,
+   "sfx": [
+    {
+     "name": "whoosh-long",
+     "at": "start",
+     "offset": -0.2,
+     "db": -6
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "role": "mechanism",
+   "vo": "To power your phone, they swim through a liquid, from one side to the other.",
+   "stress": "swim",
+   "pause_after_s": 0.2,
+   "on_screen": "ions travel from the left wall to the right wall; label 'liquid'",
+   "change": "move",
+   "change_desc": "ions start flowing left to right; camera follows the hero ion",
+   "state_before": "inside",
+   "state_after": "flow",
+   "camera": {
+    "verb": "follow",
+    "target": "hero-ion"
+   },
+   "persists": [
+    "phone",
+    "hero-ion"
+   ],
+   "transition_in": "none",
+   "text_overlay": null,
+   "sfx": [
+    {
+     "name": "swish",
+     "at": "stress"
+    }
+   ],
+   "internal_motion": "ions keep flowing; camera follows the hero"
+  },
+  {
+   "n": 6,
+   "role": "rung",
+   "vo": "When it's warm, they're fast. Your phone gets all the power it asks for.",
+   "stress": "fast",
+   "pause_after_s": 0.2,
+   "on_screen": "ions zip across; power meter on top is full",
+   "change": "state",
+   "change_desc": "ions speed up, power bar fills",
+   "state_before": "flow",
+   "state_after": "warm-fast",
+   "camera": {
+    "verb": "pull",
+    "target": "liquid"
+   },
+   "persists": [
+    "phone",
+    "hero-ion"
+   ],
+   "transition_in": "none",
+   "text_overlay": "WARM",
+   "sfx": [
+    {
+     "name": "pop",
+     "at": "stress"
+    }
+   ],
+   "internal_motion": "ions zip; power bar fills on 'power'"
+  },
+  {
+   "n": 7,
+   "role": "rung",
+   "vo": "But in the cold, that liquid turns sluggish, like syrup.",
+   "stress": "syrup",
+   "pause_after_s": 0.25,
+   "on_screen": "frost creeps in from the edges, liquid turns icy blue, ions crawl",
+   "change": "state",
+   "change_desc": "colour script flips warm to icy; ions slow down",
+   "state_before": "warm-fast",
+   "state_after": "cold-slow",
+   "camera": {
+    "verb": "push",
+    "target": "hero-ion"
+   },
+   "persists": [
+    "phone",
+    "hero-ion"
+   ],
+   "transition_in": "none",
+   "text_overlay": "COLD",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": "start",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "role": "rung",
+   "vo": "Now open the camera. That needs a sudden burst of power.",
+   "stress": "burst",
+   "pause_after_s": 0.15,
+   "on_screen": "a demand bar on top shoots up past the supply bar",
+   "change": "state",
+   "change_desc": "demand spike appears above the liquid",
+   "state_before": "cold-slow",
+   "state_after": "demand",
+   "camera": {
+    "verb": "pan",
+    "target": "meter"
+   },
+   "persists": [
+    "phone",
+    "hero-ion"
+   ],
+   "transition_in": "none",
+   "text_overlay": null,
+   "sfx": [
+    {
+     "name": "riser",
+     "at": "start",
+     "db": -12
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "role": "twist",
+   "vo": "The ions can't keep up, so the voltage sags.",
+   "stress": "sags",
+   "pause_after_s": 0.2,
+   "on_screen": "ions jam; a voltage gauge needle drops toward red",
+   "change": "state",
+   "change_desc": "gauge needle falls on 'sags'",
+   "state_before": "demand",
+   "state_after": "sag",
+   "camera": {
+    "verb": "push",
+    "target": "gauge"
+   },
+   "persists": [
+    "phone",
+    "hero-ion"
+   ],
+   "transition_in": "none",
+   "text_overlay": null,
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": "stress",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "role": "twist",
+   "vo": "Your phone sees low voltage, thinks it's empty, and shuts down to protect itself.",
+   "stress": "shuts",
+   "pause_after_s": 0.4,
+   "on_screen": "needle hits the red line; the battery world goes dark",
+   "change": "state",
+   "change_desc": "lights out inside on 'shuts'",
+   "state_before": "sag",
+   "state_after": "shutdown",
+   "camera": {
+    "verb": "hold",
+    "target": null
+   },
+   "persists": [
+    "phone",
+    "hero-ion"
+   ],
+   "transition_in": "none",
+   "text_overlay": null,
+   "sfx": [
+    {
+     "name": "thud",
+     "at": "stress",
+     "db": -5
+    }
+   ],
+   "internal_motion": "needle hits red on 'empty', lights out on 'shuts'"
+  },
+  {
+   "n": 11,
+   "role": "payoff",
+   "vo": "Warm it up in your pocket, and the ions speed up again.",
+   "stress": "speed",
+   "pause_after_s": 0.2,
+   "on_screen": "frost melts, liquid warms back to amber, ions zip again",
+   "change": "state",
+   "change_desc": "colour script back to warm; ions fast",
+   "state_before": "shutdown",
+   "state_after": "warming",
+   "camera": {
+    "verb": "pull",
+    "target": "liquid"
+   },
+   "persists": [
+    "phone",
+    "hero-ion"
+   ],
+   "transition_in": "none",
+   "text_overlay": null,
+   "sfx": [
+    {
+     "name": "swish",
+     "at": "stress"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "role": "button",
+   "vo": "There's your forty percent. It was never gone.",
+   "stress": "never",
+   "pause_after_s": 0.3,
+   "on_screen": "camera pulls back out of the battery to the phone in the snow: 40% again",
+   "change": "camera",
+   "change_desc": "reverse zoom-through back to the phone, screen relights at 40%",
+   "state_before": "warming",
+   "state_after": "phone-back",
+   "camera": {
+    "verb": "pull",
+    "target": "phone"
+   },
+   "persists": [
+    "phone"
+   ],
+   "transition_in": "zoom_through",
+   "text_overlay": null,
+   "sfx": [
+    {
+     "name": "ding",
+     "at": "stress",
+     "db": -10
+    }
+   ]
+  }
+ ]
+}

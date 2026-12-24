@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <script src="vendor/gsap.min.js"></script>
+  <link rel="stylesheet" href="art/art.css" />
+  <link rel="stylesheet" href="runtime/director.css" />
+  <style>
+    /* Scene-specific styles. Use only art-sheet variables: --bg --bg2 --ink --hero --accent --muted --danger. */
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-width="1080" data-height="1920">
+    <!-- The one world. Layers move with the camera by depth: far 0.35, mid 0.7, stage 1, near 1.4. -->
+    <div id="camera">
+      <div class="layer far" data-depth="0.35"></div>
+      <div class="layer mid" data-depth="0.7"></div>
+      <div class="layer stage" data-depth="1"></div>
+      <div class="layer near" data-depth="1.4"></div>
+    </div>
+    <!-- Text that must not move with the world (numbers, titles). -->
+    <div id="hud"></div>
+    <div id="captions" data-track-kind="captions"></div>
+    <audio id="soundtrack" data-start="0" data-duration="__DURATION__" data-track-index="9" src="audio/mix.wav"></audio>
+  </div>
+  <script src="timing.js"></script>
+  <script src="art/art.js"></script>
+  <script src="runtime/director.js"></script>
+  <script>
+    const S = Director.create();
+    S.rig("#camera");
+    // ---- score: one block per storyboard beat, in time order. Times come from the voice: S.t(n), S.w(n, "word"), S.stress(n).
+    // Beat 1 (hook): frame 0 already shows the subject and the question.
+    // S.pop("#hero", S.t(1)).lookAt("#hero", S.stress(1), { fill: 0.5 });
+    S.captions("#captions", { maxWords: 3 });
+    S.done();
+  </script>
+</body>
+</html>

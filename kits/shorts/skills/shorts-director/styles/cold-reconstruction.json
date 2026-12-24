@@ -1,0 +1,89 @@
+{
+  "name": "cold-reconstruction",
+  "best_for": [
+    "true events",
+    "disasters",
+    "investigations",
+    "timelines"
+  ],
+  "not_for": [
+    "jokes",
+    "kids content"
+  ],
+  "stage_hint": "a dark evidence board or 3D-ish map where pins, lines and timestamps accumulate",
+  "colors": {
+    "bg": "#0B0F14",
+    "bg2": "#16202B",
+    "ink": "#E6E9EE",
+    "hero": "#F2C14E",
+    "accent": "#8FB8DE",
+    "muted": "#3C4A5A",
+    "danger": "#E5484D",
+    "caption_ink": "#FFFFFF",
+    "caption_active": "#F2C14E",
+    "caption_stroke": "8px #0B0F14"
+  },
+  "fonts": {
+    "display": {
+      "family": "Archivo",
+      "package": "@fontsource/archivo",
+      "weight": 800
+    },
+    "body": {
+      "family": "IBM Plex Mono",
+      "package": "@fontsource/ibm-plex-mono",
+      "weight": 500
+    },
+    "caption": {
+      "family": "Archivo",
+      "package": "@fontsource/archivo",
+      "weight": 800
+    }
+  },
+  "type": {
+    "title": 92,
+    "number": 200,
+    "label": 38,
+    "caption": 72
+  },
+  "shape": {
+    "stroke": 2,
+    "radius": 2,
+    "shadow": "none"
+  },
+  "texture": {
+    "grain": 0.1
+  },
+  "motion": {
+    "personality": "restrained: slow pushes, timestamps type on, no bounce",
+    "ease": {
+      "enter": "power2.out",
+      "move": "power2.inOut",
+      "exit": "power2.in",
+      "settle": "power2.out",
+      "camera": "sine.inOut"
+    },
+    "dur": {
+      "fast": 0.35,
+      "base": 0.7,
+      "slow": 1.4,
+      "camera": 2.2
+    }
+  },
+  "camera": [
+    "very slow push",
+    "rack to a pinned detail",
+    "hard cut on a new fact"
+  ],
+  "transitions": [
+    "cut",
+    "match"
+  ],
+  "bans": [
+    "gore",
+    "faces of real victims",
+    "dramatised fake footage presented as real",
+    "sirens and jump scares"
+  ],
+  "assets": "svg + public-domain/licensed photos only, always disclosed if synthetic"
+}

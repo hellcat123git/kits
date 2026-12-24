@@ -1,0 +1,93 @@
+{
+  "name": "terminal",
+  "best_for": [
+    "tech news",
+    "AI explainers",
+    "coding tips",
+    "how software works"
+  ],
+  "not_for": [
+    "nature",
+    "history"
+  ],
+  "stage_hint": "one editor/terminal window or system diagram that scrolls, splits and zooms",
+  "colors": {
+    "bg": "#0D1117",
+    "bg2": "#161B22",
+    "ink": "#E6EDF3",
+    "hero": "#FF7B72",
+    "accent": "#79C0FF",
+    "muted": "#30363D",
+    "danger": "#F85149",
+    "caption_ink": "#FFFFFF",
+    "caption_active": "#FF7B72",
+    "caption_stroke": "8px #0D1117"
+  },
+  "fonts": {
+    "display": {
+      "family": "Space Grotesk",
+      "package": "@fontsource/space-grotesk",
+      "weight": 700
+    },
+    "body": {
+      "family": "JetBrains Mono",
+      "package": "@fontsource/jetbrains-mono",
+      "weight": 500
+    },
+    "caption": {
+      "family": "Space Grotesk",
+      "package": "@fontsource/space-grotesk",
+      "weight": 700
+    },
+    "code": {
+      "family": "JetBrains Mono",
+      "package": "@fontsource/jetbrains-mono",
+      "weight": 500
+    }
+  },
+  "type": {
+    "title": 96,
+    "number": 200,
+    "label": 40,
+    "caption": 72
+  },
+  "shape": {
+    "stroke": 2,
+    "radius": 14,
+    "shadow": "none"
+  },
+  "texture": {
+    "grain": 0.03
+  },
+  "motion": {
+    "personality": "snappy: fast cuts, typing, highlight sweeps; no floaty easing",
+    "ease": {
+      "enter": "power4.out",
+      "move": "power4.inOut",
+      "exit": "power3.in",
+      "settle": "power3.out",
+      "camera": "power4.inOut"
+    },
+    "dur": {
+      "fast": 0.18,
+      "base": 0.35,
+      "slow": 0.7,
+      "camera": 0.8
+    }
+  },
+  "camera": [
+    "snap zoom to a line of code",
+    "split screen compare"
+  ],
+  "transitions": [
+    "cut",
+    "match"
+  ],
+  "bans": [
+    "black + acid-green hacker look",
+    "Matrix rain",
+    "fake code that doesn't run",
+    "glowing brain images"
+  ],
+  "assets": "svg + real code/screens you own"
+}

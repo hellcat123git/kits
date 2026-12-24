@@ -1,0 +1,89 @@
+{
+  "name": "data-exhibit",
+  "best_for": [
+    "numbers",
+    "comparisons",
+    "rankings",
+    "economics"
+  ],
+  "not_for": [
+    "emotional stories",
+    "horror"
+  ],
+  "stage_hint": "one chart canvas or measuring device that grows; the same axes all video",
+  "colors": {
+    "bg": "#EEF1F4",
+    "bg2": "#DDE3EA",
+    "ink": "#111827",
+    "hero": "#E63946",
+    "accent": "#1D3557",
+    "muted": "#A8B3C2",
+    "danger": "#E63946",
+    "caption_ink": "#111827",
+    "caption_active": "#E63946",
+    "caption_stroke": "0"
+  },
+  "fonts": {
+    "display": {
+      "family": "Archivo",
+      "package": "@fontsource/archivo",
+      "weight": 800
+    },
+    "body": {
+      "family": "Archivo",
+      "package": "@fontsource/archivo",
+      "weight": 500
+    },
+    "caption": {
+      "family": "Archivo",
+      "package": "@fontsource/archivo",
+      "weight": 800
+    }
+  },
+  "type": {
+    "title": 96,
+    "number": 240,
+    "label": 44,
+    "caption": 72
+  },
+  "shape": {
+    "stroke": 4,
+    "radius": 6,
+    "shadow": "none"
+  },
+  "texture": {
+    "grain": 0
+  },
+  "motion": {
+    "personality": "precise: no overshoot, bars and counters grow on the stressed word",
+    "ease": {
+      "enter": "power3.out",
+      "move": "power3.inOut",
+      "exit": "power2.in",
+      "settle": "power2.out",
+      "camera": "power2.inOut"
+    },
+    "dur": {
+      "fast": 0.25,
+      "base": 0.5,
+      "slow": 0.9,
+      "camera": 1.1
+    }
+  },
+  "camera": [
+    "pan along an axis",
+    "push into one bar",
+    "hold for numbers ≥1.2 s"
+  ],
+  "transitions": [
+    "cut",
+    "match"
+  ],
+  "bans": [
+    "3D pie charts",
+    "dashboard card grids",
+    "more than 5 colours",
+    "numbers without units"
+  ],
+  "assets": "svg"
+}

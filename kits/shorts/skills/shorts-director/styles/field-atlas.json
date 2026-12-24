@@ -1,0 +1,88 @@
+{
+  "name": "field-atlas",
+  "best_for": [
+    "geography",
+    "history of places",
+    "why-here",
+    "routes and borders"
+  ],
+  "not_for": [
+    "abstract maths",
+    "personal stories"
+  ],
+  "stage_hint": "one terrain/map that gets layers (borders, routes, labels) as the story moves",
+  "colors": {
+    "bg": "#A9C6D9",
+    "bg2": "#E8E2D0",
+    "ink": "#1F2A1F",
+    "hero": "#D62828",
+    "accent": "#F77F00",
+    "muted": "#8A9A86",
+    "danger": "#D62828",
+    "caption_ink": "#FFFFFF",
+    "caption_active": "#FFD166",
+    "caption_stroke": "10px #1F2A1F"
+  },
+  "fonts": {
+    "display": {
+      "family": "Space Grotesk",
+      "package": "@fontsource/space-grotesk",
+      "weight": 700
+    },
+    "body": {
+      "family": "Space Grotesk",
+      "package": "@fontsource/space-grotesk",
+      "weight": 500
+    },
+    "caption": {
+      "family": "Space Grotesk",
+      "package": "@fontsource/space-grotesk",
+      "weight": 700
+    }
+  },
+  "type": {
+    "title": 92,
+    "number": 200,
+    "label": 40,
+    "caption": 74
+  },
+  "shape": {
+    "stroke": 3,
+    "radius": 4,
+    "shadow": "soft drop on labels"
+  },
+  "texture": {
+    "grain": 0.08
+  },
+  "motion": {
+    "personality": "documentary: steady flights, routes draw on, labels settle",
+    "ease": {
+      "enter": "power2.out",
+      "move": "power2.inOut",
+      "exit": "power2.in",
+      "settle": "power2.out",
+      "camera": "power2.inOut"
+    },
+    "dur": {
+      "fast": 0.3,
+      "base": 0.6,
+      "slow": 1.2,
+      "camera": 1.8
+    }
+  },
+  "camera": [
+    "flight from region to region",
+    "push to a city",
+    "tilt (roll) ≤4° on reveals"
+  ],
+  "transitions": [
+    "travel",
+    "cut"
+  ],
+  "bans": [
+    "satellite photo backgrounds you have no licence for",
+    "rainbow choropleths",
+    "labels that move with the camera blur"
+  ],
+  "assets": "svg (Natural Earth public-domain shapes)"
+}

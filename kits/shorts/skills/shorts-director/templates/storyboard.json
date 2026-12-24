@@ -1,0 +1,38 @@
+{
+  "video": {
+    "title_working": "",
+    "duration_target_s": 45,
+    "wps": 2.8,
+    "archetype": "mechanism",
+    "question": "one sentence the video answers",
+    "payoff": "the answer, written before the hook",
+    "hook": { "type": "claim", "frame0": "what is on screen at 0.0 s", "line": "<= 12 words" },
+    "open_loops": [{ "opened_beat": 1, "paid_beat": 9 }],
+    "stage": { "id": "stage", "desc": "the one home world", "states": ["state-a", "state-b"] },
+    "hero": { "id": "hero", "desc": "the thing the eye follows", "fixed_color": "hero" },
+    "continuity": { "primary": "stage", "transitions": ["cut", "zoom_through"] },
+    "color_script": [{ "beats": [1, 3], "bg": "bg", "mood": "calm" }],
+    "ending": { "type": "callback", "echoes_beat": 1 },
+    "style": "night-vector",
+    "voice": { "id": "am_michael", "speed": 1.0 }
+  },
+  "beats": [
+    {
+      "n": 1,
+      "role": "hook",
+      "vo": "Spoken words for this beat.",
+      "stress": "word",
+      "pause_after_s": 0.2,
+      "on_screen": "what a muted viewer sees",
+      "change": "state",
+      "change_desc": "what visibly changes",
+      "state_before": "state-a",
+      "state_after": "state-a",
+      "camera": { "verb": "push", "target": "hero" },
+      "persists": ["stage", "hero"],
+      "transition_in": "none",
+      "text_overlay": null,
+      "sfx": [{ "name": "pop", "at": "stress" }]
+    }
+  ]
+}

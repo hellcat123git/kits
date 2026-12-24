@@ -41,6 +41,20 @@
       "status": "beta"
     },
     {
+      "name": "shorts",
+      "type": "local",
+      "path": "shorts",
+      "summary": "Directs YouTube Shorts that don't look like AI slop: storylines, one world with a hero, locked style, voice-timed storyboard, camera + parallax in code, gates, fresh critic, review, private upload. Free local stack.",
+      "use_when": [
+        "make a YouTube Short or short explainer",
+        "idea or script to video",
+        "faceless explainer channel",
+        "fix AI-slop videos",
+        "upload a Short"
+      ],
+      "status": "beta"
+    },
+    {
       "name": "hackathon",
       "type": "external",
       "title": "Hackathon kit",

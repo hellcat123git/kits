@@ -184,6 +184,116 @@
         "kits/content/skills/write/templates/vale.ini"
       ],
       "why": "Vale package."
+    },
+    {
+      "id": "hyperframes",
+      "type": "npm",
+      "name": "hyperframes",
+      "version": "0.10.68",
+      "used_in": [
+        "kits/shorts/skills/shorts-director/scripts/versions.env"
+      ],
+      "why": "Shorts kit renderer + check/snapshot/tts/transcribe (Apache-2.0). Run with HYPERFRAMES_SKIP_SKILLS=1 and telemetry off."
+    },
+    {
+      "id": "gsap",
+      "type": "npm",
+      "name": "gsap",
+      "version": "3.15.1",
+      "used_in": [
+        "kits/shorts/skills/shorts-director/scripts/versions.env"
+      ],
+      "why": "Animation timeline vendored into each Short project (GSAP standard no-charge licence)."
+    },
+    {
+      "id": "kokoro-onnx",
+      "type": "pypi",
+      "name": "kokoro-onnx",
+      "version": "0.6.1",
+      "used_in": [
+        "kits/shorts/skills/shorts-director/scripts/versions.env"
+      ],
+      "why": "Local Kokoro-82M TTS backend for hyperframes tts (MIT; Kokoro weights Apache-2.0)."
+    },
+    {
+      "id": "soundfile",
+      "type": "pypi",
+      "name": "soundfile",
+      "version": "0.14.0",
+      "used_in": [
+        "kits/shorts/skills/shorts-director/scripts/versions.env"
+      ],
+      "why": "WAV I/O for kokoro-onnx."
+    },
+    {
+      "id": "fontsource-bricolage-grotesque",
+      "type": "npm",
+      "name": "@fontsource/bricolage-grotesque",
+      "version": "5.3.2",
+      "used_in": [
+        "kits/shorts/skills/shorts-director/scripts/versions.env"
+      ],
+      "why": "OFL-1.1 font bundled into Short projects (style presets)."
+    },
+    {
+      "id": "fontsource-archivo",
+      "type": "npm",
+      "name": "@fontsource/archivo",
+      "version": "5.3.1",
+      "used_in": [
+        "kits/shorts/skills/shorts-director/scripts/versions.env"
+      ],
+      "why": "OFL-1.1 font bundled into Short projects (style presets)."
+    },
+    {
+      "id": "fontsource-space-grotesk",
+      "type": "npm",
+      "name": "@fontsource/space-grotesk",
+      "version": "5.3.1",
+      "used_in": [
+        "kits/shorts/skills/shorts-director/scripts/versions.env"
+      ],
+      "why": "OFL-1.1 font bundled into Short projects (style presets)."
+    },
+    {
+      "id": "fontsource-dm-serif-display",
+      "type": "npm",
+      "name": "@fontsource/dm-serif-display",
+      "version": "5.3.1",
+      "used_in": [
+        "kits/shorts/skills/shorts-director/scripts/versions.env"
+      ],
+      "why": "OFL-1.1 font bundled into Short projects (style presets)."
+    },
+    {
+      "id": "fontsource-caveat",
+      "type": "npm",
+      "name": "@fontsource/caveat",
+      "version": "5.3.1",
+      "used_in": [
+        "kits/shorts/skills/shorts-director/scripts/versions.env"
+      ],
+      "why": "OFL-1.1 font bundled into Short projects (style presets)."
+    },
+    {
+      "id": "fontsource-ibm-plex-mono",
+      "type": "npm",
+      "name": "@fontsource/ibm-plex-mono",
+      "version": "5.3.2",
+      "used_in": [
+        "kits/shorts/skills/shorts-director/scripts/versions.env"
+      ],
+      "why": "OFL-1.1 font bundled into Short projects (style presets)."
+    },
+    {
+      "id": "fontsource-jetbrains-mono",
+      "type": "npm",
+      "name": "@fontsource/jetbrains-mono",
+      "version": "5.3.1",
+      "used_in": [
+        "kits/shorts/skills/shorts-director/scripts/versions.env"
+      ],
+      "why": "OFL-1.1 font bundled into Short projects (style presets)."
     }
   ]
 }

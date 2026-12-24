@@ -11,6 +11,7 @@ without losing their own edits.
 | **research** | `tech-research` (lead + scouts workflow → cited report), `github-scout` (cheap repo discovery and scoring), scout and verifier subagents, keyless web/GitHub/HN/DeepWiki/Exa/YouTube scripts | stable · Claude Code; Codex experimental |
 | **learning** | `tutor` (hints before answers, exercises with tests, explain-back, quizzes, spaced-review flashcards with FSRS and Anki export; modes: start, learn, build, exercise, quiz, review, drill), `learn-codebase` (Socratic onboarding with a journal), `quiz-maker` and `fact-checker` subagents, a `tutor` output style. Progress in `learning/` (private, gitignored) | beta · Claude Code; Codex experimental |
 | **content** | `write` (brief → interview → outline → draft → critique-first edit → fresh reader → claim check → channel format; blog, docs, newsletter, X/LinkedIn, video script, repurpose), `voice` (evidence-backed profile from your samples + drift check), `humanizer` (vendored, MIT), `editor` and `claim-checker` subagents, pinned Vale + markdownlint lint and an X/LinkedIn/YouTube length checker. Never publishes | beta · Claude Code; Codex experimental |
+| **shorts** | `shorts-director` (brief → 3 storylines → A/V storyboard where the voice is the clock → style picked and locked as numbers from 8 presets → per-beat Kokoro voice → composition on one GSAP timeline with a camera rig over parallax depth layers → word-synced captions + timed SFX, -14 LUFS mix → measured gates → contact sheets → fresh `shorts-critic` → review page → private YouTube upload), `shorts-fact-checker`. Free, local (HyperFrames, FFmpeg). Never uploads without approval | beta · Claude Code; Codex experimental |
 | **hackathon** | [hackathon-kit](https://github.com/hellcat123git/hackathon-kit): team setup by size and roles, lanes, API contract, model-routed subagents, safety hooks, demo/pitch/submit | external, pinned by commit |
 
 ## Quick start
@@ -79,6 +80,7 @@ kits/index.json            registry of kits (name, summary, when to use, externa
 kits/research/             kit.json, instructions.md, skills/, agents/
 kits/learning/             kit.json, instructions.md, skills/, agents/, output-styles/
 kits/content/              kit.json, instructions.md, skills/, agents/
+kits/shorts/               kit.json, instructions.md, skills/shorts-director/ (runtime, styles, scripts, examples), agents/
 scripts/kits               installer / updater (Python 3, stdlib only)
 scripts/check-drift.py     monthly drift check against pins.json
 scripts/check-update.sh    the daily update-check hook copied into projects

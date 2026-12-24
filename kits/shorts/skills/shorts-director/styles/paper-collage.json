@@ -1,0 +1,89 @@
+{
+  "name": "paper-collage",
+  "best_for": [
+    "history",
+    "money and business",
+    "culture",
+    "politics explained neutrally"
+  ],
+  "not_for": [
+    "kids content",
+    "space"
+  ],
+  "stage_hint": "a desk/board where cut-outs, archive images and highlighter marks pile up",
+  "colors": {
+    "bg": "#E7E3DA",
+    "bg2": "#D3CCBE",
+    "ink": "#1A1A1A",
+    "hero": "#2B59C3",
+    "accent": "#F9E04B",
+    "muted": "#9C9486",
+    "danger": "#D7263D",
+    "caption_ink": "#1A1A1A",
+    "caption_active": "#2B59C3",
+    "caption_stroke": "0",
+    "caption_bg": "#F9E04B"
+  },
+  "fonts": {
+    "display": {
+      "family": "DM Serif Display",
+      "package": "@fontsource/dm-serif-display",
+      "weight": 400
+    },
+    "body": {
+      "family": "Archivo",
+      "package": "@fontsource/archivo",
+      "weight": 500
+    },
+    "caption": {
+      "family": "Archivo",
+      "package": "@fontsource/archivo",
+      "weight": 800
+    }
+  },
+  "type": {
+    "title": 110,
+    "number": 220,
+    "label": 42,
+    "caption": 70
+  },
+  "shape": {
+    "stroke": 0,
+    "radius": 0,
+    "shadow": "hard 8px offset, paper"
+  },
+  "texture": {
+    "grain": 0.14
+  },
+  "motion": {
+    "personality": "stop-motion: stepped moves (steps(6)), slight rotations, hands-off snap",
+    "ease": {
+      "enter": "steps(5)",
+      "move": "power2.inOut",
+      "exit": "steps(4)",
+      "settle": "power3.out",
+      "camera": "power2.inOut"
+    },
+    "dur": {
+      "fast": 0.25,
+      "base": 0.5,
+      "slow": 0.9,
+      "camera": 1.2
+    }
+  },
+  "camera": [
+    "slide across the desk",
+    "push to a highlighted line"
+  ],
+  "transitions": [
+    "cut",
+    "match",
+    "travel"
+  ],
+  "bans": [
+    "cream + terracotta + serif as the whole look",
+    "fake newspaper headlines about real people",
+    "archive photos without a licence"
+  ],
+  "assets": "mixed: public-domain archive (Wikimedia/LoC/NASA) + cut-outs"
+}

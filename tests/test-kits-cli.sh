@@ -153,5 +153,25 @@ mkdir -p "$W/vs"; for i in 1 2 3; do printf "Short one. Then a longer sentence t
 out=$(cd "$W" && python3 "$P8/.claude/skills/voice/scripts/voice_stats.py" profile vs/s1.md vs/s2.md vs/s3.md --out vs/p.json)
 check "voice profile marks low confidence" 'echo "$out" | jq -e ".confidence | startswith(\"low\")" >/dev/null'
 
+echo "shorts kit"
+P9="$W/proj9"; mkdir -p "$P9"; (cd "$P9" && git init -q)
+"$K" install shorts --target "$P9" --yes > /dev/null
+S9="$P9/.claude/skills/shorts-director"
+check "shorts skill + runtime installed" '[ -f "$S9/SKILL.md" ] && [ -f "$S9/runtime/director.js" ] && [ -f "$S9/styles/night-vector.json" ]'
+check "shorts agents installed" '[ -f "$P9/.claude/agents/shorts-critic.md" ] && [ -f "$P9/.claude/agents/shorts-fact-checker.md" ]'
+check "shorts secrets gitignored" 'grep -qx ".shorts-secrets/" "$P9/.gitignore"'
+check "shorts scripts executable" '[ -x "$S9/scripts/new.sh" ] && [ -x "$S9/scripts/snap.sh" ]'
+(cd "$P9" && bash "$S9/scripts/new.sh" demo --no-install > /dev/null)
+check "new.sh scaffolds a project" '[ -f "$P9/shorts/demo/index.html" ] && [ -f "$P9/shorts/demo/runtime/director.js" ] && grep -q "\"hyperframes\": \"0.10.68\"" "$P9/shorts/demo/package.json"'
+check "sfx generated" '[ -f "$P9/shorts/demo/audio/sfx/whoosh.wav" ]'
+cp "$S9/examples/cold-battery/storyboard.json" "$W/sb.json"
+check "example storyboard lints clean" 'python3 "$S9/scripts/storyboard_lint.py" "$W/sb.json" > /dev/null'
+python3 - "$W/sb.json" <<'PY'
+import json,sys; p=sys.argv[1]; d=json.load(open(p))
+for b in d["beats"]: b["persists"]=[]; b["state_before"]=b["state_after"]="card-%d" % b["n"]
+json.dump(d,open(p,"w"))
+PY
+check "slideshow storyboard (new stage every beat) fails lint" '! python3 "$S9/scripts/storyboard_lint.py" "$W/sb.json" > /dev/null 2>&1'
+
 echo; echo "kits CLI: $pass passed, $fail failed"
 [ "$fail" = 0 ]

@@ -1,0 +1,88 @@
+{
+  "name": "toy-world",
+  "best_for": [
+    "stories",
+    "fables",
+    "what would happen if (light)",
+    "kids-safe facts"
+  ],
+  "not_for": [
+    "serious news",
+    "finance"
+  ],
+  "stage_hint": "a small diorama world (island, room, street) with one character who lives there",
+  "colors": {
+    "bg": "#8ECAE6",
+    "bg2": "#BDE0FE",
+    "ink": "#023047",
+    "hero": "#FB8500",
+    "accent": "#219EBC",
+    "muted": "#FFB4A2",
+    "danger": "#E63946",
+    "caption_ink": "#FFFFFF",
+    "caption_active": "#FFB703",
+    "caption_stroke": "10px #023047"
+  },
+  "fonts": {
+    "display": {
+      "family": "Bricolage Grotesque",
+      "package": "@fontsource/bricolage-grotesque",
+      "weight": 800
+    },
+    "body": {
+      "family": "Bricolage Grotesque",
+      "package": "@fontsource/bricolage-grotesque",
+      "weight": 600
+    },
+    "caption": {
+      "family": "Bricolage Grotesque",
+      "package": "@fontsource/bricolage-grotesque",
+      "weight": 800
+    }
+  },
+  "type": {
+    "title": 104,
+    "number": 220,
+    "label": 48,
+    "caption": 80
+  },
+  "shape": {
+    "stroke": 0,
+    "radius": 40,
+    "shadow": "soft contact shadow under everything"
+  },
+  "texture": {
+    "grain": 0.03
+  },
+  "motion": {
+    "personality": "squash and stretch: anticipation before jumps, big overshoot",
+    "ease": {
+      "enter": "back.out(2)",
+      "move": "power3.inOut",
+      "exit": "back.in(1.5)",
+      "settle": "elastic.out(1,0.6)",
+      "camera": "power3.inOut"
+    },
+    "dur": {
+      "fast": 0.25,
+      "base": 0.5,
+      "slow": 0.9,
+      "camera": 1.3
+    }
+  },
+  "camera": [
+    "follow the character",
+    "whip pan between places (with motion blur)"
+  ],
+  "transitions": [
+    "travel",
+    "match",
+    "cut"
+  ],
+  "bans": [
+    "realistic humans",
+    "uncanny AI faces",
+    "more than 2 characters on screen"
+  ],
+  "assets": "svg"
+}
