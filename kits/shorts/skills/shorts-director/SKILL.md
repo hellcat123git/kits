@@ -88,7 +88,9 @@ before its first entrance; anything on screen at frame 0 needs `S.set("#el", { a
 contact sheet; read it and fix what you see before rendering (rendering is ~1-8x real time depending on the GPU). Rules in `references/craft.md`; the
 important ones: every move eases and ends on its target; the new picture arrives with the word that names it (±0.3 s);
 exits decide entries across a seam (same direction, matched speed, cut mid-motion); no idle wobble or floating filler.
-Then `python3 $S/mix.py .` (SFX on stressed words, music ducked, -14 LUFS). Music only if the human has the rights to it.
+Then `python3 $S/mix.py .`: SFX cues per beat, ambience beds per world (`video.ambience`), voice chain, ducking, -14 LUFS.
+Read `references/craft.md` § Sound first: every cue names an on-screen event; keep `voice_over_background_db` ≥ 12.
+Music only if the human has the rights to it.
 
 ### 9. Gates
 `python3 $S/gates.py . --pre` runs `hyperframes check --strict --safe-zone shorts` and treats craft findings (unread lines,

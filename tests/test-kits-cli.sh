@@ -163,7 +163,7 @@ check "shorts secrets gitignored" 'grep -qx ".shorts-secrets/" "$P9/.gitignore"'
 check "shorts scripts executable" '[ -x "$S9/scripts/new.sh" ] && [ -x "$S9/scripts/snap.sh" ]'
 (cd "$P9" && bash "$S9/scripts/new.sh" demo --no-install > /dev/null)
 check "new.sh scaffolds a project" '[ -f "$P9/shorts/demo/index.html" ] && [ -f "$P9/shorts/demo/runtime/director.js" ] && grep -q "\"hyperframes\": \"0.10.68\"" "$P9/shorts/demo/package.json"'
-check "sfx generated" '[ -f "$P9/shorts/demo/audio/sfx/whoosh.wav" ]'
+check "sfx + beds generated (stereo)" '[ -f "$P9/shorts/demo/audio/sfx/dive.wav" ] && [ -f "$P9/shorts/demo/audio/sfx/amb-wind.wav" ] && [ "$(python3 -c "import wave,sys;print(wave.open(sys.argv[1]).getnchannels())" "$P9/shorts/demo/audio/sfx/whoosh.wav")" = 2 ]'
 cp "$S9/examples/cold-battery/storyboard.json" "$W/sb.json"
 check "example storyboard lints clean" 'python3 "$S9/scripts/storyboard_lint.py" "$W/sb.json" > /dev/null'
 python3 - "$W/sb.json" <<'PY'

@@ -32,11 +32,22 @@ values, not research results. All of these are built into director.js helpers.
   colour; heavy stroke or shadow for contrast. `S.captions` marks the box as a HyperFrames captions track.
 - Captions never cover the hero's key moment: move the hero, not the captions.
 
-## Sound
-- SFX on the frames where motion lands (`sfx` cues at the stressed word); whoosh on camera travel, pop on appear, thud on
-  impacts, riser into a reveal. Keep them 6-14 dB under the voice.
-- Music under the voice, ducked (sidechain), faded at the end. Only tracks you have the rights to.
+## Sound (design it like the picture: one world, cues that mean something)
+- **Every cue names an on-screen event.** Not "whoosh every beat": the sound of the thing that changes. Kit sounds
+  (`sfx.py --list`): tick, pop, swish, whoosh, whoosh-long, riser, dive (zoom-through: riser → whoosh → boom), bubble(s),
+  gloop, freeze (ice crackle + glass), power-down, shutdown, power-up, shutter, strain, sag, thud, ding, type.
+- **Count-ups/downs tick per step** (one cue per number change, rising level), so the number is heard as well as seen.
+- **Beds carry place**: `video.ambience` = one ambience per world (wind outside, hum inside) and, if wanted, a soft pad that
+  follows the colour script (`pad-warm` / `pad-cold`). Crossfade at the seam where the world changes.
+- **Levels**: voice is levelled to -18 LUFS first; kit sounds are levelled by loudness, so cue `db` means the same for all
+  of them: accents -2..-6, texture -8..-14; beds -10..-14. mix.py reports `voice_over_background_db`: keep it ≥ 12.
+- **Phones have no bass**: anything under ~100 Hz needs harmonics (the kit's booms have them) or it vanishes.
+- **Voice chain**: high-pass 75 Hz, light de-ess, 2.5:1 compression, +2 dB presence at 3.2 kHz (`--no-voice-fx` to skip).
+  SFX bus ducks 3:1 under the voice; beds and music duck 6:1; limiter before loudness normalisation.
+- Fewer, better cues: about 1-2 per beat. Silence before the payoff hit makes it land.
+- Music only if the human has the rights to it (YouTube Audio Library, own); `--music` mixes it on the bed bus.
 - Loudness: -14 LUFS integrated, true peak ≤ -1 dBFS (community consensus for YouTube; not an official spec).
+- Claude can't listen: check shapes with `ffmpeg … showspectrumpic` and levels with mix.json, then the human listens on a phone.
 
 ## Why AI video reads as slop, and the fixes
 | symptom | fix |
@@ -55,3 +66,8 @@ values, not research results. All of these are built into director.js helpers.
 - Interiors need structure the hero interacts with (slabs it leaves and docks into), or they read as a particle void.
 - HUD text ≥ 46 px at 1080 wide; a gauge or meter ≥ 40% of frame width.
 - Frame the hero above the caption band (centre y ≈ 640), and end on the exact framing of frame 0.
+- Crowd motion (particles, traffic, ions) is a **pure function of time**: one clock tween calls `speedAt(t)` / `jamAt(t)`
+  and sets every element. Never read another tween's animated value inside onUpdate: on seek it is one frame stale.
+- Speed reads through trails: a line behind each moving thing, length ∝ speed, gone when it stops.
+- Leave a world the way you entered it: the zoom-out of the ending starts on the same x-ray/door/portal you went in by.
+- After a fix, `snap.sh` the changed beats (seconds) before paying for a full render.

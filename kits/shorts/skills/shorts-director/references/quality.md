@@ -44,5 +44,6 @@ yes / no / cannot-judge; every "no" gives time, beat, element and one code-level
 Auto-fix priority: 1, 3, 4, 5, 10, then the rest. Items 6, 11, 14 go to the human.
 
 ## Loop
-render → gates → sheets → critic → apply the top fix → re-render. Max 3 rounds; keep the best version (by gates passed,
+render → gates → sheets → critic → apply the top fix (or, when several findings live in the same scene, that
+scene's fixes together) → snapshot the changed beats → re-render. Max 3 rounds; keep the best version (by gates passed,
 then rubric yes-count). Save `critique/critique-N.md` each round. Then `review.py` and the human.

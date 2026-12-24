@@ -12,11 +12,13 @@
     #lights-out { position: absolute; inset: 0; background: #02040B; opacity: 0; pointer-events: none; }
     #word { position: absolute; left: 72px; top: 300px; font-family: var(--font-display); font-size: 132px;
       letter-spacing: 0.02em; color: var(--warm); visibility: hidden; }
-    #meters { position: absolute; left: 72px; top: 470px; width: 640px; visibility: hidden; }
-    .meter { height: 34px; border-radius: 17px; background: rgba(255,255,255,0.14); margin: 18px 0 6px; position: relative; overflow: hidden; }
-    .meter i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 17px; }
-    .mlabel { font-family: var(--font-body); font-size: 34px; color: var(--ink); opacity: 0.9; }
-    #gauge { left: 72px; top: 330px; width: 380px; height: 290px; visibility: hidden; }
+    #meters { position: absolute; left: 72px; top: 460px; width: 760px; visibility: hidden; }
+    .meter { height: 44px; border-radius: 22px; background: rgba(255,255,255,0.14); margin: 18px 0 6px; position: relative; overflow: hidden; }
+    .meter i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 22px; }
+    .mlabel { font-family: var(--font-body); font-weight: 600; font-size: 46px; color: var(--ink); opacity: 0.9; }
+    #gauge { left: 260px; top: 300px; width: 560px; height: 428px; visibility: hidden; }
+    #liquid-tag { position: absolute; left: 72px; top: 330px; font-family: var(--font-display); font-size: 72px; color: var(--ink); visibility: hidden; }
+    #liquid-tag b { color: var(--hero); }
     #pct { position: absolute; left: 0; right: 0; text-align: center; top: 0; font-family: var(--font-display);
       font-size: 150px; color: var(--ink); }
   </style>
@@ -49,10 +51,10 @@
           <path d="M-600 1300 C 100 1220 600 1330 1680 1240 L1680 2520 L-600 2520 Z" fill="#D5E2F6"/>
         </svg>
         <svg class="in" width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0">
-          <g id="anode"><rect x="-400" y="-600" width="610" height="3120" fill="#2B3150"/>
-            <g stroke="#454D78" stroke-width="10"><line x1="-400" y1="100" x2="210" y2="100"/><line x1="-400" y1="300" x2="210" y2="300"/><line x1="-400" y1="500" x2="210" y2="500"/><line x1="-400" y1="700" x2="210" y2="700"/><line x1="-400" y1="900" x2="210" y2="900"/><line x1="-400" y1="1100" x2="210" y2="1100"/><line x1="-400" y1="1300" x2="210" y2="1300"/><line x1="-400" y1="1500" x2="210" y2="1500"/><line x1="-400" y1="1700" x2="210" y2="1700"/></g></g>
-          <g id="cathode"><rect x="870" y="-600" width="610" height="3120" fill="#3B2C5E"/>
-            <g fill="#5A4590"><rect x="900" y="60" width="120" height="120" rx="14"/><rect x="900" y="260" width="120" height="120" rx="14"/><rect x="900" y="460" width="120" height="120" rx="14"/><rect x="900" y="660" width="120" height="120" rx="14"/><rect x="900" y="860" width="120" height="120" rx="14"/><rect x="900" y="1060" width="120" height="120" rx="14"/><rect x="900" y="1260" width="120" height="120" rx="14"/><rect x="900" y="1460" width="120" height="120" rx="14"/><rect x="900" y="1660" width="120" height="120" rx="14"/></g></g>
+          <g id="anode"><rect x="-400" y="-600" width="610" height="3120" fill="#16244F"/>
+            <g stroke="#22397A" stroke-width="10"><line x1="-400" y1="100" x2="210" y2="100"/><line x1="-400" y1="300" x2="210" y2="300"/><line x1="-400" y1="500" x2="210" y2="500"/><line x1="-400" y1="700" x2="210" y2="700"/><line x1="-400" y1="900" x2="210" y2="900"/><line x1="-400" y1="1100" x2="210" y2="1100"/><line x1="-400" y1="1300" x2="210" y2="1300"/><line x1="-400" y1="1500" x2="210" y2="1500"/><line x1="-400" y1="1700" x2="210" y2="1700"/></g></g>
+          <g id="cathode"><rect x="870" y="-600" width="610" height="3120" fill="#1B2F66"/>
+            <g fill="#5B6FB5" opacity="0.35"><rect x="900" y="60" width="120" height="120" rx="14"/><rect x="900" y="260" width="120" height="120" rx="14"/><rect x="900" y="460" width="120" height="120" rx="14"/><rect x="900" y="660" width="120" height="120" rx="14"/><rect x="900" y="860" width="120" height="120" rx="14"/><rect x="900" y="1060" width="120" height="120" rx="14"/><rect x="900" y="1260" width="120" height="120" rx="14"/><rect x="900" y="1460" width="120" height="120" rx="14"/><rect x="900" y="1660" width="120" height="120" rx="14"/></g></g>
         </svg>
       </div>
       <!-- STAGE: the phone (outside); the liquid and ions (inside) -->
@@ -91,11 +93,15 @@
         <svg class="in" width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0">
           <rect id="liquid" x="210" y="-600" width="660" height="3120" fill="#7A3E12"/>
           <line x1="540" y1="-600" x2="540" y2="2520" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="6" stroke-dasharray="18 22"/>
+          <g id="anode-face"><rect x="140" y="-600" width="80" height="3120" fill="#22397A"/>
+            <g stroke="#5B6FB5" stroke-width="8" opacity="0.8"><line x1="140" y1="-560" x2="220" y2="-560"/></g></g>
+          <g id="cathode-face"><rect x="860" y="-600" width="90" height="3120" fill="#2E4A8F"/>
+            <g id="slots" fill="#0E1B3D"></g><circle id="dock-glow" cx="900" cy="760" r="96" fill="none" stroke="#FFB703" stroke-width="10" opacity="0"/></g>
           <g id="ions"></g>
-          <g id="hero-pos" transform="translate(300 900)" data-layout-allow-occlusion data-layout-allow-safe-zone><g id="hero-ion">
-            <circle r="44" fill="#FFB703"/><circle r="44" fill="none" stroke="#FFE08A" stroke-width="5"/>
-            <circle cx="-14" cy="-16" r="11" fill="#FFF4CC"/>
-            <text data-layout-allow-occlusion data-layout-allow-safe-zone x="0" y="14" text-anchor="middle" font-size="34" font-weight="800" fill="#3A1D08" style="font-family:var(--font-display)">Li+</text>
+          <g id="hero-pos" transform="translate(300 760)" data-layout-allow-occlusion data-layout-allow-safe-zone><g id="hero-ion">
+            <circle r="70" fill="#FFB703"/><circle r="70" fill="none" stroke="#FFE08A" stroke-width="7"/>
+            <circle cx="-24" cy="-26" r="15" fill="#FFF4CC"/>
+            <text data-layout-allow-occlusion data-layout-allow-safe-zone x="0" y="20" text-anchor="middle" font-size="54" font-weight="800" fill="#3A1D08" style="font-family:var(--font-display)">Li+</text>
           </g></g>
         </svg>
       </div>
@@ -105,22 +111,22 @@
           <path d="M-500 1640 C -100 1480 200 1560 420 1700 C 600 1810 900 1560 1600 1620 L1600 2600 L-500 2600 Z" fill="#F4F8FF"/>
           <ellipse cx="-30" cy="1250" rx="170" ry="120" fill="#F4F8FF" opacity="0.9"/>
         </svg>
-        <svg class="in" width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0;filter:blur(10px)"><g fill="#FFB703" opacity="0.55"><circle cx="150" cy="380" r="70"/><circle cx="980" cy="1500" r="95"/><circle cx="60" cy="1720" r="55"/></g></svg>
         <svg class="in" width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0"><g id="frost-in" style="opacity:0">
           <g stroke="#CFE9FF" stroke-width="9" stroke-linecap="round" fill="none">
             <path d="M-40 -40 L220 160 M60 -60 L120 260 M-60 120 L260 60 M1120 -40 L860 180 M1000 -60 L940 250 M1140 140 L820 70"/>
             <path d="M-40 1960 L230 1740 M70 1990 L130 1660 M-60 1790 L270 1860 M1120 1960 L850 1730 M1010 1990 L950 1680 M1140 1800 L810 1850"/>
           </g>
-          <rect x="-200" y="-200" width="1480" height="2320" fill="#9FD3FF" opacity="0.08"/></g>
+          <defs><radialGradient id="edgehaze" cx="0.5" cy="0.5" r="0.7"><stop offset="0.6" stop-color="#CFE9FF" stop-opacity="0"/><stop offset="1" stop-color="#CFE9FF" stop-opacity="0.55"/></radialGradient></defs>
+          <rect x="-200" y="-200" width="1480" height="2320" fill="url(#edgehaze)"/></g>
         </svg>
       </div>
     </div>
     <div id="lights-out"></div>
     <div id="hud">
-      <div id="word">WARM</div><div id="word-cold" style="position:absolute;left:72px;top:300px;font-family:var(--font-display);font-size:132px;letter-spacing:0.02em;color:var(--cold);visibility:hidden">COLD</div>
+      <div id="liquid-tag">the liquid <b>→</b></div><div id="word">WARM</div><div id="word-cold" style="position:absolute;left:72px;top:300px;font-family:var(--font-display);font-size:132px;letter-spacing:0.02em;color:var(--cold);visibility:hidden">COLD</div>
       <div id="meters">
         <div class="mlabel">power the battery can give</div><div class="meter"><i id="supply" style="background:var(--hero)"></i></div>
-        <div class="mlabel" id="dlabel" style="opacity:0">power the camera needs</div><div class="meter" id="dmeter" style="opacity:0"><i id="demand" style="background:var(--accent)"></i></div>
+        <div class="mlabel" id="dlabel" style="opacity:0"><svg width="54" height="40" viewBox="0 0 54 40" style="position:relative;vertical-align:-4px;margin-right:12px"><rect x="2" y="8" width="50" height="30" rx="7" fill="#FB5607"/><rect x="17" y="2" width="20" height="10" rx="3" fill="#FB5607"/><circle cx="27" cy="23" r="9" fill="#0E1B3D"/><circle cx="27" cy="23" r="4" fill="#F1F5F9"/></svg>power the camera needs</div><div class="meter" id="dmeter" style="opacity:0"><i id="demand" style="background:var(--accent)"></i></div>
       </div>
       <svg id="gauge" viewBox="0 0 380 290">
         <path d="M30 210 A160 160 0 0 1 350 210" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="34" stroke-linecap="round"/>
@@ -143,11 +149,20 @@
     // ---- ions: one clock drives all background ions from a speed profile (px/s), so every frame is seekable.
     const NS = "http://www.w3.org/2000/svg", ionsG = document.getElementById("ions"), ions = [];
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < 22; i++) {
+      const r = 14 + rnd() * 6, col = i % 3 ? "#D9961A" : "#E8AC3A";
+      const tr = document.createElementNS(NS, "line");
+      tr.setAttribute("stroke", col); tr.setAttribute("stroke-width", r * 1.2); tr.setAttribute("stroke-linecap", "round"); tr.setAttribute("opacity", 0.25);
       const c = document.createElementNS(NS, "circle");
-      c.setAttribute("r", 18 + rnd() * 8); c.setAttribute("fill", i % 3 ? "#FFB703" : "#FFC94D"); c.setAttribute("opacity", 0.85);
-      ionsG.appendChild(c); ions.push({ el: c, y: 80 + rnd() * 1760, ph: rnd() * 660, wob: rnd() * 6.28 });
+      c.setAttribute("r", r); c.setAttribute("fill", col); c.setAttribute("opacity", 0.6);
+      ionsG.appendChild(tr); ionsG.appendChild(c); ions.push({ el: c, tr, y: 80 + rnd() * 1760, ph: rnd() * 620, wob: rnd() * 6.28 });
     }
+    const slots = document.getElementById("slots");
+    for (let y = -520; y < 2500; y += 140) { const n = document.createElementNS(NS, "rect");
+      n.setAttribute("x", 846); n.setAttribute("y", y + 40); n.setAttribute("width", 60); n.setAttribute("height", 60); n.setAttribute("rx", 14); slots.appendChild(n); }
+    const sheets = document.querySelector("#anode-face g");
+    for (let y = -480; y < 2500; y += 80) { const l = document.createElementNS(NS, "line");
+      l.setAttribute("x1", 140); l.setAttribute("x2", 220); l.setAttribute("y1", y); l.setAttribute("y2", y); sheets.appendChild(l); }
     const speedAt = (t) => {
       const ramp = (a, b, v0, v1) => t <= a ? v0 : t >= b ? v1 : v0 + (v1 - v0) * (t - a) / (b - a);
       if (t < S.t(5)) return 120;
@@ -161,19 +176,38 @@
     };
     const DT = 1 / 60, dist = [0];
     for (let t = DT; t <= TIMING.duration + 1; t += DT) dist.push(dist[dist.length - 1] + speedAt(t) * DT);
+    // jam: 0 = free, 1 = every ion piled against the anode (beats 8-10), released on "warm it up".
+    const jamAt = (t) => {
+      const sm = (a, b) => t <= a ? 0 : t >= b ? 1 : (1 - Math.cos(Math.PI * (t - a) / (b - a))) / 2;
+      return sm(S.stress(8), S.stress(9)) * (1 - sm(S.t(11), S.w(11, "speed")));
+    };
+    const coldAt = (t) => {
+      const sm = (a, b) => t <= a ? 0 : t >= b ? 1 : (1 - Math.cos(Math.PI * (t - a) / (b - a))) / 2;
+      return sm(S.t(7), S.stress(7)) * (1 - sm(S.t(11), S.stress(11)));
+    };
+    const mix = (a, b, k) => "#" + [0, 2, 4].map(i => Math.round(parseInt(a.substr(i + 1, 2), 16) * (1 - k) + parseInt(b.substr(i + 1, 2), 16) * k).toString(16).padStart(2, "0")).join("");
     const clock = { t: 0 };
     S.tl.to(clock, { t: TIMING.duration, duration: TIMING.duration, ease: "none", onUpdate: () => {
       const d = dist[Math.min(dist.length - 1, Math.round(clock.t / DT))];
       const jitter = speedAt(clock.t) < 60 ? 0.35 : 1;
+      const v = speedAt(clock.t), jam = jamAt(clock.t), len = Math.min(110, v * 0.18), k = coldAt(clock.t);
+      const shake = jam > 0.3 && clock.t < S.t(10) ? 7 * jam : 0, col = mix("#D9961A", "#7FB8E0", k);
       for (const o of ions) {
-        o.el.setAttribute("cx", 230 + ((o.ph + d) % 620));
-        o.el.setAttribute("cy", o.y + Math.sin(clock.t * 1.7 + o.wob) * 14 * jitter);
+        const free = 232 + ((o.ph + d) % 610), x = free * (1 - jam) + (236 + (free - 232) * 0.2) * jam;
+        const y = o.y + Math.sin(clock.t * 1.7 + o.wob) * 14 * jitter;
+        const sx = shake ? Math.sin(clock.t * 53 + o.wob * 7) * shake : 0;
+        o.el.setAttribute("cx", x + sx); o.el.setAttribute("cy", y); o.el.setAttribute("fill", col); o.tr.setAttribute("stroke", col);
+        o.tr.setAttribute("x1", x - len * (1 - jam)); o.tr.setAttribute("y1", y); o.tr.setAttribute("x2", x); o.tr.setAttribute("y2", y);
       }
     } }, 0);
 
     // ---- beat 1 (hook): frame 0 already shows the phone at 40%. Push in; the battery cell fills on "forty".
     // critique-1 top fix: big phone, high in frame (centre y≈640, above the caption band), 40% lit from frame 0.
     S.set("#pct, #pct-wrap, #screen-on", { autoAlpha: 1 }, 0);
+    const pctN = { v: 47 }, pctEl = document.getElementById("pct");
+    const showPct = () => { pctEl.textContent = Math.round(pctN.v) + "%"; };
+    S.tl.fromTo(pctN, { v: 47 }, { v: 40, duration: S.stress(1) - 0.25, ease: "power2.in", onUpdate: showPct, immediateRender: true }, 0.2);
+    S.tl.set(pctN, { v: 40, onComplete: showPct }, S.t(12));
     S.lookAt("#phone", 0, { z: 1.2, dy: 267, dur: 0.001 });
     S.lookAt("#phone", 0.2, { z: 1.34, dy: 239, dur: 3.6, ease: "power2.inOut" });
     S.to("#cellfill", { attr: { width: 49 } }, 0, 0.01);
@@ -199,17 +233,20 @@
         S.pop("#hero-ion", S.w(4, "ions"), { from: 0.4, dur: 0.45 });
 
     // ---- beat 5: the hero ion swims left to right; the camera follows it.
-    const hero = { x: 300, y: 900 };
+    const hero = { x: 300, y: 760 };
     const placeHero = () => document.getElementById("hero-pos").setAttribute("transform", `translate(${hero.x} ${hero.y})`);
     S.tl.to(hero, { x: 800, duration: S.end(5) - S.t(5), ease: "sine.inOut", onUpdate: placeHero }, S.t(5));
-    S.move({ x: 700, y: 930, z: 1.3 }, S.t(5), S.end(5) - S.t(5), "sine.inOut");
+    S.move({ x: 340, y: 860, z: 1.3 }, S.t(5), 0.7, "power2.out");
+    S.move({ x: 760 }, S.t(5) + 0.7, S.end(5) - S.t(5) - 0.7, "sine.inOut");
+    S.pop("#liquid-tag", S.w(5, "liquid", -0.1), { from: 0.8, dur: 0.35 });
+    S.hide("#liquid-tag", S.t(6));
 
     // ---- beat 6: warm, fast. Pull out; WARM; the supply bar fills on "power".
     S.tl.to(hero, { keyframes: [{ x: 1000, duration: 0.35 }, { x: 120, duration: 0 }, { x: 540, duration: 0.55 }], ease: "power2.out", onUpdate: placeHero }, S.w(6, "fast"));
-    S.move({ x: 540, y: 960, z: 1.0 }, S.t(6), 1.1);
+    S.move({ x: 540, y: 860, z: 1.0 }, S.t(6), 1.1);
     S.show("#word", S.t(6)); S.pop("#word", S.t(6), { from: 0.8, dur: 0.35 });
     S.show("#meters", S.t(6)); S.pop("#meters", S.t(6) + 0.2, { from: 0.9, dur: 0.35 });
-    S.to("#supply", { width: "100%" }, S.w(6, "power"), 0.6);
+    S.to("#supply", { width: "100%" }, S.w(6, "fast", -0.05), 0.35, "power3.out");
 
     // ---- beat 7: cold. Colour script flips to icy, frost grows in from the edges, ions crawl; push to the hero.
     S.to("#liquid", { attr: { fill: C.liquid_cold } }, S.t(7), S.stress(7) - S.t(7), "power1.inOut");
@@ -218,10 +255,10 @@
     S.hide("#word", S.t(7)); S.pop("#word-cold", S.t(7) + 0.02, { from: 0.8, dur: 0.35 });
     S.to("#supply", { width: "30%", backgroundColor: C.cold }, S.t(7), S.stress(7) - S.t(7));
     S.tl.to(hero, { x: 590, duration: S.end(10) - S.t(7), ease: "power1.out", onUpdate: placeHero }, S.t(7));
-    S.move({ x: 560, y: 900, z: 1.45 }, S.t(7), S.stress(7) - S.t(7) + 0.3, "power2.inOut");
+    S.move({ x: 560, y: 860, z: 1.45 }, S.t(7), S.stress(7) - S.t(7) + 0.3, "power2.inOut");
 
     // ---- beat 8: the camera needs a burst. Demand bar shoots past supply on "burst".
-    S.move({ y: 820, z: 1.3 }, S.t(8), 1.0);
+    S.move({ z: 1.3 }, S.t(8), 1.0);
     S.to("#dlabel, #dmeter", { opacity: 1 }, S.t(8), 0.3);
     S.to("#demand", { width: "95%" }, S.stress(8), 0.45, "power4.out");
     S.kick(S.stress(8) + 0.3, 4);
@@ -229,8 +266,9 @@
     // ---- beat 9 (twist): ions jam, voltage needle falls on "sags".
     S.to("#word-cold, #meters", { autoAlpha: 0 }, S.t(9) - 0.05, 0.25);
     S.show("#gauge", S.t(9) + 0.22); S.pop("#gauge", S.t(9) + 0.22, { from: 0.85, dur: 0.4 });
-    S.to("#needle", { attr: { transform: "rotate(-20 190 210)" } }, S.stress(9) - 0.1, 0.9, "power2.in");
-    S.move({ x: 590, y: 900, z: 1.6 }, S.t(9), 2.0, "power2.inOut");
+    S.to("#needle", { attr: { transform: "rotate(-20 190 210)" } }, S.t(9) + 0.45, S.stress(9) - S.t(9) - 0.45, "power2.in");
+    S.kick(S.stress(9), 5);
+    S.move({ x: 520, y: 770, z: 1.25 }, S.t(9), 1.6, "power2.inOut");
 
     // ---- beat 10: needle into the red on "empty"; lights out on "shuts".
     S.to("#needle", { attr: { transform: "rotate(-62 190 210)" } }, S.w(10, "empty") - 0.1, 0.5, "power3.in");
@@ -244,14 +282,18 @@
     S.to("#liquid", { attr: { fill: C.liquid_warm } }, S.t(11), S.stress(11) - S.t(11));
     S.to("#deep", { attr: { fill: "#3A1D08" } }, S.t(11), S.stress(11) - S.t(11));
     S.to("#frost-in", { opacity: 0 }, S.t(11), S.stress(11) - S.t(11));
-    S.tl.to(hero, { x: 1050, duration: 0.6, ease: "power3.in", onUpdate: placeHero }, S.stress(11));
-    S.move({ x: 540, y: 960, z: 1.0 }, S.t(11), S.stress(11) - S.t(11) + 0.4);
+    S.tl.to(hero, { x: 900, duration: 0.7, ease: "power3.inOut", onUpdate: placeHero }, S.stress(11) - 0.1);
+    S.to("#dock-glow", { opacity: 1 }, S.stress(11) + 0.6, 0.15);
+    S.to("#dock-glow", { opacity: 0 }, S.stress(11) + 0.8, 0.5);
+    S.move({ x: 600, y: 860, z: 1.0 }, S.t(11), S.stress(11) - S.t(11) + 0.4);
 
     // ---- beat 12 (button): pull back out of the battery to the same phone; screen relights at 40% (callback to beat 1).
     S.hide(".in", S.t(12)); S.show(".out", S.t(12));
-    S.set("#battery", { opacity: 0 }, S.t(12)); S.set("#body", { opacity: 1 }, S.t(12)); S.set("#frost", { opacity: 0 }, S.t(12));
+    // seam 11->12: we leave through the same x-ray battery we entered by, then it fades back into the phone.
+    S.set("#battery", { opacity: 1 }, S.t(12)); S.set("#body", { opacity: 0.35 }, S.t(12)); S.set("#frost", { opacity: 0 }, S.t(12));
+    S.to("#battery", { opacity: 0 }, S.t(12) + 0.5, 0.6); S.to("#body", { opacity: 1 }, S.t(12) + 0.5, 0.6);
     const b = S.centre("#battery");
-    S.cut({ x: b.x, y: b.y, z: 12, r: 0 }, S.t(12));
+    S.cut({ x: b.x, y: b.y, z: 3.2, r: 0 }, S.t(12));
     S.lookAt("#phone", S.t(12) + 0.02, { z: 1.2, dy: 267, dur: 1.0, ease: "power3.out" }); // same framing as frame 0
     const relight = Math.max(S.w(12, "forty", -0.15), S.t(12) + 1.0);
     S.show("#screen-on, #pct-wrap", relight);

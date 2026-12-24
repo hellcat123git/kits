@@ -89,7 +89,58 @@
   "voice": {
    "id": "am_michael",
    "speed": 1.0
-  }
+  },
+  "ambience": [
+   {
+    "name": "amb-wind",
+    "from": 0,
+    "to": "beat:4",
+    "db": -13,
+    "fade": 0.6
+   },
+   {
+    "name": "amb-inside",
+    "from": "beat:4",
+    "to": "beat:12",
+    "db": -13,
+    "fade": 0.8
+   },
+   {
+    "name": "amb-wind",
+    "from": "beat:12",
+    "to": "end",
+    "db": -13,
+    "fade": 0.6
+   },
+   {
+    "name": "pad-cold",
+    "from": 0,
+    "to": "beat:4",
+    "db": -12,
+    "fade": 1.0
+   },
+   {
+    "name": "pad-warm",
+    "from": "beat:4",
+    "to": "beat:7",
+    "db": -12,
+    "fade": 1.0
+   },
+   {
+    "name": "pad-cold",
+    "from": "beat:7",
+    "to": "beat:11",
+    "db": -12,
+    "fade": 1.0
+   },
+   {
+    "name": "pad-warm",
+    "from": "beat:11",
+    "to": "end",
+    "db": -12,
+    "fade": 1.0
+   }
+  ]
  },
  "beats": [
   {
@@ -115,7 +166,38 @@
    "sfx": [
     {
      "name": "tick",
-     "at": "stress"
+     "at": "0.239",
+     "db": -7.5
+    },
+    {
+     "name": "tick",
+     "at": "0.377",
+     "db": -7.0
+    },
+    {
+     "name": "tick",
+     "at": "0.473",
+     "db": -6.5
+    },
+    {
+     "name": "tick",
+     "at": "0.550",
+     "db": -6.0
+    },
+    {
+     "name": "tick",
+     "at": "0.617",
+     "db": -5.5
+    },
+    {
+     "name": "tick",
+     "at": "0.677",
+     "db": -5.0
+    },
+    {
+     "name": "tick",
+     "at": "0.731",
+     "db": -4.5
     }
    ]
   },
@@ -141,9 +223,16 @@
    "text_overlay": null,
    "sfx": [
     {
-     "name": "thud",
+     "name": "freeze",
+     "at": "word:cold",
+     "offset": -0.05,
+     "db": -5
+    },
+    {
+     "name": "power-down",
      "at": "stress",
-     "db": -4
+     "offset": -0.05,
+     "db": -3
     }
    ]
   },
@@ -169,9 +258,10 @@
    "text_overlay": null,
    "sfx": [
     {
-     "name": "riser",
-     "at": "start",
-     "db": -14
+     "name": "bubbles",
+     "at": "word:still",
+     "offset": -0.4,
+     "db": -10
     }
    ]
   },
@@ -198,10 +288,15 @@
    "text_overlay": null,
    "sfx": [
     {
-     "name": "whoosh-long",
+     "name": "dive",
      "at": "start",
-     "offset": -0.2,
-     "db": -6
+     "offset": -0.45,
+     "db": -2
+    },
+    {
+     "name": "bubbles",
+     "at": "stress",
+     "db": -8
     }
    ]
   },
@@ -228,8 +323,15 @@
    "text_overlay": null,
    "sfx": [
     {
-     "name": "swish",
-     "at": "stress"
+     "name": "whoosh",
+     "at": "stress",
+     "offset": -0.05,
+     "db": -8
+    },
+    {
+     "name": "bubble",
+     "at": "word:liquid",
+     "db": -6
     }
    ],
    "internal_motion": "ions keep flowing; camera follows the hero"
@@ -257,8 +359,10 @@
    "text_overlay": "WARM",
    "sfx": [
     {
-     "name": "pop",
-     "at": "stress"
+     "name": "swish",
+     "at": "stress",
+     "offset": -0.05,
+     "db": -4
     }
    ],
    "internal_motion": "ions zip; power bar fills on 'power'"
@@ -286,9 +390,14 @@
    "text_overlay": "COLD",
    "sfx": [
     {
-     "name": "whoosh",
+     "name": "freeze",
      "at": "start",
-     "db": -10
+     "db": -6
+    },
+    {
+     "name": "gloop",
+     "at": "stress",
+     "db": -4
     }
    ]
   },
@@ -315,9 +424,15 @@
    "text_overlay": null,
    "sfx": [
     {
-     "name": "riser",
-     "at": "start",
-     "db": -12
+     "name": "shutter",
+     "at": "word:camera",
+     "db": -3
+    },
+    {
+     "name": "strain",
+     "at": "stress",
+     "offset": -0.05,
+     "db": -5
     }
    ]
   },
@@ -344,9 +459,10 @@
    "text_overlay": null,
    "sfx": [
     {
-     "name": "whoosh",
+     "name": "sag",
      "at": "stress",
-     "db": -10
+     "offset": -0.1,
+     "db": -4
     }
    ]
   },
@@ -373,9 +489,9 @@
    "text_overlay": null,
    "sfx": [
     {
-     "name": "thud",
+     "name": "shutdown",
      "at": "stress",
-     "db": -5
+     "db": -2
     }
    ],
    "internal_motion": "needle hits red on 'empty', lights out on 'shuts'"
@@ -403,8 +519,21 @@
    "text_overlay": null,
    "sfx": [
     {
-     "name": "swish",
-     "at": "stress"
+     "name": "power-up",
+     "at": "start",
+     "db": -6
+    },
+    {
+     "name": "whoosh",
+     "at": "stress",
+     "offset": -0.1,
+     "db": -8
+    },
+    {
+     "name": "thud",
+     "at": "stress",
+     "offset": 0.6,
+     "db": -12
     }
    ]
   },
@@ -430,9 +559,15 @@
    "text_overlay": null,
    "sfx": [
     {
+     "name": "tick",
+     "at": "word:forty",
+     "offset": -0.15,
+     "db": -6
+    },
+    {
      "name": "ding",
      "at": "stress",
-     "db": -10
+     "db": -6
     }
    ]
   }
