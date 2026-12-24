@@ -18,3 +18,9 @@ Findings for the kit (fixed on hackathon-kit branch claude/team-size-setup):
 Not tested here: real Claude Code subagent loading of `skills:` (headless nested sessions were blocked by the safety classifier;
 the agents ran as this session's subagents following the same files); reference screenshots (design sites blocked by the network);
 tweakcn theme install. One sample only: suggestive, not a benchmark.
+
+## Round 2: motion ("still looks AI generated, I want fluid motion")
+4-motion-*.gif: the "living tide chart" — contours/coast draw in, numbers count up, rings spring in with a sonar ripple;
+WebGL water shimmer + light sweep + surf; pointer ripples; a Mon–Sun scrubber replays the week as trash washes up;
+the cleanup panel zooms the map to the beach. Reduced motion → static final state (verified).
+Not verified: 60 fps (this container has no GPU: ~30 fps in software rendering). Check on a real laptop/phone.
