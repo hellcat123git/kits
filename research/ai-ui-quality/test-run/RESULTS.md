@@ -24,3 +24,9 @@ tweakcn theme install. One sample only: suggestive, not a benchmark.
 WebGL water shimmer + light sweep + surf; pointer ripples; a Mon–Sun scrubber replays the week as trash washes up;
 the cleanup panel zooms the map to the beach. Reduced motion → static final state (verified).
 Not verified: 60 fps (this container has no GPU: ~30 fps in software rendering). Check on a real laptop/phone.
+
+## Round 3: motion review fixes (critic: FIX 3, Motion 2)
+5-motion-*.gif: thin faint sonar ripples (max 3, never over labels), shimmer halved, 2 ambient loops only;
+cleanup zoom animates the SVG viewBox (labels keep size, top 3 in frame, smooth coastline, counts tween on interrupt);
+mobile headline 32px in 2 lines, debris hidden, row highlight inside column. Remaining: ping can pass over the
+"North Pier" label; LAX cut at the zoom frame edge. Not re-scored by the critic.
