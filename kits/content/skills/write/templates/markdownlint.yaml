@@ -1,0 +1,5 @@
+# markdownlint config from the content kit: prose-friendly.
+default: true
+MD013: false   # line length: prose is wrapped by the editor
+MD033: false   # inline HTML allowed (embeds)
+MD041: false   # first line need not be a heading (social drafts)

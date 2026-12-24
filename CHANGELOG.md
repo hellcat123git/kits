@@ -8,8 +8,14 @@ CalVer: `YYYY.M.PATCH`. Each entry says what it was checked against.
   explain-back, exercises with tests and hidden solutions, quizzes, drill, FSRS review queue via pinned `fsrs==6.3.4` with a
   Leitner fallback, Anki TSV export), `learn-codebase` skill, `quiz-maker` and `fact-checker` subagents, `tutor` output style.
   Learner data in `learning/`, gitignored by default.
+- `content` kit (beta), built from deep research in `research/content-kit/` (COMPOSE): `write` skill (interview-first
+  workflow, critique-first edits, precedence rules, advice check, channel formats with dated sources, video script
+  structure, Diátaxis + style cheat sheet), `voice` skill + `voice_stats.py`, vendored `humanizer` v5.0.2 (MIT, pinned
+  772ddef), `editor` and `claim-checker` agents, `lint.sh` (Vale 3.33.1 + write-good/Readability/ai-tells, markdownlint-cli2
+  0.25.0, TODO check, optional lychee) and `count.py` (X-weighted length, LinkedIn/YouTube limits, chapter check).
+  Fixes from a scripted writing session (thread separators, edit-only and short-piece paths, no-subagent fallback, lint noise).
 - Installer: `output_styles` in kit.json → `.claude/output-styles/`. Validator checks them.
-- Tests: kits CLI 53 cases (learning install, review queue, Anki export, Codex target).
+- Tests: kits CLI 60 cases (content kit, learning + content side by side) (learning install, review queue, Anki export, Codex target).
 
 ## 2026.12.0 - 2026-12-24
 Checked against: Claude Code 2.1.357, Codex CLI 0.180.0 (experimental), SkillSpector 2.14.0.

@@ -138,5 +138,20 @@ mkdir -p "$W/proj7"; (cd "$W/proj7" && git init -q)
 "$K" install learning --target "$W/proj7" --harness codex --yes > /dev/null
 check "codex harness: skill in .agents/skills, no output style" '[ -f "$W/proj7/.agents/skills/tutor/SKILL.md" ] && [ ! -e "$W/proj7/.claude/output-styles/tutor.md" ]'
 
+echo "content kit"
+P8="$W/proj8"; mkdir -p "$P8"; (cd "$P8" && git init -q)
+"$K" install learning --target "$P8" --yes > /dev/null
+"$K" install content --target "$P8" --yes > /dev/null
+check "content skills installed" '[ -f "$P8/.claude/skills/write/SKILL.md" ] && [ -f "$P8/.claude/skills/voice/scripts/voice_stats.py" ] && [ -f "$P8/.claude/skills/humanizer/LICENSE.txt" ]'
+check "content agents installed next to learning agents" '[ -f "$P8/.claude/agents/editor.md" ] && [ -f "$P8/.claude/agents/claim-checker.md" ] && [ -f "$P8/.claude/agents/fact-checker.md" ]'
+check "both AGENTS.md blocks present" 'grep -q "kits:begin kit:content" "$P8/AGENTS.md" && grep -q "kits:begin kit:learning" "$P8/AGENTS.md"'
+check "writing samples gitignored" 'grep -qx "content/samples/" "$P8/.gitignore"'
+printf "one\n---\n%0300d\n" 0 > "$W/thread.md"
+out=$(python3 "$P8/.claude/skills/write/scripts/count.py" "$W/thread.md" --channel x); rc=$?
+check "count.py flags an over-limit X post" '[ $rc = 1 ] && echo "$out" | grep -q "OVER"'
+mkdir -p "$W/vs"; for i in 1 2 3; do printf "Short one. Then a longer sentence that explains the idea in more words.\n\nI think so. You too?\n" > "$W/vs/s$i.md"; done
+out=$(cd "$W" && python3 "$P8/.claude/skills/voice/scripts/voice_stats.py" profile vs/s1.md vs/s2.md vs/s3.md --out vs/p.json)
+check "voice profile marks low confidence" 'echo "$out" | jq -e ".confidence | startswith(\"low\")" >/dev/null'
+
 echo; echo "kits CLI: $pass passed, $fail failed"
 [ "$fail" = 0 ]

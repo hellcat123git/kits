@@ -27,6 +27,20 @@
       "status": "beta"
     },
     {
+      "name": "content",
+      "type": "local",
+      "path": "content",
+      "summary": "Writing partner for posts, docs, newsletters, social and video scripts: interview-first, critique-first edits in your voice, AI-tell review, claim checks; never publishes.",
+      "use_when": [
+        "write or edit a post, article or newsletter",
+        "technical docs",
+        "X thread, LinkedIn post or video script",
+        "repurpose content",
+        "sound like me, not AI"
+      ],
+      "status": "beta"
+    },
+    {
       "name": "hackathon",
       "type": "external",
       "title": "Hackathon kit",

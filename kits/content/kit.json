@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "name": "content",
+  "version": "2026.12.0",
+  "title": "Content and writing kit",
+  "summary": "Writing partner for blog posts, docs, newsletters, social posts and video scripts: brief, interview, outline, critique-first editing in your own voice, AI-tell review, claim checks, channel formatting. Never publishes.",
+  "use_when": [
+    "write or edit a blog post, newsletter or article",
+    "write technical docs",
+    "draft an X thread, LinkedIn post or video script",
+    "repurpose one piece for other channels",
+    "make my writing sound like me, not AI"
+  ],
+  "harnesses": { "claude-code": "supported", "codex": "experimental" },
+  "skills": ["write", "voice", "humanizer"],
+  "agents": ["editor", "claim-checker"],
+  "instructions": "instructions.md",
+  "gitignore": ["content/samples/", ".vale/styles/"],
+  "tools": [
+    { "name": "python3", "check": "python3 --version", "required": true, "why": "count.py and voice_stats.py", "install": { "apt": "python3", "brew": "python" } },
+    { "name": "node", "check": "node --version", "required": false, "why": "optional: runs the pinned Vale 3.33.1 and markdownlint-cli2 0.25.0 (Node >= 22)", "install": { "brew": "node", "apt": "nodejs" } },
+    { "name": "lychee", "check": "lychee --version", "required": false, "why": "optional: link check before publishing", "install": { "brew": "lychee", "cargo": "cargo install lychee --locked" } }
+  ],
+  "keys": [],
+  "hosts": ["registry.npmjs.org", "github.com", "objects.githubusercontent.com"]
+}

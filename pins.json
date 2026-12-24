@@ -122,6 +122,68 @@
         "kits/learning/skills/tutor/scripts/review.sh"
       ],
       "why": "FSRS spaced-repetition scheduler for the learning kit's review queue (run via uv --with; optional, Leitner fallback)."
+    },
+    {
+      "id": "humanizer",
+      "type": "github-tag",
+      "repo": "blader/humanizer",
+      "version": "v5.0.2",
+      "sha": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+      "used_in": [
+        "kits/content/skills/humanizer/PROVENANCE.md"
+      ],
+      "scan": true,
+      "why": "Vendored AI-tell editing skill (MIT). Re-read the whole SKILL.md before bumping."
+    },
+    {
+      "id": "vale",
+      "type": "npm",
+      "name": "@vale-cli/vale",
+      "version": "3.33.1",
+      "used_in": [
+        "kits/content/skills/write/scripts/lint.sh"
+      ],
+      "why": "Prose linter run via npx (no install scripts)."
+    },
+    {
+      "id": "markdownlint-cli2",
+      "type": "npm",
+      "name": "markdownlint-cli2",
+      "version": "0.25.0",
+      "used_in": [
+        "kits/content/skills/write/scripts/lint.sh"
+      ],
+      "why": "Markdown lint via npx (Node >= 22)."
+    },
+    {
+      "id": "vale-ai-tells",
+      "type": "github-tag",
+      "repo": "tbhb/vale-ai-tells",
+      "version": "v1.37.0",
+      "used_in": [
+        "kits/content/skills/write/templates/vale.ini"
+      ],
+      "why": "Vale package of AI-tell rules (advisory)."
+    },
+    {
+      "id": "vale-write-good",
+      "type": "github-tag",
+      "repo": "errata-ai/write-good",
+      "version": "v0.5.2",
+      "used_in": [
+        "kits/content/skills/write/templates/vale.ini"
+      ],
+      "why": "Vale package."
+    },
+    {
+      "id": "vale-readability",
+      "type": "github-tag",
+      "repo": "errata-ai/Readability",
+      "version": "v0.2.0",
+      "used_in": [
+        "kits/content/skills/write/templates/vale.ini"
+      ],
+      "why": "Vale package."
     }
   ]
 }
