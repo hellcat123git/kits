@@ -74,20 +74,20 @@
     return { l, e, s: [0, l[1] - .35, l[2] - .3, l[3] - .3, l[4] - .25, l[5] - .45], end: T.duration }; };
 
   const SHOTS = [
-    (t, p, c) => { painting("cob", { z: lerp(1.45, 1.08, smooth(p * 1.3)), x: lerp(.05, -.03, p), y: .02, push: lerp(.02, .09, p) }); dust(t, 40);
+    (t, p, c) => { painting("cob", { z: lerp(1.32, 1.06, smooth(p * 1.3)), x: lerp(.05, -.03, p), y: .02, push: lerp(.02, .09, p) }); dust(t, 40);
       letters("1¢", 1500, 300, 190, t - c.l[0] - .45, "#f2a65a", 6); },
     (t, p, c) => { const d = t - c.l[1], two = c.l[1] + (c.e[1] - c.l[1]) * .56;
       painting("bgA", { z: lerp(1.12, 1.22, p), x: lerp(-.04, .04, p), push: .03, blur: .0015 });
       const br = 1 + Math.sin(t * 2.3) * .008;
       cutout("pip", lerp(-500, 520, out(d / .7)) + p * 60, 1250, 1180, lerp(-.08, .01, out(d / .9)), br);
       cutout("od", lerp(2500, 1440, out((d - .25) / .7)) - p * 60, 1190, 1120, lerp(.08, -.01, out((d - .25) / .9)) + (t > two ? -.02 * Math.sin((t - two) * 9) * Math.exp(-(t - two) * 3) : 0), 2 - br);
-      dust(t, 40); letters("DOUBLE IT", 960, 170, 130, t - two, "#fff3d6", -4); letters("every day… for a month", 960, 300, 70, t - two - .5, "#ffd27a", -2); },
+      dust(t, 40); letters("DOUBLE IT", 970, 120, 130, t - two, "#fff3d6", -4); letters("every day, for a month", 970, 975, 72, t - two - .5, "#ffd27a", -2); },
     (t, p, c) => { painting("counter", { z: lerp(1.3, 1.1, smooth(p)), x: lerp(-.06, .05, smooth(p)), y: .01, push: .04 });
       const day = Math.min(7, Math.floor(1 + clamp((t - c.l[2]) / 1.9) * 6.999));
       for (let i = 0; i < 7; i++) { const at = c.l[2] + i * .3, a = t - at; if (a < -.2) continue; const fall = clamp((a + .2) / .2), x = 360 + i * 200;
         for (let k = 0; k <= i; k++) coin(x, 900 - k * 34 - (1 - fall * fall) * 700, 62, 1.05, 1.5708);
         if (a > 0) letters(`${2 ** i}¢`, x, 990, 56, a, "#ffd27a", 0); }
-      letters(`DAY ${day}`, 330, 150, 96, 1); letters(day >= 7 ? "$1.27" : `${((2 ** day - 1) / 100).toFixed(2)}`, 1560, 180, 150, 1, "#f2a65a", 3); },
+      letters(`DAY ${day}`, 330, 150, 96, 1); letters(day >= 7 ? "$1.27" : `$${((2 ** day - 1) / 100).toFixed(2)}`, 1560, 180, 150, 1, "#f2a65a", 3); },
     (t, p, c) => { const hit = c.l[3] + (c.e[3] - c.l[3]) * .6, a = t - hit, shake = a > 0 ? Math.sin(a * 55) * 30 * Math.exp(-a * 5) : 0;
       ctx.save(); ctx.translate(shake, shake * .6);
       painting("flood", { z: lerp(1.1, 1.3, smooth(p)) + (a > 0 ? .08 * Math.exp(-a * 4) : 0), x: lerp(.05, -.05, p), push: .08 }); ctx.restore();
