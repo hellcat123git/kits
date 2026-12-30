@@ -7,7 +7,12 @@
   function folk(x, y, s, o = {}) {           // lined townsfolk: pale faces, striped coats
     const coat = o.coat || ["#3d4a78", "#6b4a3a", "#2f5d52", "#7a3f4a", "#54506b"][Math.floor(rnd(0, 5))];
     const up = o.panic;
-    let g = el(0, 0, 60, 10, "#000", 0, 'opacity=".25"') + l("M-20,-90 L-24,-6 M20,-90 L26,-6", 17) + p("M-44,-8 h34 v10 h-34Z M12,-8 h34 v10 h-34Z", K);
+    const ph = o.walk == null ? null : o.walk * Math.PI * 2;
+    let g = el(0, 0, 60, 10, "#000", 0, 'opacity=".25"');
+    for (const [hip, k] of [[-20, 0], [20, Math.PI]]) {
+      const sw = ph == null ? 0 : Math.sin(ph + k) * 34, lift = ph == null ? 0 : Math.max(0, Math.cos(ph + k)) * 18;
+      g += l(`M${hip},-90 Q${hip + sw * .4 + lift},-50 ${hip + sw},${-6 - lift}`, 17) + p(`M${hip + sw - 14},${-10 - lift} h34 v10 h-34Z`, K);
+    }
     const body = "M-38,-224 Q0,-240 38,-224 L54,-86 Q0,-72 -54,-86Z";
     g += p(body, coat);
     for (let i = -28; i <= 28; i += 14) g += l(`M${i * .7},-216 L${i},-90`, 3, "#fff", 'opacity=".25"');
@@ -29,13 +34,19 @@
       el(20, -104, 9, 11, "#f2d35a", 3) + el(46, -104, 9, 11, "#f2d35a", 3) + l("M20,-110 v12 M46,-110 v12", 3) + l("M-50,-20 Q-100,-24 -86,-92", 14, "#2c2233"));
   }
   const coin = (x, y, s) => at(x, y, s, el(0, 0, 30, 30, "#d98742", 4) + el(0, 0, 19, 19, "#e9a05a", 3) + l("M-5,-5 l7,-7 v23", 4, "#7a3d18"));
-  function heap(cx, base, w, h, count, s = 1) {       // a mound of pennies
-    let g = p(`M${cx - w / 2},${base} Q${cx - w / 4},${base - h} ${cx},${base - h} Q${cx + w / 4},${base - h} ${cx + w / 2},${base}Z`, "#a85f2c");
-    for (let i = 0; i < count; i++) {
-      const u = rnd(-1, 1), top = h * (1 - u * u), y = base - rnd(0, Math.max(10, top));
-      g += `<ellipse cx="${cx + u * w / 2}" cy="${y}" rx="${25 * s}" ry="${13 * s}" fill="${rnd() > .5 ? "#d98742" : "#c4702f"}" stroke="${K}" stroke-width="3"/>`;
+  function heap(cx, base, w, h, count, s = 1) {       // a mound of pennies: coins with edges, shine and shade
+    const d = `M${cx - w / 2},${base} Q${cx - w / 4},${base - h} ${cx},${base - h} Q${cx + w / 4},${base - h} ${cx + w / 2},${base}Z`;
+    const coins = [];
+    for (let i = 0; i < count; i++) { const u = rnd(-1, 1), top = h * .96 * (1 - u * u); coins.push([cx + u * w / 2 * .96, base - rnd(0, Math.max(6, top)), rnd(.8, 1.25) * s, rnd(-14, 14), rnd()]); }
+    coins.sort((a, b) => a[1] - b[1]);
+    let g = p(d, "#8f4a22", 6);
+    for (const [x, y, k, rot, q] of coins) {
+      const face = q > .93;
+      g += `<g transform="translate(${x.toFixed(0)},${y.toFixed(0)}) rotate(${rot.toFixed(0)}) scale(${k.toFixed(2)})">` + (face
+        ? el(0, 0, 27, 25, "#e39a52", 3.5) + el(0, 0, 17, 16, "#f0b271", 2) + l("M-3,-4 l6,-6 v19", 4, "#7a3d18")
+        : el(0, 6, 29, 12, "#8a4a20", 3.5) + el(0, 0, 29, 12, q > .5 ? "#e09248" : "#c97636", 3.5) + l("M-19,-3 Q-6,-10 12,-7", 3, "#ffd39a")) + `</g>`;
     }
-    return g;
+    return g + n(d, "url(#mound)");
   }
   function street(tone = "#8fd0cf") {
     let g = `<rect width="1920" height="1080" fill="${tone}"/><circle cx="1500" cy="190" r="80" fill="#fff0b8"/>`;
@@ -60,23 +71,24 @@
       at(960, 800, 7, el(0, 24, 46, 11, "#000", 0, 'opacity=".35"')) + at(960, 800, 7, penny(0, 0)) + pigeon(1420, 1010, 2.4).replace(/scale\(2.4,2.4\)/, "scale(-2.4,2.4)") + P(330, 1560, 1.7, { raise: .1, mouth: "o", lx: 4, ly: 6, brow: -12 }),
     () => background() + at(1340, 736, 1.04, oduya({ lid: .5, brow: -6 }), -1) + counter() + P(650, 990, 1.04, { mouth: "grin" }) + cat(1600, 730, 1.1) + hud("$0.01", 1),
     () => `<g transform="translate(960,540) scale(1.5) translate(-1280,-560)">` + background() + at(1340, 736, 1.04, oduya({ lid: .55, mouth: "smirk" }), -1) + counter() + [0, 1, 2, 3, 4, 5, 6].map((i) => { let g = ""; for (let k = 0; k < 2 ** i; k++) g += `<ellipse cx="${990 + i * 62 + (k % 4) * 9 - 14}" cy="${728 - Math.floor(k / 4) * 6}" rx="11" ry="5" fill="#d98742" stroke="${K}" stroke-width="2"/>`; return g + txt(990 + i * 62, 790, i + 1, 26, "#fdf3dc"); }).join("") + `</g>` + hud("$0.64", 7),
-    () => background() + at(1340, 736, 1.04, oduya({ lid: 0, brow: -14, mouth: "o", pop: .7, lx: 6 }), -1) + counter() + heap(520, 1080, 1200, 620, 520) + heap(1600, 1080, 620, 280, 160) + P(520, 505, .62, { mouth: "grin", hop: 0 }) + cat(1190, 800, 1.5) + [[820, 250], [930, 380], [760, 130], [1010, 210]].map(([x, y]) => coin(x, y, .9)).join("") + hud("$5,242.88", 20),
+    () => background() + at(1340, 736, 1.04, oduya({ lid: 0, brow: -14, mouth: "o", pop: .7, lx: 6 }), -1) + counter() + heap(520, 1080, 1200, 620, 520) + heap(1600, 1080, 620, 280, 160) + P(520, 505, .62, { mouth: "o", coin: 0, front: [[120, -420], [150, -540], -80, "open"], back: [[-130, -430], [-150, -545], -100, "open"] }) + cat(1190, 800, 1.5) + [[820, 250], [930, 380], [760, 130], [1010, 210]].map(([x, y]) => coin(x, y, .9)).join("") + hud("$5,242.88", 20),
     () => { let g = street("#e58a63") + heap(420, 1080, 1500, 640, 700, 1.3) + heap(1500, 1100, 1300, 420, 420, 1.3);
       for (const [x, y, s, a] of [[300, 640, .95, -28], [700, 520, .8, 18], [1180, 800, 1, -12], [1560, 760, .85, 30]]) g += `<g transform="rotate(${a},${x},${y})">${folk(x, y, s, { panic: true })}</g>`;
       g += heap(960, 1180, 2100, 320, 500, 1.6) + pigeon(1700, 260, 1.5);
       for (let i = 0; i < 70; i++) g += coin(rnd(0, 1920), rnd(120, 760), rnd(.5, 1.3));
       return g + hud("$5,368,709.12", 30); },
-    () => { let g = street("#2e3a63") + `<rect width="1920" height="800" fill="#1a1430" opacity=".35"/>` + el(420, 260, 130, 130, "#d98742", 8) + el(420, 260, 90, 90, "#e9a05a", 5) + txt(420, 305, "1", 130, "#7a3d18") + heap(760, 1100, 1700, 620, 760, 1.2) + P(760, 520, .72, { mouth: "grin", raise: 1 });
-      g += `<g transform="rotate(-6,1500,800)">` + at(1470, 930, 1.15, oduya({ lid: .55, mouth: "smirk", browR: -10 }), -1) + `</g>` + heap(1500, 1140, 760, 260, 240, 1.2);
-      g += at(1500, 560, 1, l("M-160,60 L-120,160 M160,60 L120,160", 8) + r(-230, -70, 460, 140, "#e2ab47", 8, 16) + r(-212, -52, 424, 104, "#f6ead0", 4, 8) + txt(0, 22, "YOUR BAKERY", 56));
+    () => { let g = street("#2e3a63") + `<rect width="1920" height="800" fill="#1a1430" opacity=".35"/>` + el(420, 260, 130, 130, "#d98742", 8) + el(420, 260, 90, 90, "#e9a05a", 5) + txt(420, 305, "1", 130, "#7a3d18") + heap(760, 1100, 1700, 620, 760, 1.2) + P(760, 520, .72, { mouth: "grin", sly: 1, coin: 0, front: [[110, -300], [60, -300], 150, "rest"], back: [[-120, -310], [-60, -290], 30, "rest"] });
+      const held = { lid: .55, mouth: "smirk", browR: -10, arms: [[[-150, -110], [-84, -168], -10, "rest"], [[150, -110], [92, -168], 190, "rest"]] };
+      g += at(1450, 800, 1.2, oduya(held), -1) + at(1450, 640, .9, r(-230, -40, 460, 130, "#e2ab47", 8, 16) + r(-212, -22, 424, 94, "#f6ead0", 4, 8) + txt(0, 46, "YOUR BAKERY", 56)) + heap(1500, 1150, 760, 300, 260, 1.2);
       return g; },
   ];
+  window.story = { folk, heap, pigeon, cat, coin };
   window.frame = (i) => {
     reset(11 + i);
     const d = `<defs><pattern id="h" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><rect width="10" height="3.2" fill="${K}" opacity=".28"/></pattern><pattern id="h2" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="8" height="2.2" fill="${K}" opacity=".22"/></pattern>
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0cf"/><stop offset="1" stop-color="#ffd59a"/></linearGradient><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".34"/><stop offset="1" stop-color="#ffe9a8" stop-opacity=".03"/></linearGradient>
       <radialGradient id="glow"><stop offset=".35" stop-color="#ffe29a" stop-opacity=".75"/><stop offset="1" stop-color="#ffe29a" stop-opacity="0"/></radialGradient>
-      <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .13  0 0 0 0 .08  0 0 0 0 .14  0 0 0 1.5 -.6"/></filter></defs>`;
+      <linearGradient id="mound" x1="0" y1="0" x2="1" y2="1"><stop offset=".2" stop-color="#ffdca0" stop-opacity=".18"/><stop offset=".55" stop-color="#ffdca0" stop-opacity="0"/><stop offset="1" stop-color="#2a0f1c" stop-opacity=".45"/></linearGradient><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .13  0 0 0 0 .08  0 0 0 0 .14  0 0 0 1.5 -.6"/></filter></defs>`;
     return d + FRAMES[i]() + `<rect width="1920" height="1080" filter="url(#grain)" opacity=".32"/>`;
   };
   window.sheet = () => {

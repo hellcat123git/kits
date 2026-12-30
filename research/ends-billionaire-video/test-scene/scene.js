@@ -47,11 +47,18 @@ function pip(st = {}) {
   const mix = (a, b) => [a[0] + (b[0] - a[0]) * raise, a[1] + (b[1] - a[1]) * raise];
   const SK = "#efab7c", SD = "#c9764f", J = "#27717a", JD = "#1b5059", T = "#524069", TD = "#3b2d4f";
   let s = el(10, 2, 150, 16, "#000", 0, 'opacity=".35"');
-  s += limb([[-58, -392], [-96, -318], [-84, -232]], [46, 34, 26], JD) + hand(-84, -226, 98, SD, "rest");
+  const dy = st.drop || 0; // crouch: upper body lowers, legs bend
+  const B = st.back || [[-96, -318], [-84, -232], 98, "rest"];
+  s += `<g transform="translate(0,${dy})">` + limb([[-58, -392], B[0], B[1]], [46, 34, 26], JD) + hand(B[1][0], B[1][1] + 6, B[2], SD, B[3]) + `</g>`;
   const back = "M-52,-300 L14,-296 Q2,-180 -30,-40 L-70,-42 Q-64,-170 -52,-300Z", front = "M-8,-302 L62,-306 Q68,-180 96,-40 L56,-34 Q26,-160 -6,-240Z";
-  s += p(back, TD) + hatch(back) + p(front, T) + n("M34,-304 L62,-306 Q68,-180 96,-40 L82,-39 Q52,-180 34,-304Z", TD) + l("M24,-290 Q34,-170 72,-46", 3, "#6d5a88");
+  if (!st.legs) s += p(back, TD) + hatch(back) + p(front, T) + n("M34,-304 L62,-306 Q68,-180 96,-40 L82,-39 Q52,-180 34,-304Z", TD) + l("M24,-290 Q34,-170 72,-46", 3, "#6d5a88");
   const shoe = (x) => `<g transform="translate(${x},0)">` + p("M-24,-48 L18,-50 Q18,-30 36,-28 Q76,-24 76,-6 Q76,4 58,4 L-22,4 Q-34,-18 -24,-48Z", "#f2e6cc") + n("M-27,-9 L75,-8 Q75,4 58,4 L-22,4Z", "#9a4036") + l("M-24,-48 L18,-50 Q18,-30 36,-28 Q76,-24 76,-6 Q76,4 58,4 L-22,4 Q-34,-18 -24,-48Z", 5) + l("M14,-30 l16,-8 M24,-24 l16,-8", 3.5) + `</g>`;
-  s += shoe(-54) + shoe(72);
+  if (!st.legs) s += shoe(-54) + shoe(72);
+  else for (const [i, hip] of [[0, [-22, -288 + dy]], [1, [30, -290 + dy]]]) { // legs: [knee, ankle, shoe angle]
+    const [knee, ankle, a] = st.legs[i];
+    s += limb([hip, knee, ankle], [74, 46, 30], i ? T : TD) + `<g transform="translate(${ankle[0]},${ankle[1] + 44}) rotate(${a || 0},0,-44)">` + shoe(0) + `</g>`;
+  }
+  s += `<g transform="translate(0,${dy})">`;
   s += p("M-10,-478 L28,-480 L32,-420 L-14,-420Z", SD);
   const jk = "M-46,-436 Q-2,-452 46,-430 Q72,-404 66,-346 Q62,-300 88,-262 Q42,-250 18,-266 Q-20,-248 -66,-272 Q-46,-330 -56,-384 Q-72,-420 -46,-436Z";
   s += p(jk, J) + n("M40,-430 Q72,-404 66,-346 Q62,-300 88,-262 Q70,-256 52,-258 Q36,-320 46,-372 Q56,-410 40,-430Z", JD) + hatch("M-60,-380 Q-38,-320 -66,-272 L-8,-262 Q-40,-320 -38,-420Z") + l(jk, 5);
@@ -74,6 +81,7 @@ function pip(st = {}) {
     const id = "pe" + uid++;
     s += `<clipPath id="${id}"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/></clipPath>` + el(x, y, rx, ry, "#fff9ea", 0) + `<circle cx="${px + lx}" cy="${y + 5 + ly}" r="${pr}" fill="${K}"/><circle cx="${px + 3 + lx}" cy="${y + 1 + ly}" r="2.5" fill="#fff"/>`;
     if (blink > .01) { const ly2 = y - ry + 2 * ry * blink; s += `<g clip-path="url(#${id})"><rect x="${x - 40}" y="${y - 60}" width="80" height="${ly2 - y + 60}" fill="${SK}"/>${l(`M${x - 40},${ly2} H${x + 40}`, 5)}</g>`; }
+    if (st.sly) s += `<g clip-path="url(#${id})"><rect x="${x - 40}" y="${y - 60}" width="80" height="54" fill="${SK}"/>${l(`M${x - 40},${y - 6} l80,6`, 5)}</g>`;
     s += el(x, y, rx, ry, "none", 5);
   }
   s += `<g transform="translate(0,${st.brow || 0})">`;
@@ -82,9 +90,9 @@ function pip(st = {}) {
   s += mouth === "grin" ? p("M30,-502 Q60,-488 92,-504 Q80,-468 54,-470 Q36,-474 30,-502Z", "#5e1f2a", 4.5) + n("M37,-498 Q60,-488 86,-500 L82,-492 Q60,-481 42,-491Z", "#fff3dc") + n("M46,-479 Q60,-488 74,-478 Q64,-470 52,-472Z", "#dd6b72") : mouth === "smile" ? l("M40,-496 Q64,-478 92,-500", 6) : el(62, -488, 17, 21, "#5e1f2a", 4.5);
   s += `</g>`;
   // front arm up with the penny
-  const elbow = mix([88, -300], [112, -318]), wrist = mix([92, -214], [152, -424]), ang = 84 + (-72 - 84) * raise;
+  const F = st.front, elbow = F ? F[0] : mix([88, -300], [112, -318]), wrist = F ? F[1] : mix([92, -214], [152, -424]), ang = F ? F[2] : 84 + (-72 - 84) * raise;
   s += limb([[34, -408], elbow, wrist], [50, 38, 28], J, JD);
-  s += hand(wrist[0] + 2, wrist[1] - 10, ang, SK, "pinch") + penny(wrist[0] + 16, wrist[1] - 68 + (st.bob || 0), st.coin ?? 1);
+  s += hand(wrist[0] + 2, wrist[1] - 10, ang, SK, F ? F[3] : "pinch") + ((st.coin ?? 1) && !(F && F[3] !== "pinch") ? penny(wrist[0] + 16, wrist[1] - 68 + (st.bob || 0), st.coin ?? 1) : "") + `</g>`;
   return s;
 }
 
@@ -116,9 +124,13 @@ function oduya(st = {}) {
   s += mouth === "smirk" ? l("M26,-298 Q52,-290 76,-312 M72,-318 q10,0 10,12", 5.5) : mouth === "o" ? el(48, -298, 18, 6 + 18 * pop, "#5e1f2a", 5)
     : l("M24,-302 Q48,-306 74,-300", 5.5) + l("M22,-308 q-5,6 1,12 M76,-306 q6,5 1,11", 3.5) + l("M34,-291 q16,4 30,0", 3, SD);
   s += `</g>`;
+  if (st.arms) { // [elbow, wrist, hand angle, hand pose] left then right
+    [[-82, st.arms[0]], [58, st.arms[1]]].forEach(([sx, [e, w, ang, hp]], i) => { s += limb([[sx, -222], e, w], [60, 46, 30], D, DD) + hand(w[0], w[1], ang, SK, hp, i ? -1 : 1); });
+  } else {
   // elbows out, forearms resting on the counter, hands apart
   s += limb([[-82, -222], [-138, -70], [-70, -34]], [62, 46, 32], D, DD) + limb([[-86, -36], [-60, -28], [-30, -26]], [32, 28, 24], SK) + hand(-32, -26, 4, SK, "rest");
   s += limb([[58, -222], [134, -70], [88, -32]], [58, 46, 32], D, DD) + limb([[100, -34], [80, -26], [58, -26]], [32, 28, 24], SK) + hand(60, -26, 176, SK, "rest", -1);
+  }
   return s;
 }
 

@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#22161f"><svg id="s" width="1960" height="1960" viewBox="0 0 1960 1960" font-family="Trebuchet MS, sans-serif"></svg>
+<script src="scene.js"></script><script src="story.js"></script><script>
+const { pip, oduya, reset, K, r } = parts, { folk, heap } = story;
+reset(3);
+const defs = frame(0).split("</defs>")[0] + "</defs>"; reset(3);
+const card = (x, y, w, h, label, body) => r(x, y, w, h, "#f3e3c3", 6, 18) + body + `<text x="${x + w / 2}" y="${y + h - 16}" font-size="28" font-weight="700" text-anchor="middle" fill="${K}">${label}</text>`;
+const g = (x, y, s, b) => `<g transform="translate(${x},${y}) scale(${s})">${b}</g>`;
+const pips = [
+  ["offer", {}],
+  ["grab", { drop: 110, legs: [[[-110, -130], [-70, -44]], [[130, -150], [80, -44]]], front: [[150, -250], [190, -150], 60, "pinch"], mouth: "o", ly: 6 }],
+  ["point", { front: [[150, -380], [240, -400], -5, "rest"], sly: 1 }],
+  ["arms up", { coin: 0, mouth: "o", front: [[120, -420], [150, -540], -80, "open"], back: [[-130, -430], [-150, -545], -100, "open"], brow: -14 }],
+  ["surf", { coin: 0, drop: 60, legs: [[[-150, -150], [-150, -44], -8], [[150, -170], [160, -60], 12]], front: [[150, -380], [250, -350], 10, "open"], back: [[-170, -400], [-250, -370], 190, "open"] }],
+  ["walk", { legs: [[[-90, -160], [-120, -60], 20], [[90, -170], [100, -44], -10]], back: [[-60, -300], [-10, -240], 60, "rest"], mouth: "smile" }],
+];
+const mrs = [
+  ["flat", {}], ["gasp", { lid: 0, mouth: "o", pop: 1, brow: -14, arms: [[[-150, -200], [-90, -340], -70, "open"], [[140, -200], [100, -340], 250, "open"]] }],
+  ["sweep", { lid: .3, arms: [[[-120, -80], [-10, -40], 10, "rest"], [[170, -150], [190, -30], 30, "open"]], tilt: 5 }],
+  ["holds sign", { mouth: "smirk", browR: -10, arms: [[[-150, -110], [-84, -168], -10, "rest"], [[150, -110], [92, -168], 190, "rest"]] }],
+];
+let h = defs;
+pips.forEach(([name, st], i) => h += card(20 + i * 323, 20, 303, 620, name, g(160 + i * 323, 570, .7, pip(st))));
+mrs.forEach(([name, st], i) => h += card(20 + i * 485, 660, 465, 560, name, g(250 + i * 485, 1130, .95, oduya(st))));
+for (let i = 0; i < 4; i++) h += card(20 + i * 243, 1240, 223, 400, "walk " + (i + 1), g(130 + i * 243, 1570, .82, folk(0, 0, 1, { walk: i / 4, coat: "#3d4a78" })));
+h += card(992, 1240, 223, 400, "panic", g(1103, 1570, .82, folk(0, 0, 1, { panic: true, coat: "#2f5d52" })));
+h += card(1235, 1240, 705, 400, "coin pile", heap(1587, 1590, 640, 270, 330, .85));
+document.getElementById("s").innerHTML = h;
+document.getElementById("s").setAttribute("height", 1660);
+</script>
