@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#1d4a52"><svg id="s" width="1920" height="1400" viewBox="0 0 1920 1400" font-family="Trebuchet MS, sans-serif"></svg>
+<script src="rig.js"></script><script>
+const cells = [
+ ["pip", "PIP · calm", {face:"calm"}],
+ ["pip", "happy, holding the penny", {face:"happy", armR:[[262,345],[350,380],[338,300]], angR:-90, penny:[4,-34]}],
+ ["pip", "worried", {face:"worried", frontL:true, armL:[[150,345],[118,420],[190,392]], angL:-30, armR:[[258,345],[292,422],[216,396]], angR:210}],
+ ["pip", "shock", {face:"shock", armL:[[140,345],[60,360],[62,262]], handL:"open", angL:-100, armR:[[262,345],[346,360],[344,262]], handR:"open", angR:-80}],
+ ["pip", "smug, pointing", {face:"smug", armR:[[262,345],[318,370],[358,330]], handR:"point", angR:-25, armL:[[145,345],[62,402],[134,448]], angL:30}],
+ ["oduya", "MRS. ODUYA · calm", {face:"calm"}],
+ ["oduya", "deadpan, arms crossed", {face:"deadpan", frontL:true, armL:[[154,348],[92,440],[236,424]], angL:-5, armR:[[252,348],[316,450],[170,438]], angR:185}],
+ ["oduya", "happy", {face:"happy", armR:[[252,345],[330,396],[350,320]], handR:"open", angR:-70}],
+];
+let h = '<rect width="1920" height="1400" fill="#1d4a52"/>';
+cells.forEach(([who, label, pose], i) => {
+  const x = (i % 4) * 480, y = Math.floor(i / 4) * 700;
+  h += `<g transform="translate(${x},${y})"><rect x="14" y="14" width="452" height="672" rx="20" fill="#f3e3c3" stroke="#2a1b1f" stroke-width="6"/><g transform="translate(38,20)">${character(who, {...pose, id:"c"+i})}</g><text x="240" y="668" text-anchor="middle" font-size="30" font-weight="700" fill="#2a1b1f">${label}</text></g>`;
+});
+// print grain
+h += '<filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0.16  0 0 0 0 0.1  0 0 0 0 0.12  0 0 0 .9 -0.3"/></filter><rect width="1920" height="1400" filter="url(#g)" opacity=".35"/>';
+document.getElementById("s").innerHTML = h;
+</script>
