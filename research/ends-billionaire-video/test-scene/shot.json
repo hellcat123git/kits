@@ -1,0 +1,14 @@
+{
+  "page": "shot.html", "duration": 7.2,
+  "lines": [
+    {"at": 0.15, "voice": "am_fenrir", "speaker": "narrator", "text": "Pip has an offer."},
+    {"at": 1.95, "voice": "am_fenrir", "speaker": "pip", "text": "One penny, today!"},
+    {"at": 4.35, "voice": "am_fenrir", "speaker": "pip", "text": "Then double it."},
+    {"at": 5.95, "voice": "af_heart", "speaker": "oduya", "text": "Deal."}
+  ],
+  "music": {"bpm": 96, "stop": [[1.55, 2.3], [5.55, 6.1]]},
+  "sfx": [
+    [0.0, "room"], [0.35, "scratch"], [0.75, "scratch"], [1.15, "scratch"], [1.55, "whoosh"], [1.83, "slap"], [1.86, "clink"], [2.02, "clink"], [2.14, "clink"],
+    [1.95, "mew"], [3.02, "clink"], [3.2, "rise"], [4.55, "pop"], [5.35, "whoosh"], [5.74, "stamp"], [6.3, "ding"]
+  ]
+}
