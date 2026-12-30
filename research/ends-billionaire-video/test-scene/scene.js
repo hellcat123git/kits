@@ -42,7 +42,9 @@ function penny(x, y, s = 1) {
 }
 
 // ---------- Pip: lanky delivery kid, three-quarter, facing right. Feet at (0,0), height ~ 700
-function pip() {
+function pip(st = {}) {
+  const raise = st.raise ?? 1, blink = st.blink ?? 0, mouth = st.mouth || "grin", lx = st.lx ?? 0, ly = st.ly ?? 0;
+  const mix = (a, b) => [a[0] + (b[0] - a[0]) * raise, a[1] + (b[1] - a[1]) * raise];
   const SK = "#efab7c", SD = "#c9764f", J = "#27717a", JD = "#1b5059", T = "#524069", TD = "#3b2d4f";
   let s = el(10, 2, 150, 16, "#000", 0, 'opacity=".35"');
   s += limb([[-58, -392], [-96, -318], [-84, -232]], [46, 34, 26], JD) + hand(-84, -226, 98, SD, "rest");
@@ -64,21 +66,31 @@ function pip() {
   const head = "M-52,-612 Q-44,-678 24,-680 Q92,-678 94,-604 Q96,-568 88,-548 Q90,-488 38,-466 Q-6,-454 -34,-486 Q-58,-520 -52,-612Z";
   s += p(head, SK) + n("M-46,-592 Q-50,-514 -26,-484 Q-4,-458 32,-467 Q-14,-488 -20,-540 Q-26,-580 -46,-592Z", SD) + hatch("M-46,-580 Q-48,-516 -18,-478 L8,-470 Q-28,-500 -22,-570Z") + l(head, 5);
   s += `<ellipse cx="6" cy="-532" rx="20" ry="11" fill="#dd6655" opacity=".4"/>`;
+  s += `<g transform="rotate(${st.tilt || 0},8,-480)">` + p(head, SK) + n("M-46,-592 Q-50,-514 -26,-484 Q-4,-458 32,-467 Q-14,-488 -20,-540 Q-26,-580 -46,-592Z", SD) + l(head, 5);
   s += el(-44, -560, 20, 27, SK) + l("M-46,-572 q14,8 3,28 M-40,-556 l8,4", 3.5);
   const hair = "M-52,-572 Q-86,-640 -44,-676 Q-24,-724 40,-712 Q104,-736 124,-688 Q146,-662 108,-646 Q108,-668 88,-664 Q104,-632 94,-618 Q72,-650 34,-640 Q-4,-630 -18,-600 Q-24,-584 -22,-566 L-38,-584Z";
   s += p(hair, "#4d2b3c") + hatch(hair, "h2") + l("M-28,-676 Q10,-712 70,-700 M-38,-642 Q-14,-676 22,-674 M40,-666 Q70,-676 92,-690", 4, "#865566") + l(hair, 5);
-  s += el(34, -586, 25, 28, "#fff9ea") + el(78, -588, 19, 26, "#fff9ea") + `<circle cx="43" cy="-581" r="8" fill="${K}"/><circle cx="84" cy="-583" r="7" fill="${K}"/><circle cx="46" cy="-585" r="2.6" fill="#fff"/><circle cx="87" cy="-587" r="2.4" fill="#fff"/>`;
-  s += p("M4,-622 Q28,-648 58,-632 L55,-624 Q30,-634 8,-614Z", "#4d2b3c", 3.5) + p("M68,-636 Q90,-648 106,-628 L99,-622 Q86,-636 70,-628Z", "#4d2b3c", 3.5);
+  for (const [x, y, rx, ry, px, pr] of [[34, -586, 25, 28, 43, 8], [78, -588, 19, 26, 84, 7]]) {
+    const id = "pe" + uid++;
+    s += `<clipPath id="${id}"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/></clipPath>` + el(x, y, rx, ry, "#fff9ea", 0) + `<circle cx="${px + lx}" cy="${y + 5 + ly}" r="${pr}" fill="${K}"/><circle cx="${px + 3 + lx}" cy="${y + 1 + ly}" r="2.5" fill="#fff"/>`;
+    if (blink > .01) { const ly2 = y - ry + 2 * ry * blink; s += `<g clip-path="url(#${id})"><rect x="${x - 40}" y="${y - 60}" width="80" height="${ly2 - y + 60}" fill="${SK}"/>${l(`M${x - 40},${ly2} H${x + 40}`, 5)}</g>`; }
+    s += el(x, y, rx, ry, "none", 5);
+  }
+  s += `<g transform="translate(0,${st.brow || 0})">`;
+  s += p("M4,-622 Q28,-648 58,-632 L55,-624 Q30,-634 8,-614Z", "#4d2b3c", 3.5) + p("M68,-636 Q90,-648 106,-628 L99,-622 Q86,-636 70,-628Z", "#4d2b3c", 3.5) + `</g>`;
   s += p("M62,-572 Q92,-550 126,-530 Q136,-512 104,-512 Q84,-508 72,-518", SK) + l("M104,-520 q10,-6 16,2", 3.5);
-  s += p("M30,-502 Q60,-488 92,-504 Q80,-468 54,-470 Q36,-474 30,-502Z", "#5e1f2a", 4.5) + n("M37,-498 Q60,-488 86,-500 L82,-492 Q60,-481 42,-491Z", "#fff3dc") + n("M46,-479 Q60,-488 74,-478 Q64,-470 52,-472Z", "#dd6b72");
+  s += mouth === "grin" ? p("M30,-502 Q60,-488 92,-504 Q80,-468 54,-470 Q36,-474 30,-502Z", "#5e1f2a", 4.5) + n("M37,-498 Q60,-488 86,-500 L82,-492 Q60,-481 42,-491Z", "#fff3dc") + n("M46,-479 Q60,-488 74,-478 Q64,-470 52,-472Z", "#dd6b72") : mouth === "smile" ? l("M40,-496 Q64,-478 92,-500", 6) : el(62, -488, 17, 21, "#5e1f2a", 4.5);
+  s += `</g>`;
   // front arm up with the penny
-  s += limb([[34, -408], [112, -318], [152, -424]], [50, 38, 28], J, JD) + p("M134,-428 L172,-418 L166,-394 L128,-406Z", "#f5ead0", 4.5);
-  s += hand(154, -434, -72, SK, "pinch") + penny(168, -492);
+  const elbow = mix([88, -300], [112, -318]), wrist = mix([92, -214], [152, -424]), ang = 84 + (-72 - 84) * raise;
+  s += limb([[34, -408], elbow, wrist], [50, 38, 28], J, JD);
+  s += hand(wrist[0] + 2, wrist[1] - 10, ang, SK, "pinch") + penny(wrist[0] + 16, wrist[1] - 68 + (st.bob || 0), st.coin ?? 1);
   return s;
 }
 
 // ---------- Mrs. Oduya: facing right here (mirrored in the scene). Waist at (0,0), sits behind the counter
-function oduya() {
+function oduya(st = {}) {
+  const lid = st.lid ?? .55, lx = st.lx ?? 0, brow = st.brow ?? 0, browR = st.browR ?? 0, mouth = st.mouth || "flat", pop = st.pop ?? 0;
   const SK = "#9c5a3c", SD = "#74392a", D = "#7d3f6b", DD = "#5a2b4e", H = "#e6e0ea";
   let s = "";
   const body = "M-92,-258 Q-20,-296 62,-262 Q110,-200 104,-90 L118,60 L-126,60 L-112,-90 Q-124,-200 -92,-258Z";
@@ -86,6 +98,7 @@ function oduya() {
   for (let i = 0; i < 60; i++) { const x = rnd(-105, 100), y = rnd(-240, 40); s += `<circle cx="${x}" cy="${y}" r="3" fill="#c884ad" opacity=".55"/>`; }
   s += p("M-64,-184 L52,-186 L70,60 L-78,60Z", "#f4ebd6") + l("M-64,-184 L-70,-262 M52,-186 L46,-264", 17) + l("M-64,-184 L-70,-262 M52,-186 L46,-264", 9, "#f4ebd6") + p("M-44,-70 L34,-72 L30,-6 Q-6,8 -40,-6Z", "#e6d8bb", 4) + l("M-40,-62 L30,-64", 2.5, "#a8946f", 'stroke-dasharray="6 6"') + hatch("M20,-184 L52,-186 L70,60 L36,60Z", "h2");
   s += p("M-24,-300 L26,-300 L30,-258 Q0,-238 -28,-260Z", SD);
+  s += `<g transform="translate(0,${st.headY || 0}) rotate(${st.tilt || 0},0,-290)">`;
   s += el(-50, -490, 56, 50, H) + l("M-82,-500 q16,-28 46,-22 M-70,-478 q20,-20 48,-10", 4, "#b3a8c0");
   const head = "M-86,-390 Q-90,-482 4,-486 Q92,-482 92,-392 Q98,-290 24,-274 Q-70,-268 -86,-390Z";
   s += p(head, SK) + n("M-80,-380 Q-72,-290 8,-276 Q-30,-300 -42,-350 Q-50,-390 -80,-380Z", SD) + hatch("M-80,-370 Q-68,-300 -12,-278 L8,-290 Q-42,-320 -44,-390Z") + l(head, 5);
@@ -95,12 +108,14 @@ function oduya() {
   s += p("M-30,-496 Q4,-528 36,-494 Q6,-482 -30,-496Z", "#cc4a3d", 4.5);
   for (const [x, rx] of [[14, 24], [62, 19]]) {
     const id = "o" + uid++;
-    s += `<clipPath id="${id}"><ellipse cx="${x}" cy="-386" rx="${rx}" ry="25"/></clipPath>` + el(x, -386, rx, 25, "#fff9ea", 0) + `<circle cx="${x + 7}" cy="-379" r="7.5" fill="${K}"/><g clip-path="url(#${id})"><rect x="${x - 30}" y="-420" width="60" height="31" fill="${SK}"/>${l(`M${x - 30},-389 L${x + 30},-389`, 5)}</g>` + el(x, -386, rx, 25, "none", 4);
+    s += `<clipPath id="${id}"><ellipse cx="${x}" cy="-386" rx="${rx}" ry="25"/></clipPath>` + el(x, -386, rx, 25, "#fff9ea", 0) + `<circle cx="${x + 7 + lx}" cy="-381" r="7.5" fill="${K}"/><g clip-path="url(#${id})"><rect x="${x - 30}" y="-440" width="60" height="${29 + 50 * lid}" fill="${SK}"/>${l(`M${x - 30},${-411 + 50 * lid} h60`, 5)}</g>` + el(x, -386, rx, 25, "none", 4);
   }
-  s += `<g fill="none" stroke="#d9ab45" stroke-width="5.5"><circle cx="14" cy="-386" r="32"/><circle cx="66" cy="-386" r="27"/>${"<path d='M45,-392 q5,-6 9,0 M-18,-388 L-66,-378'/>"}</g>` + l("M-4,-404 l10,-8 M50,-403 l8,-7", 3, "#fff");
-  s += p("M-10,-424 Q14,-438 40,-428 L38,-421 Q14,-427 -8,-417Z", "#c9c0d3", 3) + p("M50,-430 Q68,-440 86,-426 L81,-421 Q68,-430 52,-423Z", "#c9c0d3", 3);
+  s += `<g transform="translate(0,${-pop * 16})"><g fill="none" stroke="#d9ab45" stroke-width="5.5"><circle cx="14" cy="-386" r="32"/><circle cx="66" cy="-386" r="27"/>${"<path d='M45,-392 q5,-6 9,0 M-18,-388 L-66,-378'/>"}</g>` + l("M-4,-404 l10,-8 M50,-403 l8,-7", 3, "#fff");
+  s += `</g><g transform="translate(0,${brow})">` + p("M-10,-424 Q14,-438 40,-428 L38,-421 Q14,-427 -8,-417Z", "#c9c0d3", 3) + `</g><g transform="translate(0,${brow + browR})">` + p("M50,-430 Q68,-440 86,-426 L81,-421 Q68,-430 52,-423Z", "#c9c0d3", 3) + `</g>`;
   s += p("M46,-366 Q66,-358 78,-338 Q88,-318 60,-320 Q42,-318 40,-330", SD);
-  s += l("M24,-302 Q48,-306 74,-300", 5.5) + l("M22,-308 q-5,6 1,12 M76,-306 q6,5 1,11", 3.5) + l("M34,-291 q16,4 30,0", 3, SD);
+  s += mouth === "smirk" ? l("M26,-298 Q52,-290 76,-312 M72,-318 q10,0 10,12", 5.5) : mouth === "o" ? el(48, -298, 18, 6 + 18 * pop, "#5e1f2a", 5)
+    : l("M24,-302 Q48,-306 74,-300", 5.5) + l("M22,-308 q-5,6 1,12 M76,-306 q6,5 1,11", 3.5) + l("M34,-291 q16,4 30,0", 3, SD);
+  s += `</g>`;
   // elbows out, forearms resting on the counter, hands apart
   s += limb([[-82, -222], [-138, -70], [-70, -34]], [62, 46, 32], D, DD) + limb([[-86, -36], [-60, -28], [-30, -26]], [32, 28, 24], SK) + hand(-32, -26, 4, SK, "rest");
   s += limb([[58, -222], [134, -70], [88, -32]], [58, 46, 32], D, DD) + limb([[100, -34], [80, -26], [58, -26]], [32, 28, 24], SK) + hand(60, -26, 176, SK, "rest", -1);
@@ -163,10 +178,11 @@ function counter() {
   s += loaf(1590, 730, 0, 1.15) + loaf(1650, 732, 2, .8);
   return s;
 }
-function hud() {
-  return r(46, 700, 0, 0, "none", 0) + `<g transform="translate(1600,34)">` + l("M40,-40 V10 M240,-40 V10", 5) + r(0, 0, 280, 128, "#e2ab47", 6, 20) + `<text x="140" y="34" text-anchor="middle" font-size="24" font-weight="700" fill="${K}">NET WORTH</text>` + r(18, 46, 244, 66, "#f6ead0", 4, 8) + `<text x="140" y="96" text-anchor="middle" font-size="52" font-weight="700" fill="${K}">$0.01</text>` + r(80, 136, 120, 40, K, 0, 6) + `<text x="140" y="164" text-anchor="middle" font-size="24" font-weight="700" fill="#f6ead0">DAY 1</text></g>`;
+function hud(h) {
+  return `<g transform="translate(1600,34)">` + l("M40,-40 V10 M240,-40 V10", 5) + `<g transform="translate(140,64) scale(${h.bump || 1}) translate(-140,-64)">` + r(0, 0, 280, 128, "#e2ab47", 6, 20) + `<text x="140" y="34" text-anchor="middle" font-size="24" font-weight="700" fill="${K}">${h.title}</text>` + r(12, 46, 256, 66, "#f6ead0", 4, 8) + `<text x="140" y="95" text-anchor="middle" font-size="${h.value.length > 8 ? 40 : 50}" font-weight="700" fill="${K}">${h.value}</text></g>` + r(70, 136, 140, 40, K, 0, 6) + `<text x="140" y="164" text-anchor="middle" font-size="24" font-weight="700" fill="#f6ead0">DAY ${h.day}</text></g>`;
 }
-window.scene = () => {
+window.scene = (st = {}) => {
+
   uid = 0; seed = 7;
   const defs = `<defs>
   <pattern id="h" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><rect width="10" height="3.2" fill="${K}" opacity=".28"/></pattern>
@@ -176,7 +192,10 @@ window.scene = () => {
   <radialGradient id="glow"><stop offset=".35" stop-color="#ffe29a" stop-opacity=".75"/><stop offset="1" stop-color="#ffe29a" stop-opacity="0"/></radialGradient>
   <radialGradient id="vig" cx=".5" cy=".48" r=".72"><stop offset=".55" stop-color="#160b18" stop-opacity="0"/><stop offset="1" stop-color="#160b18" stop-opacity=".62"/></radialGradient>
   <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .13  0 0 0 0 .08  0 0 0 0 .14  0 0 0 1.5 -.6"/></filter></defs>`;
-  return defs + background() + `<g transform="translate(1340,736) scale(-1.04,1.04)">${oduya()}</g>` + counter() + `<g transform="translate(650,990) scale(1.04)">${pip()}</g>` +
-    `<rect width="1920" height="1080" fill="url(#vig)"/><rect width="1920" height="1080" filter="url(#grain)" opacity=".38"/>` + hud();
+  const c = st.cam || { x: 960, y: 540, z: 1 };
+  const world = background() + `<g transform="translate(1340,736) scale(-1.04,1.04)"><g transform="translate(0,${st.breathe || 0})">${oduya(st.oduya)}</g></g>` + counter() +
+    `<g transform="translate(650,990) scale(1.04)"><g transform="translate(0,${st.hop || 0})">${pip(st.pip)}</g></g>`;
+  return defs + `<g transform="translate(960,540) scale(${c.z}) translate(${-c.x},${-c.y})">${world}</g>` +
+    `<rect width="1920" height="1080" fill="url(#vig)"/><rect width="1920" height="1080" filter="url(#grain)" opacity=".38"/>` + hud(st.hud || { title: "PAYMENT", value: "$0.01", day: 1 });
 };
 })();
