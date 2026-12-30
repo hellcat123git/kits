@@ -164,24 +164,28 @@ const SHOTS = [ // start, camera from, camera to, look from, look to, background
   { at: 1.75, a: [0.5, 1.75, 4.5], b: [0.15, 1.72, 3.9], la: [-0.75, 1.5, 0], lb: [-0.85, 1.55, 0], blur: 11 },
   { at: 4.15, a: [-0.45, 1.75, 4.3], b: [-0.1, 1.72, 3.8], la: [0.8, 1.55, 0], lb: [0.9, 1.6, 0], blur: 11 },
   { at: 5.45, a: [0, 2.25, 7.2], b: [0, 1.9, 6.0], la: [0, 1.25, 0], lb: [0.1, 1.35, 0], blur: 5 },
+  { at: 7.2, a: [-0.9, 2.0, 6.4], b: [0.5, 1.75, 4.9], la: [0, 1.4, 0], lb: [0.15, 1.5, 0], blur: 7 },
 ];
-const CAPS = [["Pip", "has", "an", "offer."], ["One", "penny,", "today!"], ["Then", "double", "it."], ["Deal."]];
 
 function caption(t, lines) {
   const i = lines.findIndex((l) => t >= l.start - 0.05 && t < l.end + 0.3); if (i < 0) return;
-  const l = lines[i], words = CAPS[i], len = words.join("").length; let acc = 0, cur = 0;
-  words.forEach((w, k) => { if ((t - l.start) / (l.end - l.start) >= acc / len) cur = k; acc += w.length; });
+  const l = lines[i], all = l.text.split(" "), len = all.join("").length; let acc = 0, at = 0;
+  const starts = all.map((w) => { const a = acc / len; acc += w.length; return a; });
+  starts.forEach((a, k) => { if ((t - l.start) / (l.end - l.start) >= a) at = k; });
+  const first = Math.floor(at / 5) * 5, words = all.slice(first, first + 5), cur = at - first;
   ctx.font = "800 82px Cap"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
   const widths = words.map((w) => ctx.measureText(w.toUpperCase() + " ").width); let x = W / 2 - widths.reduce((a, b) => a + b, 0) / 2;
-  words.forEach((w, k) => { if (k > cur) return; const pop = k === cur ? 1 + 0.14 * Math.max(0, 1 - (t - l.start - ((l.end - l.start) * words.slice(0, k).join("").length) / len) / 0.14) : 1;
+  words.forEach((w, k) => { if (k > cur) return; const pop = k === cur ? 1 + 0.14 * Math.max(0, 1 - (t - l.start - (l.end - l.start) * starts[first + k]) / 0.14) : 1;
     ctx.save(); ctx.translate(x + widths[k] / 2, 990); ctx.scale(pop, pop); ctx.textAlign = "center"; ctx.lineWidth = 18; ctx.strokeStyle = "#1a0f0a";
     ctx.strokeText(w.toUpperCase(), 0, 0); ctx.fillStyle = k === cur ? "#ffd23f" : "#ffffff"; ctx.fillText(w.toUpperCase(), 0, 0); ctx.restore(); x += widths[k]; });
 }
 
-window.cues = () => ({ cuts: SHOTS.map((s) => s.at) });
+// timing.json may retime the acting: warp = [[realTime, actingTime], ...], cuts = new start time of each shot
+const warp = (t, k) => { if (!k) return t; let i = 0; while (i < k.length - 2 && t >= k[i + 1][0]) i++; return k[i][1] + ((t - k[i][0]) / (k[i + 1][0] - k[i][0])) * (k[i + 1][1] - k[i][1]); };
+window.cues = (T) => ({ cuts: T.cuts || SHOTS.map((s) => s.at) });
 window.ready = document.fonts.load("800 80px Cap");
-window.draw = (t, T) => {
-  const say = (w) => ((T.mouth && T.mouth[w]) || [])[Math.round(t * 30)] || 0;
+window.draw = (real, T) => {
+  const say = (w) => ((T.mouth && T.mouth[w]) || [])[Math.round(real * 30)] || 0, t = warp(real, T.warp), cuts = T.cuts || SHOTS.map((s) => s.at);
   const blink = (list) => list.reduce((m, b) => Math.max(m, 1 - Math.abs(t - b) / 0.09), 0);
   const br = Math.sin(t * 2.4);
 
@@ -216,8 +220,8 @@ window.draw = (t, T) => {
   chead.position.y = 0.34 + 0.1 * wake; chead.rotation.z = -0.15 * wake + Math.sin(t * 2) * 0.04;
   tail.rotation.z = -0.6 + Math.sin(t * (1.4 + wake * 3)) * 0.3;
 
-  let k = 0; while (k < SHOTS.length - 1 && t >= SHOTS[k + 1].at) k++;
-  const s = SHOTS[k], end = k < SHOTS.length - 1 ? SHOTS[k + 1].at : T.duration, u = smooth((t - s.at) / (end - s.at));
+  let k = 0; while (k < cuts.length - 1 && real >= cuts[k + 1]) k++;
+  const s = SHOTS[k], end = k < cuts.length - 1 ? cuts[k + 1] : T.duration, u = smooth((real - cuts[k]) / (end - cuts[k]));
   camera.position.set(...s.a.map((a, i) => a + (s.b[i] - a) * u));
   camera.lookAt(...s.la.map((a, i) => a + (s.lb[i] - a) * u));
 
@@ -225,5 +229,5 @@ window.draw = (t, T) => {
   ctx.filter = `blur(${s.blur}px)`; ctx.drawImage(renderer.domElement, -20, -12, W + 40, H + 24); ctx.filter = "none";
   renderer.setClearColor("#000000", 0); camera.layers.set(0); renderer.render(scene, camera); ctx.drawImage(renderer.domElement, 0, 0);
   const v = ctx.createRadialGradient(W / 2, H * 0.45, H * 0.4, W / 2, H / 2, H * 1.1); v.addColorStop(0, "rgba(40,16,6,0)"); v.addColorStop(1, "rgba(40,16,6,.45)"); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
-  caption(t, T.lines);
+  caption(real, T.lines);
 };
