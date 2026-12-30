@@ -181,6 +181,7 @@ function counter() {
 function hud(h) {
   return `<g transform="translate(1600,34)">` + l("M40,-40 V10 M240,-40 V10", 5) + `<g transform="translate(140,64) scale(${h.bump || 1}) translate(-140,-64)">` + r(0, 0, 280, 128, "#e2ab47", 6, 20) + `<text x="140" y="34" text-anchor="middle" font-size="24" font-weight="700" fill="${K}">${h.title}</text>` + r(12, 46, 256, 66, "#f6ead0", 4, 8) + `<text x="140" y="95" text-anchor="middle" font-size="${h.value.length > 8 ? 40 : 50}" font-weight="700" fill="${K}">${h.value}</text></g>` + r(70, 136, 140, 40, K, 0, 6) + `<text x="140" y="164" text-anchor="middle" font-size="24" font-weight="700" fill="#f6ead0">DAY ${h.day}</text></g>`;
 }
+window.parts = { K, p, n, l, r, el, hatch, rnd, pip, oduya, background, counter, penny, loaf, reset: (s = 7) => { uid = 0; seed = s; } };
 window.scene = (st = {}) => {
 
   uid = 0; seed = 7;
