@@ -5,7 +5,7 @@ const { chromium } = require("playwright"), fs = require("fs"), path = require("
   fs.mkdirSync(out, { recursive: true });
   const times = stills ? stills.split(",").map(Number) : Array.from({ length: Math.round(T.duration * FPS) }, (_, i) => i / FPS);
   await Promise.all(Array.from({ length: N }, async (_, w) => {
-    const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
+    const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] }), p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
     p.on("pageerror", (e) => { console.error(e.message); process.exit(1); });
     await p.goto("file://" + path.resolve(__dirname, process.env.PAGE || "anim.html"));
     await p.evaluate(() => window.ready || document.fonts.load("40px Hand").catch(() => {}));
