@@ -1,0 +1,8 @@
+[
+ {"id":"l1","text":"Pip finds a penny.","pause":1.0},
+ {"id":"l2","text":"So he offers the baker a deal. Double it, every day, for a month!","pause":0.6},
+ {"id":"l3","text":"The first week costs her a dollar twenty seven.","pause":0.8},
+ {"id":"l4","text":"By day twenty, it's over a ton of pennies.","pause":1.1},
+ {"id":"l5","text":"And day thirty alone? Over thirteen hundred tons.","pause":1.6},
+ {"id":"l6","text":"Missus Oduya would like to renegotiate.","pause":1.9}
+]

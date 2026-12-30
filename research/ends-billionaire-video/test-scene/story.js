@@ -82,7 +82,7 @@
       g += at(1450, 800, 1.2, oduya(held), -1) + at(1450, 640, .9, r(-230, -40, 460, 130, "#e2ab47", 8, 16) + r(-212, -22, 424, 94, "#f6ead0", 4, 8) + txt(0, 46, "YOUR BAKERY", 56)) + heap(1500, 1150, 760, 300, 260, 1.2);
       return g; },
   ];
-  window.story = { folk, heap, pigeon, cat, coin };
+  window.story = { folk, heap, pigeon, cat, coin, street };
   window.frame = (i) => {
     reset(11 + i);
     const d = `<defs><pattern id="h" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><rect width="10" height="3.2" fill="${K}" opacity=".28"/></pattern><pattern id="h2" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="8" height="2.2" fill="${K}" opacity=".22"/></pattern>
