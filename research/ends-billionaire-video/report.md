@@ -26,7 +26,9 @@ Researched 2026-12-30 (quick mode, inline). Video: https://www.youtube.com/watch
 
 ## Gaps
 - Not watched or heard: YouTube blocked the download from the cloud machine.
-- Not checked: YouTube's "altered or synthetic content" label, pinned comment, creator replies.
+- Description page text supplied by the user (5,485,462 views, 27,159 likes): no "altered or synthetic content" label and no
+  tools or AI mentioned. This does not rule out AI use.
+- Not checked: pinned comment, creator replies.
 - Reddit not reachable; Exa hit its free rate limit partway, so two queries returned nothing.
 
 ## Queries
