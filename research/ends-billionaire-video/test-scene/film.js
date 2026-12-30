@@ -36,7 +36,7 @@
   };
 
   function shot1(t, c) {
-    const u = ease((t - c.grab - .45) / 1.3), g = out((t - c.grab + .25) / .3), stand = ease((t - c.grab - .35) / .7);
+    const u = ease((t - c.grab - .15) / .95), g = out((t - c.grab + .25) / .3), stand = ease((t - c.grab - .35) / .7);
     let pose = lerp(P({}), GRAB, g); if (stand > 0) pose = lerp(GRAB, OFFER, stand);
     const got = t > c.grab + .1; pose.coin = got ? 1 : 0; pose.blink = blink(t);
     const peck = t < c.grab - .2 ? Math.abs(Math.sin(t * 9)) * 26 : 0, flee = out((t - c.grab) / .5);
@@ -130,7 +130,7 @@
     reset(71); w += heap(760, 1100, 1700, 620, 760, 1.2);
     const pose = lerp(Object.assign({}, OFFER), SMUG, ease((t - c.rise - .6) / .4)); pose.blink = blink(t); pose.coin = pose.sly > .5 ? 0 : 1;
     pose.sly = pose.sly > .5 ? 1 : 0;
-    w += at(760, 520, .72, pip(pose));
+    w += at(760, 568, .7, pip(pose));
     const held = { lid: land > 0 ? .2 : .55, mouth: "smirk", browR: -10 + (land > 0 ? -8 : 0), lx: 5, arms: [[[-150, -110], [-84, -168], -10, "rest"], [[150, -110], [92, -168], 190, "rest"]] };
     reset(7);
     const rise = (1 - up) * 620;
