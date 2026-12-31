@@ -1,6 +1,6 @@
 """mix.py <takes-dir> <sfx-dir> <out-dir>: pick the best take of every line, get word timings, lay out the
 timeline, score it with generated music and CC0 effects. Writes timing.json and mix.wav."""
-import json, re, subprocess, sys, difflib, warnings
+import glob, json, os, re, subprocess, sys, difflib, warnings
 import numpy as np, soundfile as sf, librosa
 from faster_whisper import WhisperModel
 warnings.filterwarnings("ignore")
@@ -19,19 +19,24 @@ def pitch(y, sr):
     f0, v, _ = librosa.pyin(y, fmin=65, fmax=500, sr=sr); p = f0[v]
     if not len(p): return 0.0, 0.0
     st = 12 * np.log2(p / np.median(p)); return float(np.median(p)), float(np.percentile(st, 90) - np.percentile(st, 10))
-import glob, os
 REF = {w: pitch(*librosa.load(f"{takes}/ref-{w}.wav", sr=16000))[0] for w in ("narrator", "leo", "mum")}
 import match as fit
 direction = json.load(open(__file__.replace("mix.py", "direction.json")))
 judged = json.load(open(f"{takes}/judged.json")); sim = json.load(open(f"{takes}/similarity.json"))
+cache_file = f"{out}/heard.json"; cache = json.load(open(cache_file)) if os.path.exists(cache_file) else {}
+def listen(f):  # transcription and pitch are slow, remember them per take
+    if f not in cache:
+        y, sr = librosa.load(f, sr=16000); yt, _ = librosa.effects.trim(y, top_db=40)
+        p, r = pitch(yt, sr); cache[f] = [" ".join(s.text for s in asr.transcribe(yt)[0]), p, r, len(yt) / sr]
+        json.dump(cache, open(cache_file, "w"))
+    return cache[f]
 def pick(row):
     best = None
     for f in sorted(glob.glob(f"{takes}/{row['id']}-*.wav")):
         name = os.path.basename(f)[:-4]
         if name not in judged: continue
-        y, sr = librosa.load(f, sr=16000); yt, idx = librosa.effects.trim(y, top_db=40)
-        heard = " ".join(s.text for s in asr.transcribe(yt)[0]); match = difflib.SequenceMatcher(None, norm(row["text"]), norm(heard)).ratio()
-        p, r = pitch(yt, sr); per_word = len(yt) / sr / len(row["text"].split())
+        heard, p, r, secs = listen(f); match = difflib.SequenceMatcher(None, norm(row["text"]), norm(heard)).ratio()
+        per_word = secs / len(row["text"].split())
         score = (fit.score(judged[name], direction[row["id"]]) + 14 * match - 45 * max(0, .80 - sim.get(name, .7)) + 6 * sim.get(name, .7)
                  - (abs(12 * np.log2(p / REF[row["who"]])) * .12 if p else .5) - 3 * max(0, per_word - .6) - 6 * max(0, .2 - per_word))
         if best is None or score > best[0]: best = (score, f, match, p, heard)

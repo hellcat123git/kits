@@ -1,0 +1,44 @@
+a1 a1-3 match 1.00 voice 0.87 surprised/3 nat8 | You wake up, and there is a number floating over your mother's head.
+a2 a2-s4 match 1.00 voice 0.66 neutral/1 nat10 | 11
+a3 a3-s1 match 1.00 voice 0.89 warm/3 nat8 | Morning sleepyhead. Why are you staring at me?
+a4 a4-s0 match 1.00 voice 0.87 surprised/3 nat8 | Mum, what is that on your head?
+a5 a5-s2 match 1.00 voice 0.80 happy/3 nat8 | Hair, Leo, it's called hair.
+b1 b1-0 match 1.00 voice 0.86 serious/3 nat8 | She can't see it. Nobody can. Just you.
+b2 b2-1 match 1.00 voice 0.87 neutral/1 nat10 | Your Best Friend Sam, 4012.
+b3 b3-s2 match 1.00 voice 0.81 neutral/1 nat10 | The bus driver, one.
+b4 b4-s1 match 1.00 voice 0.88 neutral/3 nat8 | Your dentist, 38, which honestly feels like a lot.
+c1 c1-s4 match 1.00 voice 0.84 neutral/1 nat8 | Then you walk out of the kitchen and walk back in.
+c2 c2-5 match 1.00 voice 0.62 neutral/1 nat10 | 10.
+c3 c3-s3 match 1.00 voice 0.85 serious/3 nat8 | It isn't a clock, it's a count.
+c4 c4-1 match 1.00 voice 0.92 serious/3 nat8 | It's how many more times you will ever see that person.
+c5 c5-2 match 1.00 voice 0.89 tense/4 nat8 | Ten? No, no, no, no, she's dying.
+d1 d1-1 match 1.00 voice 0.90 neutral/3 nat8 | So you do the only logical thing.  You stop looking at her.
+d2 d2-2 match 1.00 voice 0.88 sad/3 nat8 | You eat in your room.  You leave before she wakes.  You become a ghost in your own house.
+d3 d3-4 match 1.00 voice 0.90 happy/1 nat8 | Leo, I made your favorite.
+d4 d4-1 match 1.00 voice 0.85 neutral/1 nat8 | Okay, I'll just leave it by the door.
+d5 d5-s3 match 1.00 voice 0.85 happy/3 nat8 | It works. For five whole days, the number doesn't move.
+e1 e1-0 match 1.00 voice 0.91 tense/3 nat8 | On day six, you break.  You beg her to see a doctor.
+e2 e2-s3 match 1.00 voice 0.92 happy/3 nat8 | Leo, I have never felt better. What is going on with you?
+e3 e3-s3 match 1.00 voice 0.85 happy/3 nat8 | The results come back.  Perfect, that woman is going to live to 90.
+e4 e4-0 match 1.00 voice 0.84 neutral/1 nat7 | So why, ten?
+f1 f1-s3 match 1.00 voice 0.83 surprised/3 nat8 | and then you see it on the fridge.
+f2 f2-1 match 1.00 voice 0.90 neutral/1 nat10 | Your acceptance letter. A city 900 miles away. You leave on Sunday.
+f3 f3-2 match 1.00 voice 0.91 serious/3 nat8 | She isn't going anywhere you are.
+g1 g1-2 match 1.00 voice 0.89 neutral/1 nat10 | Christmas, a birthday, if work allows.
+g2 g2-s1 match 1.00 voice 0.81 neutral/1 nat10 | two visits a year, then one, then one every other year.
+g3 g3-s3 match 1.00 voice 0.91 neutral/1 nat8 | 10. And that's not a tragedy. That's just normal.
+g4 g4-2 match 1.00 voice 0.90 neutral/1 nat8 | That's the horrible part. It's completely normal.
+h1 h1-3 match 1.00 voice 0.94 sad/3 nat8 | Mum, what will you do on Sundays, after I'm gone?
+h2 h2-s0 match 1.00 voice 0.84 neutral/1 nat8 | Oh, I don't know. Wait by the phone, probably.
+h3 h3-s4 match 1.00 voice 0.70 amused/3 nat7 | I'm joking.
+h4 h4-2 match 1.00 voice 0.78 neutral/1 nat10 | She isn't.
+i1 i1-3 match 1.00 voice 0.89 neutral/1 nat8 | so you make one rule every Sunday you call.
+i2 i2-s3 match 1.00 voice 0.85 sad/3 nat8 | Week one, she cries, week nine, she puts you on speaker so the neighbors can hear.
+i3 i3-s2 match 1.00 voice 0.84 neutral/1 nat10 | Month 4, you come home for no reason at all.
+i4 i4-s1 match 1.00 voice 0.81 happy/3 nat8 | You're home.  It's a Tuesday.
+j1 j1-3 match 1.00 voice 0.90 neutral/1 nat7 | and above her head for the first time the number goes up.
+j2 j2-3 match 1.00 voice 0.79 neutral/1 nat10 | 12. 40. 200.
+j3 j3-s0 match 1.00 voice 0.89 serious/3 nat8 | It was never a countdown, it was a forecast.
+j4 j4-s1 match 1.00 voice 0.85 neutral/1 nat8 | and forecasts can change.
+k1 k1-2 match 1.00 voice 0.91 neutral/1 nat8 | The only difference between you and Leo is that you can't see your number.
+k2 k2-2 match 1.00 voice 0.83 neutral/1 nat7 | So, who are you going to call?
