@@ -7,6 +7,7 @@ import json, glob, random, numpy as np, torch
 from indextts.infer_v2 import IndexTTS2
 ROWS = json.load(open("/kaggle/working/rows.json"))
 tts = IndexTTS2(cfg_path="checkpoints_2/config.yaml", model_dir="checkpoints_2", use_fp16=True, use_cuda_kernel=False, use_deepspeed=False)
+tts.normalizer.normalize = lambda text, *a, **k: text  # its English normaliser turns "it\'s" into "it is"; the script already spells numbers out
 REF = {w: sorted(glob.glob(f"/kaggle/input/**/ref-{w}.wav", recursive=True))[0] for w in ("narrator", "leo", "mum")}
 for row in ROWS:
     for k, scale in enumerate([0.8, 1.0, 1.0, 1.25]):
