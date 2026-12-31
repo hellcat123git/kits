@@ -109,9 +109,9 @@ for i, shot in enumerate(cues["shots"]):
         if shot["set"] in AMBIENCE: bed(AMBIENCE[shot["set"]][0], cuts[run], b, AMBIENCE[shot["set"]][1])
         if i + 1 < len(cues["shots"]): sfx("short-video-whoosh-01", b - .16, .12, .5)
         run = i + 1
-    for who, (text, color) in shot["num"].items():
+    for who, (text, color) in ((k, v) for k, v in shot["num"].items() if v):
         prev = cues["shots"][i - 1]["num"].get(who) if i else None
-        if prev and prev[0] == text: continue
+        if prev and prev[0] == text: continue  # unchanged number, no new sound
         if color == "#6cf09a": sfx("ready-coin-04", a + .02, .24, .8)
         elif color == "#ff5a4a": sfx("short-video-impact-01", a, .45, 1.5)
         else: sfx("cartoon-pop-01", a + .02, .24, .5)
