@@ -115,8 +115,8 @@ def drop(objs, part):
         if not idx: continue
         for i in idx:
             m = o.material_slots[i].material; nt = m.node_tree
-            out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
-            nt.links.new(nt.nodes.new("ShaderNodeBsdfTransparent").outputs[0], out.inputs["Surface"])
+            tr = nt.nodes.new("ShaderNodeBsdfTransparent").outputs[0]
+            for out in [n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"]: nt.links.new(tr, out.inputs["Surface"])
 CAST = {"leo": ("HairSample_Male", 0.95), "mum": ("Sendagaya_Shino", 1.06), "sam": ("Sakurada_Fumiriya", 0.97),
         "driver": ("Sakurada_Fumiriya", 1.03), "dentist": ("HairSample_Male", 1.05), "doctor": ("Sakurada_Fumiriya", 1.07)}
 def cast(assets, who, x=0.0, y=0.0, rz=0.0):

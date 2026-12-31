@@ -4,12 +4,12 @@ Writes frames plus meta-<set>.json (where the floating numbers go) for compose.p
 import argparse, bpy, json, math, os, sys, time, mathutils
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
-import toon, motion, sets
+import toon, motion, sets, style
 from shots import SHOTS
 V = mathutils.Vector
 ap = argparse.ArgumentParser(); ap.add_argument("assets"); ap.add_argument("timing"); ap.add_argument("out")
 ap.add_argument("--stills", action="store_true"); ap.add_argument("--fps", type=int, default=12); ap.add_argument("--set"); ap.add_argument("--shots")
-ap.add_argument("--size", default="1280x720"); ap.add_argument("--samples", type=int, default=32); ap.add_argument("--part", default="0/1"); ap.add_argument("--gpu", action="store_true")
+ap.add_argument("--toon", action="store_true"); ap.add_argument("--size", default="1280x720"); ap.add_argument("--samples", type=int, default=32); ap.add_argument("--part", default="0/1"); ap.add_argument("--gpu", action="store_true")
 args = ap.parse_args()
 W, H = map(int, args.size.split("x")); T = json.load(open(args.timing)); os.makedirs(args.out, exist_ok=True)
 LINES = {l["id"]: l for l in T["lines"]}
@@ -83,12 +83,12 @@ def glasses(body):
     bpy.context.view_layer.update(); arm = body.arm; frame = material("gl", "#3a2620", 0.3)
     eyes = [arm.matrix_world @ arm.pose.bones[f"J_Adj_{s}_FaceEye"].head for s in "LR"]
     fwd = arm.matrix_world.to_quaternion() @ V((0, 1, 0)); fwd.z = 0; fwd.normalize(); side = (eyes[0] - eyes[1]).normalized()
-    parts = []
+    parts = []; r = min(0.031, 0.45 * (eyes[0] - eyes[1]).length * 1.18)  # lens centres sit 1.36x the eye spacing apart: rings must not overlap
     for e in eyes:
-        bpy.ops.mesh.primitive_torus_add(major_radius=0.031, minor_radius=0.0024, location=e + fwd * 0.082 + (e - (eyes[0] + eyes[1]) / 2) * 0.18)
+        bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=0.0024, location=e + fwd * 0.082 + (e - (eyes[0] + eyes[1]) / 2) * 0.18)
         o = bpy.context.object; o.rotation_euler = fwd.to_track_quat("Z", "Y").to_euler(); parts.append(o)
     mid = (eyes[0] + eyes[1]) / 2 + fwd * 0.084
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.0018, depth=0.024, location=mid + V((0, 0, 0.006))); o = bpy.context.object; o.rotation_euler = side.to_track_quat("Z", "Y").to_euler(); parts.append(o)
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.0018, depth=max(0.008, (eyes[0] - eyes[1]).length * 1.36 - 2 * r), location=mid + V((0, 0, 0.006))); o = bpy.context.object; o.rotation_euler = side.to_track_quat("Z", "Y").to_euler(); parts.append(o)
     for o in parts:
         o.data.materials.append(frame); bpy.context.view_layer.update(); w = o.matrix_world.copy(); o.parent = arm; o.parent_type = "BONE"; o.parent_bone = "J_Bip_C_Head"; o.matrix_world = w
 
@@ -106,6 +106,9 @@ def fingers(body, curl, index=None):
 
 def make_tears():
     m_ = material("tear", "#bfe6ff", 0.05); out = []
+    if args.toon:  # flat pale blue; a glossy drop reflects the dark sky and reads as a mole
+        nt = m_.node_tree; e_ = nt.nodes.new("ShaderNodeEmission"); e_.inputs["Color"].default_value = (0.55, 0.82, 1.0, 1)
+        nt.links.new(e_.outputs[0], next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL").inputs["Surface"])
     for i in range(2):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0085, location=(0, 0, -6)); o = bpy.context.object; o.scale = (0.8, 0.5, 1.5); o.data.materials.append(m_); bpy.ops.object.shade_smooth(); out.append(o)
     return out
@@ -131,15 +134,19 @@ def show(o, on):
     for x in descendants(o): x.hide_render = x.hide_viewport = not on
 
 def build(set_name, idx):
+    if args.toon: toon.lit = lambda objs, emit=0: None
     reset(); lib = motion.Library(f"{args.assets}/anim/ual.gltf", CLIPS)
     sets.SETS[set_name](args.assets + "/ph")
     people = {}
     for who in sorted({w for i in idx for w in SHOTS[i]["cast"]}):
         top, arm, objs, faces = toon.cast(args.assets, who)
         body = motion.Body(lib, top, arm)
-        if who == "mum": body.pose(*lib.sample("Idle_Loop", 0)); toon.aim_legs(body.arm); skirt(body, objs); glasses(body)
+        if who == "mum": body.pose(*lib.sample("Idle_Loop", 0)); toon.aim_legs(body.arm); skirt(body, objs)
+        if who == "mum": glasses(body)
         people[who] = (body, faces)
     props = make_props(args.assets + "/ph")
+    if args.toon:
+        for body, _ in people.values(): style.outline(descendants(body.top))
     for who in people: props["tears:" + who] = make_tears()
     return lib, people, props
 
@@ -247,6 +254,7 @@ def number_points(i, people, cam_obj):
     return out
 
 def configure():
+    if args.toon: toon.lit = lambda objs, emit=0: None
     sc = bpy.context.scene; sc.render.engine = "CYCLES"; cy = sc.cycles
     cy.samples = args.samples; cy.use_denoising = True; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.03; cy.max_bounces = 6
     sc.render.resolution_x, sc.render.resolution_y = W, H; sc.render.use_persistent_data = True
@@ -272,12 +280,17 @@ for set_name in names:
     jobs = jobs[part::parts]
     if not jobs: continue
     lib, people, props = build(set_name, idx); configure()
+    if args.toon:
+        style.toonify({s_.material.name for body, _ in people.values() for o_ in descendants(body.top) if o_.type == "MESH" for s_ in o_.material_slots if s_.material and s_.material.name != "ink"}); sc_ = bpy.context.scene; sc_.view_settings.view_transform = "Standard"; sc_.view_settings.look = "None"; sc_.cycles.transparent_max_bounces = 48; sc_.cycles.use_denoising = False
     cam_obj = camera((0, -3, 1.2), (0, 0, 1), 50, 2.0); meta = {}
     for i, t, name in jobs:
         sc = bpy.context.scene
         pose_shot(i, t, lib, people, props); frame_camera(i, t, people, cam_obj)
         night = SHOTS[i]["cam"].get("mood") == "night"
         sc.view_settings.exposure = -0.75 if night else 0.15
+        if args.toon:
+            sc.view_settings.exposure = 0.0; e_ = SHOTS[i]["cast"]; emos = {c_["emo"] for c_ in e_.values()}
+            style.mood("night" if night or set_name in ("void",) else "dread" if emos & {"shock", "cry"} else "cold" if emos & {"sad", "worry", "shut"} else "gold" if set_name == "porch" else "warm")
         meta[name] = {"shot": i, "t": t, "num": number_points(i, people, cam_obj)}
         sc.render.filepath = os.path.join(args.out, name)
         bpy.ops.render.render(write_still=True); done += 1
