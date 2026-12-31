@@ -21,13 +21,19 @@ def pitch(y, sr):
     st = 12 * np.log2(p / np.median(p)); return float(np.median(p)), float(np.percentile(st, 90) - np.percentile(st, 10))
 import glob, os
 REF = {w: pitch(*librosa.load(f"{takes}/ref-{w}.wav", sr=16000))[0] for w in ("narrator", "leo", "mum")}
+import match as fit
+direction = json.load(open(__file__.replace("mix.py", "direction.json")))
+judged = json.load(open(f"{takes}/judged.json")); sim = json.load(open(f"{takes}/similarity.json"))
 def pick(row):
     best = None
     for f in sorted(glob.glob(f"{takes}/{row['id']}-*.wav")):
+        name = os.path.basename(f)[:-4]
+        if name not in judged: continue
         y, sr = librosa.load(f, sr=16000); yt, idx = librosa.effects.trim(y, top_db=40)
         heard = " ".join(s.text for s in asr.transcribe(yt)[0]); match = difflib.SequenceMatcher(None, norm(row["text"]), norm(heard)).ratio()
         p, r = pitch(yt, sr); per_word = len(yt) / sr / len(row["text"].split())
-        score = 9 * match - (abs(12 * np.log2(p / REF[row["who"]])) * .28 if p else 1.5) + .12 * min(r, 11) - 3 * max(0, per_word - .55) - 6 * max(0, .2 - per_word)
+        score = (fit.score(judged[name], direction[row["id"]]) + 14 * match - 45 * max(0, .80 - sim.get(name, .7)) + 6 * sim.get(name, .7)
+                 - (abs(12 * np.log2(p / REF[row["who"]])) * .12 if p else .5) - 3 * max(0, per_word - .6) - 6 * max(0, .2 - per_word))
         if best is None or score > best[0]: best = (score, f, match, p, heard)
     return best
 TRIM = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
@@ -35,7 +41,7 @@ CHAIN = TRIM + "highpass=f=80,equalizer=f=300:t=q:w=1.2:g=-2.5,equalizer=f=4000:
 lines, audio, t, report = [], [], 0.35, []
 for row in rows:
     score, f, match, p, heard = pick(row)
-    report.append(f"{row['id']} {os.path.basename(f)} match {match:.2f} pitch {p:.0f}/{REF[row['who']]:.0f} | {heard.strip()}")
+    n = os.path.basename(f)[:-4]; report.append(f"{row['id']} {n} match {match:.2f} voice {sim.get(n, 0):.2f} {judged[n]['emotion']}/{judged[n]['intensity']} nat{judged[n]['natural']} | {heard.strip()}")
     x = load(f, CHAIN); clean = f"{out}/line-{row['id']}.wav"; sf.write(clean, x, SR)
     # word start times from the recording, mapped onto the script's own words
     y16, _ = librosa.load(clean, sr=16000)
@@ -65,7 +71,7 @@ for ln, x in zip(lines, audio):
     add(voice, ln["start"], x)
     env = np.array([np.sqrt(np.mean(x[i:i + SR // FPS] ** 2)) for i in range(0, len(x), SR // FPS)])
     for i, v in enumerate(env / (np.percentile(env, 90) + 1e-9)):
-        j = int(ln["start"] * FPS) + i
+        j = int(ln["start"] * FPS) + i - 1
         if j < len(mouth[ln["who"]]): mouth[ln["who"]][j] = round(float(np.clip(v - .12, 0, 1)), 3)
 # music follows the story: (first line, track, level)
 CUES = [("a1", "mystery-1", 1.0), ("c2", "tense-1", 1.0), ("f1", "sad-1", 1.1), ("i1", "hope-1", 1.0), ("k1", "sad-2", .9)]
@@ -75,19 +81,42 @@ for k, (lid, name, level) in enumerate(CUES):
     need = int((b - a + .5) * SR)
     while len(x) < need: x = np.concatenate([x, x])
     add(music, a, fade(x[:need].copy(), .12 if k else .02, .8 if k + 1 < len(CUES) else 2.0), level)
-def sfx(name, at, gain, length=1.0):
+def clip(name, length):
     x = load(f"{sfxdir}/{name}.mp3")
     x = x[max(0, np.flatnonzero(np.abs(x).max(axis=1) > np.abs(x).max() * .08)[0] - 200):][:int(length * SR)]
-    add(fx, at, fade(x, .002, .1) / (np.abs(x).max() + 1e-9), gain)
-S = lambda i, f=0.0: L[i]["start"] + (L[i]["end"] - L[i]["start"]) * f
-for i in ("b2", "d1", "e1", "f1", "g1", "h1", "i1"): sfx("short-video-whoosh-01", S(i) - .18, .2, .6)
-for at in (S("a1", .45), S("b2"), S("b3"), S("b4"), S("g1", .55), S("g2"), S("g2", .38), S("g2", .68)): sfx("cartoon-pop-01", at - .05, .3, .5)
-sfx("short-video-impact-01", S("c2") - .1, .55, 1.6); sfx("short-video-impact-01", S("f3", .55), .4, 1.4)
-sfx("service-bell-01", S("i4"), .2); sfx("service-bell-01", S("j1", .7), .35, 1.4)
-for f in (0, .33, .66): sfx("ready-coin-04", S("j2", f), .28)
+    return x / (np.abs(x).max() + 1e-9)
+def sfx(name, at, gain, length=1.0):
+    add(fx, at, fade(clip(name, length), .002, .1), gain)
+S = lambda i, w=0: L[i]["words"][w][1]
+# the picture tells the sound what to do: ask the film for its cuts, locations, numbers and walks
+json.dump({"duration": dur, "lines": lines, "mouth": mouth}, open(f"{out}/timing.json", "w"))
+cues = json.loads(subprocess.run(["node", __file__.replace("mix.py", "cues.js"), f"{out}/timing.json"], capture_output=True, check=True, text=True).stdout)
+cuts = cues["cuts"] + [dur]
+AMBIENCE = {"kitchen": ("animal-bird-03", .05), "street": ("bus-engine-01", .09), "clinic": ("laboratory-ambience-01", .07), "bedroom": ("night-ambience-01", .09), "dorm": ("night-ambience-01", .07), "porch": ("animal-bird-03", .09)}
+def bed(name, a, b, gain):
+    x = load(f"{sfxdir}/{name}.mp3"); x = x / (np.abs(x).max() + 1e-9); need = int((b - a) * SR)
+    while len(x) < need: x = np.concatenate([x, x])
+    add(fx, a, fade(x[:need].copy(), .15, .15), gain)
+run = 0
+for i, shot in enumerate(cues["shots"]):
+    a, b = cuts[i], cuts[i + 1]
+    if i == len(cues["shots"]) - 1 or cues["shots"][i + 1]["set"] != shot["set"]:
+        if shot["set"] in AMBIENCE: bed(AMBIENCE[shot["set"]][0], cuts[run], b, AMBIENCE[shot["set"]][1])
+        if i + 1 < len(cues["shots"]): sfx("short-video-whoosh-01", b - .16, .12, .5)
+        run = i + 1
+    for who, (text, color) in shot["num"].items():
+        prev = cues["shots"][i - 1]["num"].get(who) if i else None
+        if prev and prev[0] == text: continue
+        if color == "#6cf09a": sfx("ready-coin-04", a + .02, .24, .8)
+        elif color == "#ff5a4a": sfx("short-video-impact-01", a, .45, 1.5)
+        else: sfx("cartoon-pop-01", a + .02, .24, .5)
+    if shot["walk"]: sfx("footsteps-concrete-03", a + .05, .3, min(b - a, 2.0))
+    for name, off, gain, length in shot["sfx"]: sfx(name, max(0, a + off), gain, length)
 env = np.convolve(np.abs(voice[:, 0]), np.ones(9600) / 9600, mode="same")
 duck = (1 - .66 * np.clip(env / .025, 0, 1))[:, None]
-mix = voice + music * .45 * duck + fx * .5
+for at, hold in ((L["c2"]["start"], .9), (S("f3", 4), .8), (L["h4"]["start"], .7)):
+    a, b = int((at - .45) * SR), int((at + hold) * SR); g = np.ones(b - a); n = int(.2 * SR); g[n:-n] = .08; g[:n] = np.linspace(1, .08, n); g[-n:] = np.linspace(.08, 1, n); music[a:b] *= g[:, None]
+mix = voice + music * .38 * duck + fx * .55
 sf.write(f"{out}/mix.wav", mix / max(1, np.abs(mix).max()), SR)
 json.dump({"duration": dur, "lines": lines, "mouth": mouth}, open(f"{out}/timing.json", "w"))
 print("duration", dur); print("\n".join(report))

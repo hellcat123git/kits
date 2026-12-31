@@ -137,8 +137,8 @@ export const POSE = {
 export const EMO = {
   calm: { open: 1, brow: 0.1, angry: 0, worry: 0, smile: 0.4, mouth: 0, lids: 0, pupil: 1, wet: 0 },
   happy: { open: 1.02, brow: 0.45, angry: 0, worry: 0, smile: 1, mouth: 0, lids: 0, pupil: 1.1, wet: 0 },
-  joy: { open: 0.06, brow: 0.7, angry: 0, worry: 0, smile: 1, mouth: 0.6, lids: 0, pupil: 1, wet: 0 },
-  shock: { open: 1.25, brow: 1, angry: 0, worry: 0.5, smile: -0.3, mouth: 0.55, lids: 0, pupil: 0.6, wet: 0 },
+  joy: { open: 0.06, brow: 0.5, angry: 0, worry: 0, smile: 1, mouth: 0.3, lids: 0, pupil: 1, wet: 0 },
+  shock: { open: 1.17, brow: 0.75, angry: 0, worry: 0.5, smile: -0.25, mouth: 0.25, lids: 0, pupil: 0.8, wet: 0 },
   worry: { open: 1.05, brow: 0.3, angry: 0, worry: 1, smile: -0.5, mouth: 0, lids: 0, pupil: 0.9, wet: 0 },
   sad: { open: 0.85, brow: 0, angry: 0, worry: 1, smile: -0.7, mouth: 0, lids: 0.25, pupil: 1.1, wet: 1 },
   cry: { open: 0.75, brow: 0.1, angry: 0, worry: 1.2, smile: -0.4, mouth: 0, lids: 0.3, pupil: 1.2, wet: 1, tears: 1 },
