@@ -255,7 +255,7 @@ def configure():
     if args.gpu:
         pr = bpy.context.preferences.addons["cycles"].preferences; pr.compute_device_type = "OPTIX"; pr.get_devices()
         for d in pr.devices: d.use = d.type == "OPTIX"
-        cy.device = "GPU"; cy.denoiser = "OPTIX"
+        cy.device = "GPU"; cy.denoiser = "OPENIMAGEDENOISE"; cy.denoising_use_gpu = False  # Kaggle has no OptiX denoiser weights
         print("GPU devices:", [d.name for d in pr.devices if d.use], flush=True)
 
 part, parts = map(int, args.part.split("/"))
