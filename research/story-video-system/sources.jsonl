@@ -1,0 +1,16 @@
+{"id": "VS1", "url": "https://github.com/index-tts/index-tts", "type": "repo", "lane": "voices-engines-skills", "seen": "2026-12-31", "via": "fetch"}
+{"id": "VS2", "url": "https://huggingface.co/IndexTeam/IndexTTS-2/blob/main/LICENSE.txt", "type": "docs", "lane": "voices-engines-skills", "seen": "2026-12-31", "via": "fetch"}
+{"id": "VS3", "url": "https://huggingface.co/bosonai/higgs-tts-3-4b", "type": "docs", "lane": "voices-engines-skills", "seen": "2026-12-31", "via": "api"}
+{"id": "VS4", "url": "https://huggingface.co/multimodalart/higgs-audio-v3-tts-4b-transformers", "type": "repo", "lane": "voices-engines-skills", "seen": "2026-12-31", "via": "api"}
+{"id": "VS5", "url": "https://github.com/QwenLM/Qwen3-TTS", "type": "repo", "lane": "voices-engines-skills", "seen": "2026-12-31", "via": "fetch"}
+{"id": "VS6", "url": "https://github.com/resemble-ai/chatterbox", "type": "repo", "lane": "voices-engines-skills", "seen": "2026-12-31", "via": "fetch"}
+{"id": "VS7", "url": "https://huggingface.co/fishaudio/drama-3", "type": "docs", "lane": "voices-engines-skills", "seen": "2026-12-31", "via": "api"}
+{"id": "VS8", "url": "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice", "type": "docs", "lane": "voices-engines-skills", "seen": "2026-12-31", "via": "search-snippet"}
+{"id": "VS9", "url": "https://huggingface.co/Zyphra/ZONOS3-Mini", "type": "docs", "lane": "voices-engines-skills", "seen": "2026-12-31", "via": "api"}
+{"id": "VS10", "url": "https://github.com/Zyphra/ZONOS3-Small", "type": "repo", "lane": "voices-engines-skills", "seen": "2026-12-31", "via": "fetch"}
+{"id": "VS11", "url": "https://github.com/godotengine/godot-docs/blob/master/tutorials/animation/creating_movies.rst", "type": "docs", "lane": "voices-engines-skills", "seen": "2026-12-31", "via": "fetch"}
+{"id": "VS12", "url": "https://github.com/svenkatreddy/universal-video-skills", "type": "repo", "lane": "voices-engines-skills", "seen": "2026-12-31", "via": "fetch"}
+{"id": "VS13", "url": "https://github.com/EL4CTEO/blender-skills", "type": "repo", "lane": "voices-engines-skills", "seen": "2026-12-31", "via": "fetch"}
+{"id": "VS14", "url": "https://github.com/remi-kailli/blender-procedural-animation-skill", "type": "repo", "lane": "voices-engines-skills", "seen": "2026-12-31", "via": "fetch"}
+{"id": "VS15", "url": "https://github.com/zenstory-ai/drama-skills", "type": "repo", "lane": "voices-engines-skills", "seen": "2026-12-31", "via": "fetch"}
+{"id": "VS16", "url": "https://github.com/mira1di/dramaturg", "type": "repo", "lane": "voices-engines-skills", "seen": "2026-12-31", "via": "fetch"}
