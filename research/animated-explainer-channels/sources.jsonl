@@ -61,3 +61,21 @@
 {"id": "AU17", "url": "https://www.sageaudio.com/articles/how-to-make-voice-over-sound-better", "type": "blog", "lane": "audio", "seen": "2026-12-30", "via": "search-snippet"}
 {"id": "AU18", "url": "https://c-istudios.com/video-editing-mistakes-that-kill-engagement-and-reduce-watch-time/", "type": "blog", "lane": "audio", "seen": "2026-12-30", "via": "search-snippet"}
 {"id": "AU19", "url": "https://air.io/en/air-music/monetize-ai-music-on-youtube", "type": "blog", "lane": "audio", "seen": "2026-12-30", "via": "search-snippet"}
+{"id":"BA1","url":"https://github.com/madjin/vrm-samples","type":"repo","lane":"blender-assets","seen":"2026-12-31","via":"fetch"}
+{"id":"BA2","url":"https://github.com/J-Ponzo/gltf-universal-animation-library","type":"repo","lane":"blender-assets","seen":"2026-12-31","via":"fetch"}
+{"id":"BA3","url":"https://github.com/Vuena/free-low-poly-characters-cc0","type":"repo","lane":"blender-assets","seen":"2026-12-31","via":"fetch"}
+{"id":"BA4","url":"https://github.com/mintdotgg/free-animated-3d-characters","type":"repo","lane":"blender-assets","seen":"2026-12-31","via":"fetch"}
+{"id":"BA5","url":"https://github.com/mintdotgg/free-low-poly-models","type":"repo","lane":"blender-assets","seen":"2026-12-31","via":"fetch"}
+{"id":"BA6","url":"https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0","type":"repo","lane":"blender-assets","seen":"2026-12-31","via":"fetch"}
+{"id":"BA7","url":"https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0","type":"repo","lane":"blender-assets","seen":"2026-12-31","via":"fetch"}
+{"id":"BA8","url":"https://api.polyhaven.com","type":"docs","lane":"blender-assets","seen":"2026-12-31","via":"api"}
+{"id":"BA9","url":"https://github.com/saturday06/VRM-Addon-for-Blender","type":"repo","lane":"blender-assets","seen":"2026-12-31","via":"api"}
+{"id":"BA10","url":"https://github.com/EL4CTEO/blender-skills","type":"repo","lane":"blender-assets","seen":"2026-12-31","via":"api"}
+{"id":"BA11","url":"https://github.com/RobLe3/cc-blender-skill","type":"repo","lane":"blender-assets","seen":"2026-12-31","via":"api"}
+{"id":"BA12","url":"https://github.com/arjun988/blender-skills","type":"repo","lane":"blender-assets","seen":"2026-12-31","via":"api"}
+{"id":"BA13","url":"https://github.com/manfye/blender-film-making","type":"repo","lane":"blender-assets","seen":"2026-12-31","via":"fetch"}
+{"id":"BA14","url":"https://github.com/nocodehack/make-short","type":"repo","lane":"blender-assets","seen":"2026-12-31","via":"api"}
+{"id":"BA15","url":"https://github.com/una-dinosauria/cmu-mocap","type":"repo","lane":"blender-assets","seen":"2026-12-31","via":"fetch"}
+{"id":"BA16","url":"https://download.blender.org/release/","type":"docs","lane":"blender-assets","seen":"2026-12-31","via":"fetch"}
+{"id":"BA17","url":"https://github.com/towndaily/colab-blender-l4-gpu-fix","type":"repo","lane":"blender-assets","seen":"2026-12-31","via":"fetch"}
+{"id":"BA18","url":"https://github.com/Duanhongzz/colab-gpu","type":"repo","lane":"blender-assets","seen":"2026-12-31","via":"fetch"}
