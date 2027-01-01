@@ -343,7 +343,7 @@ def tower(rig):
             o.location.x = x + s * t
         beacon.scale = ((1.3 if int(t * 2.5) % 2 else 0.6),) * 3
         u = ease(span(t, 0.1, b[-1] + 0.5))
-        cz = 1.5 + 3.9 * u
+        cz = 1.5 + 4.6 * u
         rig.cam((-2.2 + 2.6 * u, -12.5 - 7.6 * u, cz + 1.9), (0.05, 0, cz - 0.45), lens=52, fstop=1.2, focus=(-0.3, 0, cz))
 
     return update
@@ -389,7 +389,7 @@ def peak(rig):
         plane.location = (0.6 + 3.3 * math.cos(a), -1.0 + 2.2 * math.sin(a), 9.6 + 0.25 * math.sin(t * 2))
         plane.rotation_euler = (0.05, -0.4, a)
         u = ease(span(t, 0.1, b[-1] + 0.6))
-        cz = 3.6 + 4.6 * u
+        cz = 3.6 + 6.0 * u
         rig.cam((-3.8 + 3.0 * u, -22 - 9.5 * u, cz + 2.4), (0.25, 0, cz - 0.7), lens=52, fstop=1.0, focus=(-1.5, -0.6, cz))
 
     return update
@@ -468,7 +468,7 @@ def space(rig):
         sat.location = (2.9 - 1.3 * k, 1.0, 5.4 + 1.0 * k)
         sat.rotation_euler = (0.3, -0.35, 0.5 + 0.35 * t)
         u = ease(span(t, 0.1, b[-1] + 0.6))
-        cz = 2.0 + 3.7 * u
+        cz = 2.2 + 5.1 * u
         rig.cam((1.6 - 1.8 * u, -15 - 6.5 * u, cz + 2.2), (0, 0, cz - 0.7), lens=48, fstop=1.0, focus=(-0.3, -0.2, cz))
 
     return update
@@ -501,7 +501,7 @@ def moon_hook(rig):
         moon.rotation_euler = (0, 0, 0.05 * t + 0.05 * math.sin(t * 2) * span(t, hit, hit + 0.1))
         sway(stars, t)
         v = ease(t / dur)
-        rig.cam((2.6 - 2.9 * v, -35 - 2.5 * v, 5.0 + 2.8 * v), (0.25, 2, 5.6 + 1.5 * v), lens=52, fstop=1.2, focus=(-0.2, 0.6, 7))
+        rig.cam((2.6 - 2.9 * v, -35 - 2.5 * v, 5.0 + 2.8 * v), (0.25, 2, 7.9 + 1.7 * v), lens=49, fstop=1.2, focus=(-0.2, 0.6, 7))
 
     return update
 
@@ -512,12 +512,12 @@ def moon(rig):
     def update(t, dur, words):
         hit = words.get("moon", dur - 0.7)
         b = _timing("moon", dur, words)
-        h = doubling(t, b, [1.9] + [1.9 + 21.6 * (1.55 ** i - 1) / (1.55 ** 12 - 1) for i in range(1, 13)])
+        h = doubling(t, b, [1.9] + [1.9 + 19.7 * (1.55 ** i - 1) / (1.55 ** 12 - 1) for i in range(1, 13)])
         stack.grow(h)
         moon_o.rotation_euler = (0, 0, 0.5 + 0.06 * t)
         sway(stars, t)
-        f = ease(span(t, 0.2, b[-1] + 0.35))
-        aim = 2.6 + 13.2 * f
+        f = ease(span(t, 0.2, b[-1] + 0.35)) ** 1.8
+        aim = 2.6 + 15.5 * f
         punch = soft_out(span(t, hit, hit + 0.6))
         rig.cam((2.4 - 3.0 * f, -19 - 6.5 * f + 2.5 * punch, aim - 2.2 * f + 1.2 * (1 - f)), (0.55, 1.5, aim), lens=50, fstop=1.0, focus=(-0.3, 0.3, min(aim, h)))
 

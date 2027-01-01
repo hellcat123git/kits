@@ -10,7 +10,7 @@ a = ap.parse_args()
 here = os.path.dirname(os.path.abspath(__file__))
 buf = io.BytesIO()
 with tarfile.open(fileobj=buf, mode="w:gz") as t:
-    for f in ("render.py", "kit.py"):
+    for f in ("render.py", "kit.py", "craft.py"):
         t.add(os.path.join(here, f), f)
     for f in ("scenes.py", "beats.py"):
         t.add(os.path.join(a.video, f), "video/" + f)

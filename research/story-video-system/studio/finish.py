@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """finish.py <video dir> <work dir> <frames dir> <out.mp4>: captions, on-screen numbers, sound design, music, loudness."""
-import glob, json, math, os, subprocess, sys
+import glob, json, math, multiprocessing, os, subprocess, sys
 import numpy as np
 import soundfile as sf
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
@@ -91,12 +91,8 @@ def counter(canvas, shot, t):
     b = beats(name, dur, words)
     big = small = None
     since = rel
-    if name == "moon_hook":
-        big, small = "42 FOLDS", "= THE MOON"
-        if rel < words.get("moon", dur) - 0.1:
-            small = "= ?"
-        else:
-            since = rel - words.get("moon", dur) + 0.1
+    if name == "moon_hook":  # the opening image stays clean; the captions carry the claim
+        return
     elif name == "desk":
         big, small = "1 SHEET", "0.1 mm thick"
     elif name == "folding":
@@ -112,7 +108,10 @@ def counter(canvas, shot, t):
         big, small = f"FOLD {n}", height_text(n)
         since = rel - passed[-1] - 0.08 if passed else 1.0
     place(canvas, text_sprite(big, 82, WHITE), 540, 250, 1 + 0.07 * max(0, 1 - since / 0.16))
-    place(canvas, text_sprite(small, 132, YELLOW, 10), 540, 385, 1 + 0.12 * max(0, 1 - since / 0.2))
+    size = 132
+    while font(size).getlength(small) > 820:
+        size -= 6
+    place(canvas, text_sprite(small, size, YELLOW, 10), 540, 385, 1 + 0.12 * max(0, 1 - since / 0.2))
 
 
 # ------------------------------------------------------------------ picture
@@ -268,6 +267,11 @@ def mix(total):
     print("sound:", len(cues), "effects,", "music" if tracks else "NO MUSIC")
 
 
+def _job(job):
+    f, i = job
+    return picture(f, f / FPS, T["shots"][i]).tobytes()
+
+
 def main():
     total = T["shots"][-1]["end"]
     mix(total)
@@ -275,9 +279,10 @@ def main():
                             "-i", os.path.join(work, "mix.wav"), "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
                             "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     count = 0
-    for shot in T["shots"]:
-        for f in range(round(shot["start"] * FPS), round(shot["end"] * FPS)):
-            enc.stdin.write(picture(f, f / FPS, shot).tobytes())
+    jobs = [(f, i) for i, shot in enumerate(T["shots"]) for f in range(round(shot["start"] * FPS), round(shot["end"] * FPS))]
+    with multiprocessing.Pool(os.cpu_count()) as pool:
+        for raw in pool.imap(_job, jobs, chunksize=4):
+            enc.stdin.write(raw)
             count += 1
     enc.stdin.close()
     if enc.wait():
