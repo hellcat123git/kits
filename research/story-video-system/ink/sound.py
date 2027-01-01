@@ -107,17 +107,18 @@ def mix(work):
     put(clink(3100, .9), .42, .5, "glint"); put(gull(), 1.55, .5, "gull")
     for s in Z["shots"]:
         if s["cut"]: put(whoosh(.5), s["start"] - .27, .34, "whoosh")
-    o = S["offer"]["start"]; [put(scrape(), o + .35 + k * .42, .5, "sweep") for k in range(3)]
+    o = S["offer"]["start"]; [put(scrape(), o + .35 + k * .42, .5, "sweep") for k in range(1)]
     hit = word("captain", "deal", S["deal"]["start"] + 1); put(thud(), hit + .04, 1.0, "fist"); put(clink(2700, .5), hit + .62, .5, "coin lands")
-    w = S["week"]; beat = (w["end"] - w["start"] - 1.5) / 7; [put(clink(2100 * 1.09 ** k, .3), w["start"] + .36 + k * beat, .3, "stack") for k in range(7)]
+    w = S["week"]; beat = (w["end"] - w["start"] - 1.5) / 7; [put(clink(2100 * 1.09 ** k, .3), w["start"] + .36 + k * beat, .3, "stack") for k in (0, 2, 4, 6)]
     put(pour(S["twenty"]["end"] - S["twenty"]["start"] + .1), S["twenty"]["start"], .42, "pour"); put(pour(1.9), S["thirty"]["start"], .6, "flood"); put(thud(.8), S["thirty"]["start"] + .75, .7, "flood lands")
     put(clink(2900, .7), D - .62, .6, "last coin"); put(gull(), D - .36, .55, "gull")
     fx = fx[:n]
+    e = np.sqrt(np.convolve(v ** 2, np.ones(SR // 10) / (SR // 10), "same")); soft = np.convolve(e > .012, np.ones(SR // 8) / (SR // 8), "same"); fx *= 1 - .62 * np.clip(soft, 0, 1)  # effects step back while someone talks
     tracks = sorted(glob.glob(f"{work}/music-*.wav")); m = np.zeros((n, 2))
     if tracks:
         from scipy.signal import resample_poly
         x, r = sf.read(os.environ.get("MUSIC") or tracks[0], always_2d=True); g = math.gcd(SR, r); x = resample_poly(x, SR // g, r // g)[:n]; x = np.pad(x, ((0, n - len(x)), (0, 0))); x /= np.sqrt(np.mean(x ** 2)) + 1e-9
-        h = SR // 50; talk = np.array([np.abs(v[max(0, i - 8 * h):i + 12 * h]).max() > .03 for i in range(0, n, h)]); g = np.where(talk, .022, .05); cut = [(S["regret"]["start"] - .05, word("pip", "same", D) - .3)]
+        h = SR // 50; talk = np.array([np.abs(v[max(0, i - 8 * h):i + 12 * h]).max() > .03 for i in range(0, n, h)]); g = np.where(talk, .016, .046); cut = [(S["regret"]["start"] - .05, word("pip", "same", D) - .3)]
         for a, b in cut: g[int(a * 50):int(b * 50)] = .0  # the joke lands in silence
         for i in range(1, len(g)): g[i] = g[i - 1] + (g[i] - g[i - 1]) * (.3 if g[i] < g[i - 1] else .09)
         m = x * np.interp(np.arange(n), np.arange(len(g)) * h, g)[:, None]; m[-SR // 2:] *= np.linspace(1, 0, SR // 2)[:, None]
@@ -125,7 +126,7 @@ def mix(work):
     f = "loudnorm=I=-14:TP=-1.5:LRA=11"; r = subprocess.run(["ffmpeg", "-hide_banner", "-i", f"{work}/raw.wav", "-af", f + ":print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
     q = json.loads(r[r.rindex("{"):r.rindex("}") + 1]); subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f"{work}/raw.wav", "-af", f"{f}:measured_I={q['input_i']}:measured_TP={q['input_tp']}:measured_LRA={q['input_lra']}:measured_thresh={q['input_thresh']}:offset={q['target_offset']}:linear=true", "-ar", "48000", f"{work}/mix.wav"], check=True)
     over = [20 * math.log10((np.sqrt(np.mean(v[int(w["start"] * SR):int(w["end"] * SR)] ** 2)) + 1e-9) / (np.sqrt(np.mean(bed[int(w["start"] * SR):int(w["end"] * SR)] ** 2)) + 1e-9)) for w in W if w["end"] > w["start"]]
-    json.dump(cues, open(f"{work}/cues.json", "w")); print(len(cues), "effects; voice over bed, quietest 10% of words:", round(float(np.percentile(over, 10)), 1), "dB")
+    json.dump(cues, open(f"{work}/cues.json", "w")); low = sorted(zip(over, [w["w"] for w in W if w["end"] > w["start"]]))[:5]; print([(w, round(float(d), 1)) for d, w in low]); print(len(cues), "effects; voice over bed, quietest 10% of words:", round(float(np.percentile(over, 10)), 1), "dB")
 
 
 if __name__ == "__main__": pick(*sys.argv[2:5]) if sys.argv[1] == "pick" else mix(sys.argv[2])
