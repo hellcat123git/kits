@@ -10,7 +10,7 @@ import random
 import bpy
 from mathutils import Vector as V
 
-ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--size", default="720x1280"); ap.add_argument("--samples", type=int, default=40)
+ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--room", help="HDRI file: lit room, wood table, haze, dust"); ap.add_argument("--only"); ap.add_argument("--size", default="720x1280"); ap.add_argument("--samples", type=int, default=40)
 args = ap.parse_args()
 R, TOTAL, LEFT = 0.105, 639, 45
 
@@ -88,6 +88,45 @@ def light(loc, power, color, size, aim=(0, 0, 1.2)):
     o = obj("a", d); o.location = loc; o.rotation_euler = (V(aim) - V(loc)).to_track_quat("-Z", "Y").to_euler()
 
 
+def wood():
+    """Procedural planks: stretched noise for grain, with roughness and bump that follow it (PBR)."""
+    m = mat("wood", (0.2, 0.09, 0.03), 0.35)
+    nt = m.node_tree; n, l = nt.nodes, nt.links; b = n["Principled BSDF"]
+    tc = n.new("ShaderNodeTexCoord"); mp = n.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (0.35, 5.0, 1.0)
+    l.new(tc.outputs["Object"], mp.inputs["Vector"])
+    no = n.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value = 1.6; no.inputs["Detail"].default_value = 9; no.inputs["Distortion"].default_value = 0.6
+    l.new(mp.outputs["Vector"], no.inputs["Vector"])
+    ramp = n.new("ShaderNodeValToRGB"); e = ramp.color_ramp.elements
+    e[0].position, e[0].color = 0.35, (0.045, 0.018, 0.006, 1); e[1].position, e[1].color = 0.68, (0.27, 0.13, 0.045, 1)
+    l.new(no.outputs["Fac"], ramp.inputs["Fac"]); l.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    rr = n.new("ShaderNodeMapRange"); rr.inputs["To Min"].default_value, rr.inputs["To Max"].default_value = 0.18, 0.5
+    l.new(no.outputs["Fac"], rr.inputs["Value"]); l.new(rr.outputs["Result"], b.inputs["Roughness"])
+    bump = n.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.25; bump.inputs["Distance"].default_value = 0.04
+    l.new(no.outputs["Fac"], bump.inputs["Height"]); l.new(bump.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+
+def room(sc, w, rng):
+    """Image-based lighting, a wooden table, an evening sun through hazy air, and dust in the beam."""
+    n, l = w.node_tree.nodes, w.node_tree.links
+    env = n.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(args.room)
+    tc = n.new("ShaderNodeTexCoord"); mp = n.new("ShaderNodeMapping"); mp.inputs["Rotation"].default_value[2] = 2.2
+    l.new(tc.outputs["Generated"], mp.inputs["Vector"]); l.new(mp.outputs["Vector"], env.inputs["Vector"])
+    bg = n["Background"]; l.new(env.outputs["Color"], bg.inputs["Color"]); bg.inputs["Strength"].default_value = 0.09
+    bpy.data.objects["floor"].data.materials[0] = wood()
+    d = bpy.data.lights.new("sun", "AREA"); d.energy, d.color, d.size = 650, (1.0, 0.62, 0.3), 0.55
+    o = obj("sun", d); o.location = (-4.2, 2.4, 5.2); o.rotation_euler = (V((0, 0, 1.0)) - V(o.location)).to_track_quat("-Z", "Y").to_euler()
+    haze = bpy.data.materials.new("haze"); haze.use_nodes = True; nt = haze.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"]); vol = nt.nodes.new("ShaderNodeVolumePrincipled")
+    vol.inputs["Density"].default_value = 0.007; vol.inputs["Anisotropy"].default_value = 0.55
+    nt.links.new(vol.outputs["Volume"], nt.nodes["Material Output"].inputs["Volume"])
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 1.0, 3.5)); box = bpy.context.object; box.scale = (14, 14, 7.2); box.data.materials.append(haze)
+    mote = mat("mote", (1.0, 0.72, 0.4), 0.5, emit=1.4)
+    bpy.ops.mesh.primitive_ico_sphere_add(radius=0.008, subdivisions=1); dot = bpy.context.object; me = dot.data; bpy.data.objects.remove(dot); me.materials.append(mote)
+    for _ in range(260):
+        p = obj("dust", me); p.location = (rng.uniform(-3, 2.5), rng.uniform(-2.5, 2.5), rng.uniform(0.3, 5.5)); p.scale = (rng.uniform(0.25, 0.8),) * 3
+
+
 def scene(state):
     """state: full | draining | end"""
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -124,6 +163,8 @@ def scene(state):
     light((0.4, 3.0, 4.2), 120, (0.5, 0.65, 1.0), 2.0)
     if state == "end":
         d = bpy.data.lights.new("p", "POINT"); d.energy, d.color = 35, (1.0, 0.55, 0.1); o = obj("p", d); o.location = (0, 0, 0.9)
+    if args.room:
+        room(sc, w, rng)
     cam = bpy.data.cameras.new("c"); co = obj("c", cam); sc.camera = co
     cam.sensor_fit, cam.sensor_height = "VERTICAL", 36
     pos, target, lens, focus, stop = {"full": ((0.0, -8.4, 3.7), (0, 0, 1.72), 52, 7.6, 1.6),
@@ -141,5 +182,5 @@ def scene(state):
     print("DONE", state, flush=True)
 
 
-for s in ("full", "draining", "end"):
+for s in ((args.only,) if args.only else ("full", "draining", "end")):
     scene(s)
