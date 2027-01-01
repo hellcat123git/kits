@@ -34,7 +34,7 @@ def _desk(rig, seed=1, clutter=True):
                 c = rng.choice([(0.5, 0.1, 0.06), (0.07, 0.2, 0.3), (0.55, 0.33, 0.08), (0.1, 0.25, 0.17), (0.5, 0.42, 0.33), (0.2, 0.09, 0.2)])
                 box("sb", (w, 1.1, h), (x + w / 2, 13.4, z + 0.09 + h / 2), paper(f"sb{c}", c, 8), bevel=0.02)
             x += w + 0.05
-    bokeh(rng, 46, (-9, 9), (11.6, 12.4), (0.6, 10.5), r=0.085, strength=16)
+    bokeh(rng, 46, (-9, 9), (11.6, 12.4), (3.4, 10.5), r=0.085, strength=3)
     rig.light((-3.8, -2.4, 5.4), 430, (1.0, 0.78, 0.52), 1.5)
     rig.light((4.6, -2.6, 3.4), 120, (0.42, 0.6, 1.0), 2.4)
     rig.light((1.8, 5.2, 3.6), 260, (1.0, 0.5, 0.24), 1.0)
@@ -81,7 +81,7 @@ def desk(rig):
     pencil((-1.1, 2.35, 0.04), (0.85, 0.5, 0.05), rot=(math.pi / 2, 0, 1.2))
     crumple((0.15, 3.1, 0.34), 0.38, 5)
     book((0.9, 4.7, 0), (2.6, 1.5, 0.5), (0.07, 0.2, 0.3), 0.1)
-    bokeh(random.Random(4), 14, (-3, 3), (7, 9), (0.4, 3.0), r=0.06, strength=14)
+    bokeh(random.Random(4), 14, (-3, 3), (7, 9), (0.4, 3.0), r=0.06, strength=3)
     sheet = grid_mesh("sheet", 26, 36, 2.1, 2.97, paper("under", CREAM, 30), thickness=0.012)
     sheet.data.materials.append(paper("redtop", RED, 30))
     for p in sheet.data.polygons:
@@ -118,7 +118,7 @@ def folding(rig):
     crumple((0.55, 2.75, 0.24), 0.3, 6, (0.82, 0.5, 0.12))
     book((0.2, 3.7, 0), (2.6, 1.5, 0.5), (0.07, 0.2, 0.3), 0.1)
     book((0.1, 3.7, 0.5), (2.2, 1.4, 0.36), (0.5, 0.33, 0.1), -0.12)
-    bokeh(random.Random(4), 14, (-3, 3), (7, 9), (0.4, 3.0), r=0.06, strength=14)
+    bokeh(random.Random(4), 14, (-3, 3), (7, 9), (0.4, 3.0), r=0.06, strength=3)
     sheetm, top = paper("under", CREAM, 30), paper("redtop", RED, 30)
     root = link(bpy.data.objects.new("root", None))
     state = {}
