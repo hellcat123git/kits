@@ -1,0 +1,15 @@
+{"title": "Pip and the penny",
+ "cast": {
+  "narrator": {"hz": 125, "style": "A lively, witty male storyteller in his thirties, quick and mischievous, big expressive pitch swings, telling a ridiculous true story to friends, clear voice", "says": "Now listen to this, because what happens next is completely ridiculous, and somehow, it is all perfectly legal!"},
+  "pip": {"hz": 260, "style": "A cheeky, bright, fast-talking young woman playing a clever cartoon kid, playful, sly, full of energy", "says": "Oh, trust me, this is the best deal you are ever going to hear. What could possibly go wrong?"},
+  "captain": {"hz": 88, "style": "A gruff, booming old sea captain, deep gravelly voice, pompous, slow, theatrical cartoon character", "says": "I have sailed every ocean on this Earth, and nobody, nobody, has ever got the better of me!"}},
+ "music": "playful mischievous cartoon underscore, pizzicato strings, accordion, clarinet, tuba bounce, brushed drums, old harbour town, comedic, instrumental, 112 bpm",
+ "lines": [
+  {"id": "a", "who": "narrator", "text": "This is Pip. Pip has one penny, and a terrible idea."},
+  {"id": "b", "who": "pip", "text": "I'll sweep your ship for a month. Just pay me one penny today, and double it every day!"},
+  {"id": "c", "who": "captain", "text": "Ha! One penny? Deal!"},
+  {"id": "d", "who": "narrator", "text": "The whole first week costs him a dollar twenty-seven."},
+  {"id": "e", "who": "narrator", "text": "But by day twenty, it's five thousand dollars. A day!"},
+  {"id": "f", "who": "narrator", "text": "And day thirty? Five million dollars. In pennies."},
+  {"id": "g", "who": "captain", "text": "I have made a mistake."},
+  {"id": "h", "who": "pip", "text": "Same time tomorrow?"}]}

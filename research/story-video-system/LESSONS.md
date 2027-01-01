@@ -1,0 +1,44 @@
+# What we learned making story videos (raw material for a kit)
+
+Updated 2027-01-01. "Verdict" lines are the user's reactions; the rest is our own reading of why.
+
+## Attempts
+| Attempt | Verdict | Why, as far as we can tell |
+|---|---|---|
+| Plain vector bakery scene (Pip v1) | "not at all good" | One line width, no shading, empty set, one camera angle |
+| 3D toy look in the browser | "not close to the clip" | Stiff poses, plain materials, the style did not match the goal |
+| "The Number", 3D people in Blender | story liked, animation "bad" | Real acting in 3D needs far more than posed meshes; lip sync drew attention to itself |
+| Blocky characters | "not as good as the reel" | Same problem, smaller |
+| Dot-grid motion graphics | too many sounds, weak visuals | Effects on every beat; nothing to look at |
+| Papercraft "fold to the Moon" | in production | One material for everything gives instant style; renders take hours |
+| Ink engine (this one) | "using opus was the solution?" after the first character sheet | Style found first, then everything built from the same five drawing rules |
+
+## Rules that held up
+1. **Find the style before the story.** Study the reference at full size and list what the *drawing* does. Here: line width
+   varies, shade is hatching on one side, the hero is flat colour, the world is muted, every frame is crowded.
+2. **Put those rules in an engine, not in each picture.** `shape()` does fill, shade, ticks and outline for everything, so a
+   fish and a captain belong to the same world.
+3. **Contrast the hero.** Pip has the only saturated blue and yellow, and no hatching.
+4. **Fast renders win.** 864 frames in 31 s against hours for 3D. More review rounds mattered more than realism.
+5. **Every phrase gets its own picture.** If one camera angle lasts over about 3 s while someone talks, cut or move.
+6. **Nothing freezes.** After a pose lands, keep small motion: breathing, blinks, swaying, a background gag.
+7. **Characters move on twos** (12 poses a second) while the camera moves on every frame.
+8. **Let the joke sit.** Music drops out before the last line.
+9. **Sparse sound.** One effect per story event, not per movement.
+10. **Look at contact sheets, name the three weakest things, fix them, repeat.** Automatic checks only catch breakage.
+11. **Original cast and voices.** Borrow craft from a reference, never its characters, setting or voice recordings. Voices are
+    designed from written descriptions.
+
+## Mistakes worth a check
+- Props in front of faces (lamp post over the hero's face).
+- Elbows bending upwards: check both bend directions for each arm pose.
+- Brush roughness scales with line width, so huge objects look torn. Draw them small and scale up.
+- Evenly spaced coins on a ridge look like rope. Scatter them.
+- Labels and captions can hide the thing they describe.
+- A GPU job can sit behind other jobs (two at a time on Kaggle). Queue voices first.
+
+## Towards the kit
+- Skills: style study, ink engine, story beats, voices and sound, review loop.
+- Agents: a frame critic that compares contact sheets with the reference and returns three ranked faults
+  (start from `system/agents/frame-critic.md`).
+- Gate: the kit ships only when the user has accepted a finished video made with it.
