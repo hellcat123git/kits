@@ -11,6 +11,7 @@ Characters, sets and story are original. First scene: "Pip and the penny" (about
 | `film.js` | The shots. `draw(t, timing, frame)` paints any moment, timed from the recorded words |
 | `render.js` | Saves frames from Chromium: the whole film in about half a minute on four CPU cores |
 | `voices.py` | Kaggle job: designs a voice per character from a written description, records takes, composes music |
+| `voices_local.py` | The same recording on an ordinary CPU, for when no GPU is free: about 10 s per second of speech |
 | `sound.py` | `pick` chooses takes and writes the timing; `mix` adds effects, ducks the music, sets loudness |
 
 ```bash
