@@ -9,4 +9,6 @@ Ideas (not text) adapted, with thanks:
 - Card syntax: obsidian-spaced-repetition (MIT); Anki text import headers; scheduling: py-fsrs (MIT), open-spaced-repetition.
 - Codebase question types and journal: adapted from ktaletsk/learn-codebase (MIT, see above).
 - Exercise layout: rustlings (MIT/Apache-2.0) and exercism.
+- 0-5 mastery levels with a check rule, diagnostic length, progress map, final assessment: `socratic-tutor` in
+  janestreet/agent_skills (MIT), https://github.com/janestreet/agent_skills @45a7e47. Reworded, not copied.
 Evidence: see `methods.md`.

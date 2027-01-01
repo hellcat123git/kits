@@ -3,6 +3,9 @@
 CalVer: `YYYY.M.PATCH`. Each entry says what it was checked against.
 
 ## Unreleased
+### Changed
+- `learning` kit `tutor` skill: 3-5 question diagnostic, 0-5 mastery levels with a progress map and a final assessment,
+  after Jane Street's `socratic-tutor` (`research/socratic-tutor/report.md`, checked 2027-01-01).
 ### Added
 - `learning` kit (beta), built from `research/learning-kit/` (COMPOSE): `tutor` skill (hint ladder, attempt-first,
   explain-back, exercises with tests and hidden solutions, quizzes, drill, FSRS review queue via pinned `fsrs==6.3.4` with a

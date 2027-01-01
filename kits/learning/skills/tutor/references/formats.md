@@ -14,7 +14,7 @@
 ## Out of scope
 - <adjacent things to skip for now>
 ## Path
-1. [ ] <milestone>  2. [ ] …   (5-8 small milestones; tick them off)
+1. [ ] <milestone> (level 0/5)  2. [ ] …   (5-8 small milestones; tick at the target level)
 ```
 Push for a concrete why. Keep it under one screen. Update it when the goal changes.
 
