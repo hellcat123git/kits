@@ -130,10 +130,12 @@ def picture(index, t, shot):
     if im.size != (1080, 1920):
         im = im.resize((1080, 1920), Image.LANCZOS)
     age = t - shot["start"]
+    s = 1 + 0.05 * max(0.0, 1 - (shot["end"] - t) / 1.6) ** 1.3  # a slow push keeps the end of a shot alive
     if shot is not T["shots"][0] and age < 0.28:  # a small push on every cut
-        s = 1 + 0.09 * (1 - age / 0.28) ** 2
+        s *= 1 + 0.09 * (1 - age / 0.28) ** 2
+    if s > 1:
         w, h = 1080 / s, 1920 / s
-        im = im.resize((1080, 1920), Image.BILINEAR, box=((1080 - w) / 2, (1920 - h) / 2, (1080 + w) / 2, (1920 + h) / 2))
+        im = im.resize((1080, 1920), Image.BICUBIC, box=((1080 - w) / 2, (1920 - h) / 2, (1080 + w) / 2, (1920 + h) / 2))
     small = im.resize((270, 480), Image.BILINEAR)
     glow = small.point(lambda v: max(0, v - 190) * 2).filter(ImageFilter.GaussianBlur(7)).resize((1080, 1920), Image.BILINEAR)
     im = ImageChops.screen(im, glow.point(lambda v: v * 6 // 10))

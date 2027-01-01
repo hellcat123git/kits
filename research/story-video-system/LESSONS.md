@@ -10,7 +10,7 @@ Updated 2027-01-01. "Verdict" lines are the user's reactions; the rest is our ow
 | "The Number", 3D people in Blender | story liked, animation "bad" | Real acting in 3D needs far more than posed meshes; lip sync drew attention to itself |
 | Blocky characters | "not as good as the reel" | Same problem, smaller |
 | Dot-grid motion graphics | too many sounds, weak visuals | Effects on every beat; nothing to look at |
-| Papercraft "fold to the Moon" | in production | One material for everything gives instant style; renders take hours |
+| Papercraft "fold to the Moon" | finished, verdict pending | One material for everything gives instant style; 942 frames took about five hours on two free GPUs |
 | Ink engine (this one) | silent preview: "Yes, keep this look" | Style found first, then everything built from the same few drawing rules; voices still to be judged |
 
 ## Rules that held up
