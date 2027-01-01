@@ -35,10 +35,12 @@ Updated 2027-01-01. "Verdict" lines are the user's reactions; the rest is our ow
 - Brush roughness scales with line width, so huge objects look torn. Draw them small and scale up.
 - Evenly spaced coins on a ridge look like rope. Scatter them.
 - Labels and captions can hide the thing they describe.
+- Read the transcript of every line: "day thirty? Five million" ran together as "thirty-five million", so the line was reworded.
+- Voice design tends to come out higher than asked. Check the pitch in Hz; a slower playback gives an older, bigger voice.
 - A GPU job can sit behind other jobs (two at a time on Kaggle). Queue voices first.
 
 ## Towards the kit
 - Skills: style study, ink engine, story beats, voices and sound, review loop.
 - Agents: a frame critic that compares contact sheets with the reference and returns three ranked faults
-  (start from `system/agents/frame-critic.md`).
+  (`ink/agents/ink-critic.md`).
 - Gate: the kit ships only when the user has accepted a finished video made with it.
