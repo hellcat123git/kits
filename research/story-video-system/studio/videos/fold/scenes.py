@@ -131,6 +131,9 @@ def folding(rig):
         cues = _timing("folding", dur, words)
         done = sum(1 for c in cues if t >= c + FOLD)
         flap = ease(span(t, cues[done], cues[done] + FOLD)) if done < 4 else 0.0
+        if done == 0 and flap == 0:  # the half-sheet lifts and drops twice, as if testing the fold
+            k = span(t, 0.35, cues[0] - 0.12)
+            flap = 0.17 * abs(math.sin(2 * math.pi * k)) * (0.6 + 0.4 * k)
         spin = 1.0 if done == 0 else ease(span(t, cues[done - 1] + FOLD, cues[done - 1] + FOLD + 0.14))
         for o in state.get("objs", []):
             bpy.data.objects.remove(o)
@@ -516,8 +519,9 @@ def moon(rig):
         stack.grow(h)
         moon_o.rotation_euler = (0, 0, 0.5 + 0.06 * t)
         sway(stars, t)
-        f = ease(span(t, 0.2, b[-1] + 0.35)) ** 1.8
-        aim = 2.6 + 15.5 * f
+        f = ease(span(t, 0.2, b[-1] + 0.35))
+        smooth = 1.9 + 19.7 * (1.55 ** (12 * span(t, b[0], b[-1] + 0.25)) - 1) / (1.55 ** 12 - 1)  # the tower without its jumps
+        aim = smooth + 2.3 - 5.8 * ease(span(smooth, 9.0, 21.0))  # keep the red top in the lower middle, then let it pass the Moon
         punch = soft_out(span(t, hit, hit + 0.6))
         rig.cam((2.4 - 3.0 * f, -19 - 6.5 * f + 2.5 * punch, aim - 2.2 * f + 1.2 * (1 - f)), (0.55, 1.5, aim), lens=50, fstop=1.0, focus=(-0.3, 0.3, min(aim, h)))
 

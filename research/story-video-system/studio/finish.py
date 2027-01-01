@@ -31,10 +31,10 @@ def height_text(folds):
     if m < 0.01:
         return f"{m * 1000:.1f} mm" if m < 0.001 else f"{m * 1000:.0f} mm"
     if m < 1:
-        return f"{m * 100:.0f} cm"
+        return f"{m * 100:.1f} cm" if m < 0.095 else f"{m * 100:.0f} cm"
     if m < 1000:
         return f"{m:.1f} m" if m < 10 else f"{m:,.0f} m"
-    return f"{m / 1000:,.0f} km"
+    return f"{m / 1000:.1f} km" if m < 9500 else f"{m / 1000:,.0f} km"
 
 
 def text_sprite(text, size, color, stroke=8):
@@ -58,8 +58,11 @@ def chunks(say, end):
     """Caption groups of up to three words, broken at punctuation."""
     out, cur = [], []
     for w, t in say:
+        if cur and font(92).getlength(" ".join(x for x, _ in cur + [(w, t)]).upper()) > 840:
+            out.append(cur)
+            cur = []
         cur.append((w, t))
-        if w[-1] in ".,?!…" or len(cur) == 3 or len(" ".join(x for x, _ in cur)) > 15:
+        if w[-1] in ".,?!…" or len(cur) == 3:
             out.append(cur)
             cur = []
     if cur:
@@ -101,7 +104,8 @@ def counter(canvas, shot, t):
         since = rel - (b[n - 1] + FOLD) if n else rel
     elif name == "record":
         n = GROW[name][3] + sum(1 for c in b if rel >= c)
-        big, small = f"{n} FOLDS", "WORLD RECORD"
+        big, small = "WORLD RECORD", f"{n} FOLDS"
+        since = rel - max([c for c in b if rel >= c] or [-9])
     else:
         passed = [c for c in b if rel >= c + 0.08]
         n = GROW[name][3] + len(passed)
@@ -204,23 +208,20 @@ def design(total):
     for i, s in enumerate(T["shots"]):
         start, dur = s["start"], s["end"] - s["start"]
         b = beats(s["shot"], dur, s["words"])
-        if i:
-            add(whoosh(), start - 0.2, 0.16, "whoosh")
+        # only the moments that carry the story get a sound; everything else is left to the music
+        if s["shot"] in ("tower", "space"):
+            add(whoosh(0.6), start - 0.3, 0.15, "whoosh")
         if s["shot"] == "folding":
             for c in b:
                 add(paper_flip(), start + c + 0.1, 0.55, "fold")
-        elif s["shot"] == "moon_hook":
-            hit = s["words"].get("moon", dur - 0.5)
-            add(swell(hit - 0.15, 90, 420), start + 0.15, 0.5, "swell")
-            add(boom(), start + hit, 0.55, "boom")
-        elif s["shot"] == "moon":
-            add(swell(b[-1], 70, 520), start, 0.6, "swell")
-            hit = s["words"].get("moon", dur - 0.7)
-            add(boom(), start + hit, 0.75, "boom")
-            add(chime(523), start + hit, 0.8, "chime")
-        elif b:
-            add(swell(max(0.3, b[-1] - b[0]), 150 + 25 * i, 420 + 40 * i), start + b[0], 0.35, "swell")
-            add(chime(660 + 40 * i), start + b[-1] + 0.05, 0.45, "ding")
+        elif s["shot"] in ("moon_hook", "moon"):
+            hit = s["words"].get("moon", dur - 0.6)
+            add(swell(hit - 0.15, 90, 420), start + 0.15, 0.32, "swell")
+            add(boom(), start + hit, 0.6, "boom")
+        elif s["shot"] in ("mug", "fridge", "peak"):
+            add(chime({"mug": 659, "fridge": 784, "peak": 988}[s["shot"]]), start + b[-1] + 0.05, 0.4, "ding")
+        elif s["shot"] == "record":
+            add(chime(523), start + b[-1] + 0.1, 0.55, "ding")
     return fx[: int(total * SR)], cues
 
 
@@ -258,7 +259,7 @@ def mix(total):
         hop = SR // 50
         level = np.array([talk[i:i + hop].max() for i in range(0, n, hop)])
         duck = np.array([level[max(0, i - 6):i + 14].max() for i in range(len(level))]) > 0.03
-        gain = np.where(duck, 0.028, 0.06)
+        gain = np.where(duck, 0.025, 0.06)
         for i in range(1, len(gain)):
             gain[i] = gain[i - 1] + (gain[i] - gain[i - 1]) * (0.35 if gain[i] < gain[i - 1] else 0.08)
         m = m / (np.sqrt(np.mean(m ** 2)) + 1e-9)
