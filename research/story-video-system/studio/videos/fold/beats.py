@@ -1,5 +1,7 @@
 """When things happen inside each shot. Used by the 3D scenes, the on-screen numbers and the sound, so all three agree."""
 
+FOLD = 0.28  # seconds one fold takes; the block then turns for 0.14 s
+
 
 def _even(start, end, n):
     step = max(0.12, (end - start) / n)

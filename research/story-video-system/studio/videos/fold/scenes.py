@@ -9,7 +9,7 @@ import random
 import bpy
 from mathutils import Vector as V
 
-from beats import beats as _timing
+from beats import FOLD, beats as _timing
 from craft import (bokeh, book, crumple, cutting_mat, facade, gable, hanging_stars, layered_paper, level_material, paper, paper_cloud, paper_mountain,
                    paper_planet, paper_tree, pencil, scissors, sway, wood)
 from kit import box, cylinder, ease, emission, grid_mesh, link, mat, mesh_obj, paper_block, soft_out, span, sphere, torus, world
@@ -129,9 +129,9 @@ def folding(rig):
 
     def update(t, dur, words):
         cues = _timing("folding", dur, words)
-        done = sum(1 for c in cues if t >= c + 0.42)
-        flap = ease(span(t, cues[done], cues[done] + 0.42)) if done < 4 else 0.0
-        spin = 1.0 if done == 0 else ease(span(t, cues[done - 1] + 0.42, cues[done - 1] + 0.66))
+        done = sum(1 for c in cues if t >= c + FOLD)
+        flap = ease(span(t, cues[done], cues[done] + FOLD)) if done < 4 else 0.0
+        spin = 1.0 if done == 0 else ease(span(t, cues[done - 1] + FOLD, cues[done - 1] + FOLD + 0.14))
         for o in state.get("objs", []):
             bpy.data.objects.remove(o)
         w, d, th = sizes[done]

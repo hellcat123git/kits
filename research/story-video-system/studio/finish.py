@@ -7,7 +7,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 video, work, frames, out = sys.argv[1:5]
 sys.path.insert(0, os.path.abspath(video))
-from beats import GROW, beats  # noqa: E402
+from beats import FOLD, GROW, beats  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(HERE, "fonts", "bricolage-grotesque-latin-800-normal.woff2")
@@ -96,9 +96,9 @@ def counter(canvas, shot, t):
     elif name == "desk":
         big, small = "1 SHEET", "0.1 mm thick"
     elif name == "folding":
-        n = sum(1 for c in b if rel >= c + 0.42)
+        n = sum(1 for c in b if rel >= c + FOLD)
         big, small = f"FOLD {n}", f"{2 ** n} LAYER{'S' if n else ''}"
-        since = rel - (b[n - 1] + 0.42) if n else rel
+        since = rel - (b[n - 1] + FOLD) if n else rel
     elif name == "record":
         n = GROW[name][3] + sum(1 for c in b if rel >= c)
         big, small = f"{n} FOLDS", "WORLD RECORD"
@@ -208,7 +208,7 @@ def design(total):
             add(whoosh(), start - 0.2, 0.16, "whoosh")
         if s["shot"] == "folding":
             for c in b:
-                add(paper_flip(), start + c + 0.16, 0.55, "fold")
+                add(paper_flip(), start + c + 0.1, 0.55, "fold")
         elif s["shot"] == "moon_hook":
             hit = s["words"].get("moon", dur - 0.5)
             add(swell(hit - 0.15, 90, 420), start + 0.15, 0.5, "swell")
@@ -230,6 +230,19 @@ def to48(path):
     return np.stack([np.interp(np.arange(n) * sr / SR, np.arange(len(x)), x[:, c]) for c in range(x.shape[1])], 1)
 
 
+def best_music(tracks, total):
+    """The track that competes least with a voice: steady level, little energy between 500 Hz and 4 kHz."""
+    def cost(path):
+        x, sr = sf.read(path, always_2d=True)
+        x = x[: int(total * sr)].mean(1)
+        level = [20 * np.log10(np.sqrt(np.mean(c ** 2)) + 1e-9) for c in np.array_split(x, 10)]
+        power, f = np.abs(np.fft.rfft(x)) ** 2, np.fft.rfftfreq(len(x), 1 / sr)
+        return power[(f > 500) & (f < 4000)].sum() / power.sum() + max(0, max(level) - min(level) - 6) * 0.05
+    pick = min(tracks, key=cost)
+    print("music:", os.path.basename(pick))
+    return pick
+
+
 def mix(total):
     n = int(total * SR)
     voice = to48(os.path.join(work, "voice.wav"))[:, 0][:n]
@@ -238,7 +251,7 @@ def mix(total):
     music = np.zeros((n, 2))
     tracks = sorted(glob.glob(os.path.join(work, "music-*.wav")))
     if tracks:
-        m = to48(os.environ.get("MUSIC", tracks[0]))
+        m = to48(os.environ.get("MUSIC") or best_music(tracks, total))
         m = np.tile(m, (math.ceil(n / len(m)), 1))[:n]
         m = m if m.shape[1] == 2 else np.repeat(m, 2, 1)
         talk = np.abs(voice)
