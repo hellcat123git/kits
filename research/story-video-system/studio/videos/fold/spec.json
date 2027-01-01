@@ -1,0 +1,18 @@
+{
+ "title": "Fold paper 42 times",
+ "narrator_ref_text": "Now listen to this, because what happens next is completely ridiculous.",
+ "fps": 24,
+ "music_prompt": "curious playful cinematic underscore that slowly builds to wonder, soft pizzicato strings, marimba, warm synth pad, light pulse, instrumental, 100 bpm",
+ "lines": [
+  {"id": "hook",  "shot": "moon_hook", "gap": 0.25, "text": "Fold one sheet of paper forty-two times, and it reaches the Moon."},
+  {"id": "cant",  "shot": "desk",      "gap": 0.20, "text": "You can't actually do it. But watch what happens if you could."},
+  {"id": "double","shot": "folding",   "gap": 0.25, "text": "Every fold doubles the thickness. Two layers. Four. Eight. Sixteen."},
+  {"id": "mug",   "shot": "mug",       "gap": 0.25, "text": "By ten folds, it's as tall as a coffee mug."},
+  {"id": "fridge","shot": "fridge",    "gap": 0.25, "text": "By fourteen, it's as tall as your fridge."},
+  {"id": "tower", "shot": "tower",     "gap": 0.25, "text": "At twenty-three, it passes the tallest building on Earth."},
+  {"id": "peak",  "shot": "peak",      "gap": 0.20, "text": "Just four folds later, it's higher than Mount Everest."},
+  {"id": "space", "shot": "space",     "gap": 0.35, "text": "At thirty, you are in space."},
+  {"id": "moon",  "shot": "moon",      "gap": 0.70, "text": "And only twelve folds after that, you've gone past the Moon."},
+  {"id": "record","shot": "record",    "gap": 0.35, "text": "The real world record? Twelve folds. And it took over a kilometre of toilet paper."}
+ ]
+}
