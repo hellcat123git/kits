@@ -1,0 +1,394 @@
+{
+ "duration": 23.238,
+ "fps": 30,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "words_estimated": true,
+ "beats": [
+  {
+   "n": 1,
+   "start": 0.15,
+   "vo_end": 2.993,
+   "end": 3.193,
+   "vo": "You think you have lots of time with your parents.",
+   "stress": "lots",
+   "words": [
+    {
+     "w": "You",
+     "start": 0.15,
+     "end": 0.372
+    },
+    {
+     "w": "think",
+     "start": 0.372,
+     "end": 0.595
+    },
+    {
+     "w": "you",
+     "start": 0.595,
+     "end": 0.817
+    },
+    {
+     "w": "have",
+     "start": 0.817,
+     "end": 1.198
+    },
+    {
+     "w": "lots",
+     "start": 1.198,
+     "end": 1.421
+    },
+    {
+     "w": "of",
+     "start": 1.421,
+     "end": 1.643
+    },
+    {
+     "w": "time",
+     "start": 1.643,
+     "end": 2.024
+    },
+    {
+     "w": "with",
+     "start": 2.024,
+     "end": 2.247
+    },
+    {
+     "w": "your",
+     "start": 2.247,
+     "end": 2.469
+    },
+    {
+     "w": "parents.",
+     "start": 2.469,
+     "end": 2.85
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "start": 3.193,
+   "vo_end": 5.447,
+   "end": 5.647,
+   "vo": "Here is every day you might get together.",
+   "stress": "every",
+   "words": [
+    {
+     "w": "Here",
+     "start": 3.193,
+     "end": 3.509
+    },
+    {
+     "w": "is",
+     "start": 3.509,
+     "end": 3.694
+    },
+    {
+     "w": "every",
+     "start": 3.694,
+     "end": 4.142
+    },
+    {
+     "w": "day",
+     "start": 4.142,
+     "end": 4.326
+    },
+    {
+     "w": "you",
+     "start": 4.326,
+     "end": 4.511
+    },
+    {
+     "w": "might",
+     "start": 4.511,
+     "end": 4.695
+    },
+    {
+     "w": "get",
+     "start": 4.695,
+     "end": 4.88
+    },
+    {
+     "w": "together.",
+     "start": 4.88,
+     "end": 5.328
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "start": 5.647,
+   "vo_end": 8.759,
+   "end": 8.959,
+   "vo": "Say you see them most days until you turn eighteen.",
+   "stress": "eighteen",
+   "words": [
+    {
+     "w": "Say",
+     "start": 5.647,
+     "end": 5.904
+    },
+    {
+     "w": "you",
+     "start": 5.904,
+     "end": 6.162
+    },
+    {
+     "w": "see",
+     "start": 6.162,
+     "end": 6.42
+    },
+    {
+     "w": "them",
+     "start": 6.42,
+     "end": 6.678
+    },
+    {
+     "w": "most",
+     "start": 6.678,
+     "end": 6.936
+    },
+    {
+     "w": "days",
+     "start": 6.936,
+     "end": 7.194
+    },
+    {
+     "w": "until",
+     "start": 7.194,
+     "end": 7.636
+    },
+    {
+     "w": "you",
+     "start": 7.636,
+     "end": 7.894
+    },
+    {
+     "w": "turn",
+     "start": 7.894,
+     "end": 8.151
+    },
+    {
+     "w": "eighteen.",
+     "start": 8.151,
+     "end": 8.594
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "start": 8.959,
+   "vo_end": 11.976,
+   "end": 12.176,
+   "vo": "That is five thousand nine hundred and forty days.",
+   "stress": "forty",
+   "words": [
+    {
+     "w": "That",
+     "start": 8.959,
+     "end": 9.188
+    },
+    {
+     "w": "is",
+     "start": 9.188,
+     "end": 9.416
+    },
+    {
+     "w": "five",
+     "start": 9.416,
+     "end": 9.807
+    },
+    {
+     "w": "thousand",
+     "start": 9.807,
+     "end": 10.198
+    },
+    {
+     "w": "nine",
+     "start": 10.198,
+     "end": 10.59
+    },
+    {
+     "w": "hundred",
+     "start": 10.59,
+     "end": 10.981
+    },
+    {
+     "w": "and",
+     "start": 10.981,
+     "end": 11.209
+    },
+    {
+     "w": "forty",
+     "start": 11.209,
+     "end": 11.601
+    },
+    {
+     "w": "days.",
+     "start": 11.601,
+     "end": 11.829
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "start": 12.176,
+   "vo_end": 15.709,
+   "end": 15.909,
+   "vo": "Then you move out. Fifteen days a year, for thirty years.",
+   "stress": "fifteen",
+   "words": [
+    {
+     "w": "Then",
+     "start": 12.176,
+     "end": 12.415
+    },
+    {
+     "w": "you",
+     "start": 12.415,
+     "end": 12.655
+    },
+    {
+     "w": "move",
+     "start": 12.655,
+     "end": 13.065
+    },
+    {
+     "w": "out.",
+     "start": 13.065,
+     "end": 13.305
+    },
+    {
+     "w": "Fifteen",
+     "start": 13.459,
+     "end": 13.87
+    },
+    {
+     "w": "days",
+     "start": 13.87,
+     "end": 14.109
+    },
+    {
+     "w": "a",
+     "start": 14.109,
+     "end": 14.349
+    },
+    {
+     "w": "year,",
+     "start": 14.349,
+     "end": 14.588
+    },
+    {
+     "w": "for",
+     "start": 14.665,
+     "end": 14.905
+    },
+    {
+     "w": "thirty",
+     "start": 14.905,
+     "end": 15.315
+    },
+    {
+     "w": "years.",
+     "start": 15.315,
+     "end": 15.555
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "start": 15.909,
+   "vo_end": 19.669,
+   "end": 20.169,
+   "vo": "So the day you leave home, ninety three percent is already gone.",
+   "stress": "ninety",
+   "words": [
+    {
+     "w": "So",
+     "start": 15.909,
+     "end": 16.11
+    },
+    {
+     "w": "the",
+     "start": 16.11,
+     "end": 16.311
+    },
+    {
+     "w": "day",
+     "start": 16.311,
+     "end": 16.513
+    },
+    {
+     "w": "you",
+     "start": 16.513,
+     "end": 16.714
+    },
+    {
+     "w": "leave",
+     "start": 16.714,
+     "end": 17.059
+    },
+    {
+     "w": "home,",
+     "start": 17.059,
+     "end": 17.404
+    },
+    {
+     "w": "ninety",
+     "start": 17.469,
+     "end": 17.958
+    },
+    {
+     "w": "three",
+     "start": 17.958,
+     "end": 18.159
+    },
+    {
+     "w": "percent",
+     "start": 18.159,
+     "end": 18.504
+    },
+    {
+     "w": "is",
+     "start": 18.504,
+     "end": 18.706
+    },
+    {
+     "w": "already",
+     "start": 18.706,
+     "end": 19.195
+    },
+    {
+     "w": "gone.",
+     "start": 19.195,
+     "end": 19.54
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "start": 20.169,
+   "vo_end": 21.238,
+   "end": 23.238,
+   "vo": "Call them today.",
+   "stress": "call",
+   "words": [
+    {
+     "w": "Call",
+     "start": 20.169,
+     "end": 20.414
+    },
+    {
+     "w": "them",
+     "start": 20.414,
+     "end": 20.66
+    },
+    {
+     "w": "today.",
+     "start": 20.66,
+     "end": 21.08
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,412 @@
+{
+ "video": {
+  "title_working": "Your days with your parents",
+  "duration_target_s": 27,
+  "wps": 2.8,
+  "archetype": "mechanism",
+  "question": "How much of your time with your parents is already gone when you leave home?",
+  "payoff": "About ninety three percent, under simple assumptions. So call them.",
+  "hook": {
+   "type": "you",
+   "frame0": "A full grid of dots under the words DAYS WITH MUM AND DAD",
+   "line": "You think you have lots of time with them."
+  },
+  "open_loops": [
+   {
+    "opened_beat": 1,
+    "paid_beat": 6
+   }
+  ],
+  "stage": {
+   "id": "grid",
+   "desc": "a wall of 6,390 dots, one per day",
+   "states": [
+    "blank",
+    "counted",
+    "filled",
+    "final",
+    "gone"
+   ]
+  },
+  "hero": {
+   "id": "grid",
+   "desc": "the dots",
+   "fixed_color": "hero"
+  },
+  "continuity": {
+   "primary": "stage",
+   "transitions": [
+    "cut"
+   ]
+  },
+  "color_script": [
+   {
+    "beats": [
+     1,
+     7
+    ],
+    "bg": "bg",
+    "mood": "calm to urgent"
+   }
+  ],
+  "ending": {
+   "type": "callback",
+   "echoes_beat": 1
+  },
+  "style": "night-vector",
+  "voice": {
+   "id": "am_michael",
+   "speed": 1.0
+  },
+  "ambience": [
+   {
+    "name": "pad-warm",
+    "from": 0,
+    "to": "end",
+    "db": -8,
+    "fade": 1.0
+   }
+  ]
+ },
+ "beats": [
+  {
+   "n": 1,
+   "role": "hook",
+   "vo": "You think you have lots of time with your parents.",
+   "stress": "lots",
+   "pause_after_s": 0.2,
+   "on_screen": "grid of grey dots, big title",
+   "change": "camera",
+   "change_desc": "slow push into the dots",
+   "state_before": "blank",
+   "state_after": "blank",
+   "camera": {
+    "verb": "push",
+    "target": "grid"
+   },
+   "persists": [
+    "grid"
+   ],
+   "transition_in": "none",
+   "text_overlay": null,
+   "sfx": [
+    {
+     "name": "thud",
+     "at": "start",
+     "db": -3,
+     "offset": 0
+    },
+    {
+     "name": "swish",
+     "at": "word:parents",
+     "db": -6,
+     "offset": 0
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "role": "setup",
+   "vo": "Here is every day you might get together.",
+   "stress": "every",
+   "pause_after_s": 0.2,
+   "on_screen": "dots light up in a fast wave, counter reads 6,390",
+   "change": "count",
+   "change_desc": "counter runs to 6,390 as dots flash",
+   "state_before": "blank",
+   "state_after": "counted",
+   "camera": {
+    "verb": "pull",
+    "target": "grid"
+   },
+   "persists": [
+    "grid"
+   ],
+   "transition_in": "cut",
+   "text_overlay": null,
+   "sfx": [
+    {
+     "name": "riser",
+     "at": "start",
+     "db": -8,
+     "offset": 0
+    },
+    {
+     "name": "ding",
+     "at": "word:day",
+     "db": -6,
+     "offset": 0
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "role": "mechanism",
+   "vo": "Say you see them most days until you turn eighteen.",
+   "stress": "eighteen",
+   "pause_after_s": 0.2,
+   "on_screen": "label: 330 days a year to age 18",
+   "change": "add",
+   "change_desc": "assumption card slides in",
+   "state_before": "counted",
+   "state_after": "counted",
+   "camera": {
+    "verb": "hold",
+    "target": "grid"
+   },
+   "persists": [
+    "grid"
+   ],
+   "transition_in": "cut",
+   "text_overlay": null,
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": "start",
+     "db": -5
+    },
+    {
+     "name": "tick",
+     "at": 1.031,
+     "db": -7
+    },
+    {
+     "name": "tick",
+     "at": 1.149,
+     "db": -7
+    },
+    {
+     "name": "tick",
+     "at": 1.268,
+     "db": -7
+    },
+    {
+     "name": "tick",
+     "at": 1.386,
+     "db": -7
+    },
+    {
+     "name": "tick",
+     "at": 1.505,
+     "db": -7
+    },
+    {
+     "name": "tick",
+     "at": 1.623,
+     "db": -7
+    },
+    {
+     "name": "tick",
+     "at": 1.741,
+     "db": -7
+    },
+    {
+     "name": "tick",
+     "at": 1.86,
+     "db": -7
+    },
+    {
+     "name": "tick",
+     "at": 1.978,
+     "db": -7
+    },
+    {
+     "name": "tick",
+     "at": 2.096,
+     "db": -7
+    },
+    {
+     "name": "tick",
+     "at": 2.215,
+     "db": -7
+    },
+    {
+     "name": "tick",
+     "at": 2.333,
+     "db": -7
+    },
+    {
+     "name": "tick",
+     "at": 2.452,
+     "db": -7
+    },
+    {
+     "name": "tick",
+     "at": 2.57,
+     "db": -7
+    },
+    {
+     "name": "tick",
+     "at": 2.688,
+     "db": -7
+    },
+    {
+     "name": "tick",
+     "at": 2.807,
+     "db": -7
+    },
+    {
+     "name": "tick",
+     "at": 2.925,
+     "db": -7
+    },
+    {
+     "name": "tick",
+     "at": 3.044,
+     "db": -7
+    },
+    {
+     "name": "pop",
+     "at": "stress",
+     "db": -4
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "role": "rung",
+   "vo": "That is five thousand nine hundred and forty days.",
+   "stress": "forty",
+   "pause_after_s": 0.2,
+   "on_screen": "orange fills the grid from the top, counter 5,940",
+   "change": "reveal",
+   "change_desc": "orange sweeps down the grid",
+   "state_before": "counted",
+   "state_after": "filled",
+   "camera": {
+    "verb": "hold",
+    "target": "grid"
+   },
+   "persists": [
+    "grid"
+   ],
+   "transition_in": "cut",
+   "text_overlay": null,
+   "sfx": [
+    {
+     "name": "riser",
+     "at": "start",
+     "db": -6,
+     "offset": 0
+    },
+    {
+     "name": "thud",
+     "at": "stress",
+     "db": -2,
+     "offset": 0
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "role": "rung",
+   "vo": "Then you move out. Fifteen days a year, for thirty years.",
+   "stress": "fifteen",
+   "pause_after_s": 0.2,
+   "on_screen": "card: 15 days a year; last rows light up teal: 450",
+   "change": "add",
+   "change_desc": "thin bright strip appears at the bottom",
+   "state_before": "filled",
+   "state_after": "final",
+   "camera": {
+    "verb": "push",
+    "target": "grid"
+   },
+   "persists": [
+    "grid"
+   ],
+   "transition_in": "cut",
+   "text_overlay": null,
+   "sfx": [
+    {
+     "name": "shutter",
+     "at": "word:out",
+     "db": -4,
+     "offset": 0
+    },
+    {
+     "name": "pop",
+     "at": "stress",
+     "db": -3,
+     "offset": 0
+    },
+    {
+     "name": "tick",
+     "at": "word:thirty",
+     "db": -5,
+     "offset": 0
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "role": "payoff",
+   "vo": "So the day you leave home, ninety three percent is already gone.",
+   "stress": "ninety",
+   "pause_after_s": 0.5,
+   "on_screen": "giant 93% slams in, orange dots turn dim",
+   "change": "state",
+   "change_desc": "93% slams, spent dots go dark",
+   "state_before": "final",
+   "state_after": "gone",
+   "camera": {
+    "verb": "kick",
+    "target": "grid"
+   },
+   "persists": [
+    "grid"
+   ],
+   "transition_in": "cut",
+   "text_overlay": null,
+   "sfx": [
+    {
+     "name": "riser",
+     "at": "start",
+     "db": -7,
+     "offset": 0
+    },
+    {
+     "name": "shutdown",
+     "at": "stress",
+     "db": -2,
+     "offset": 0
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "role": "button",
+   "vo": "Call them today.",
+   "stress": "call",
+   "pause_after_s": 1.2,
+   "on_screen": "only the small bright strip glows; phone icon; Call them today",
+   "change": "state",
+   "change_desc": "remaining dots pulse like a ringing phone",
+   "state_before": "gone",
+   "state_after": "gone",
+   "camera": {
+    "verb": "push",
+    "target": "grid"
+   },
+   "persists": [
+    "grid"
+   ],
+   "transition_in": "cut",
+   "text_overlay": null,
+   "sfx": [
+    {
+     "name": "ding",
+     "at": "stress",
+     "db": -3,
+     "offset": 0
+    },
+    {
+     "name": "power-up",
+     "at": "start",
+     "db": -10,
+     "offset": 0
+    }
+   ]
+  }
+ ]
+}
