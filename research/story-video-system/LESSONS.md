@@ -11,7 +11,7 @@ Updated 2027-01-01. "Verdict" lines are the user's reactions; the rest is our ow
 | Blocky characters | "not as good as the reel" | Same problem, smaller |
 | Dot-grid motion graphics | too many sounds, weak visuals | Effects on every beat; nothing to look at |
 | Papercraft "fold to the Moon" | in production | One material for everything gives instant style; renders take hours |
-| Ink engine (this one) | "using opus was the solution?" after the first character sheet | Style found first, then everything built from the same five drawing rules |
+| Ink engine (this one) | silent preview: "Yes, keep this look" | Style found first, then everything built from the same few drawing rules; voices still to be judged |
 
 ## Rules that held up
 1. **Find the style before the story.** Study the reference at full size and list what the *drawing* does. Here: line width

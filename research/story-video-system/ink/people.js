@@ -4,6 +4,10 @@ const ik = (S, H, a, b, bend) => { let dx = H[0] - S[0], dy = H[1] - S[1], d = M
 function tube(pts, ws) {
   const l = curve(pts.map((p) => p), false, 8), n = l.length, L = [], R = [];
   l.forEach((p, i) => { const a = l[Math.max(0, i - 1)], b = l[Math.min(n - 1, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u = i / (n - 1) * (ws.length - 1), k = Math.min(ws.length - 2, Math.floor(u)), w = mix(ws[k], ws[k + 1], u - k) / 2, nx = -(b[1] - a[1]) / d * w, ny = (b[0] - a[0]) / d * w; L.push([p[0] + nx, p[1] + ny]); R.push([p[0] - nx, p[1] - ny]); });
+
+  // on a tight bend the inner edge folds over itself: drop points that fall inside the tube
+  const half = (i) => { const u = i / (n - 1) * (ws.length - 1), k = Math.min(ws.length - 2, Math.floor(u)); return mix(ws[k], ws[k + 1], u - k) / 2; }, keep = (e) => e.filter((p) => !l.some((q, j) => Math.hypot(p[0] - q[0], p[1] - q[1]) < half(j) * 0.97));
+  const KL = keep(L), KR = keep(R); L.length = R.length = 0; L.push(...KL); R.push(...KR);
   const p0 = l[0], p1 = l[Math.min(2, n - 1)], d = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) || 1, w = ws[0] / 2, ux = (p0[0] - p1[0]) / d * w, uy = (p0[1] - p1[1]) / d * w, cap = []; for (let i = 1; i < 8; i++) { const a = -1.5708 + i * 0.3927; cap.push([p0[0] + ux * Math.cos(a) + uy * Math.sin(a), p0[1] + uy * Math.cos(a) - ux * Math.sin(a)]); } return L.concat(R.reverse(), cap);
 }
 const scallop = (x, y, rx, ry, k, bump, a0 = 0, seed = 1) => { const p = []; for (let i = 0; i < k; i++) { const a = a0 + i / k * 6.2832, r = 1 + 0.07 * noise(i * 1.7, seed), q = (u, o) => { const b = a + u * 6.2832 / k; return [x + Math.cos(b) * (rx + bump * o) * r, y + Math.sin(b) * (ry + bump * o) * r]; }; p.push([...q(0, 0), 1], q(0.14, 0.72), q(0.5, 1.12), q(0.86, 0.72)); } return p; };
