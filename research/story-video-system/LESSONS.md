@@ -39,6 +39,10 @@ Updated 2027-01-01. "Verdict" lines are the user's reactions; the rest is our ow
 - Voice design tends to come out higher than asked. Check the pitch in Hz; a slower playback gives an older, bigger voice.
 - A GPU job can sit behind other jobs (two at a time on Kaggle). Queue voices first.
 
+- A fresh reviewer beats self-review. The first ink-critic run found three real faults we had missed: the captain looked smug on
+  the line where he should look beaten, falling coins covered the chalkboard title, and the coin texture had a visible seam.
+- The punchline needs its own close-up, and the face must show the opposite of the earlier confidence.
+
 ## Towards the kit
 - Skills: style study, ink engine, story beats, voices and sound, review loop.
 - Agents: a frame critic that compares contact sheets with the reference and returns three ranked faults
