@@ -54,7 +54,7 @@ def setup():
         for d in prefs.devices:
             d.use = d.type != "CPU"
         c.device = "GPU"
-        c.denoiser = "OPTIX" if prefs.compute_device_type == "OPTIX" else "OPENIMAGEDENOISE"
+        c.denoiser = "OPENIMAGEDENOISE"  # the OptiX denoiser cannot start inside Kaggle containers
     sc.render.resolution_x, sc.render.resolution_y = (int(v) for v in args.size.split("x"))
     sc.render.use_persistent_data = True
     sc.view_settings.view_transform = "AgX"
