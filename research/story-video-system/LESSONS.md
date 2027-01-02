@@ -12,8 +12,7 @@ Updated 2027-01-01. "Verdict" lines are the user's reactions; the rest is our ow
 | Dot-grid motion graphics | too many sounds, weak visuals | Effects on every beat; nothing to look at |
 | Papercraft "fold to the Moon" | finished, verdict pending | One material for everything gives instant style; 942 frames took about five hours on two free GPUs |
 | Ink engine (this one) | silent preview: "Yes, keep this look" | Style found first, then everything built from the same few drawing rules; voices still to be judged |
-
-| Style samples: collage and flat vector of the same 10 s | verdict pending (the ink look was liked) | One puppet and one timing, three painters: a style can be compared in minutes |
+| Style samples: collage and flat vector of the same 10 s | collage: "also a good style", kept for another channel; no verdict on flat | One puppet and one timing, three painters: a style can be compared in minutes |
 
 ## Rules that held up
 1. **Find the style before the story.** Study the reference at full size and list what the *drawing* does. Here: line width
