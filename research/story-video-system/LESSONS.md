@@ -13,6 +13,8 @@ Updated 2027-01-01. "Verdict" lines are the user's reactions; the rest is our ow
 | Papercraft "fold to the Moon" | finished, verdict pending | One material for everything gives instant style; 942 frames took about five hours on two free GPUs |
 | Ink engine (this one) | silent preview: "Yes, keep this look" | Style found first, then everything built from the same few drawing rules; voices still to be judged |
 
+| Style samples: collage and flat vector of the same 10 s | verdict pending (the ink look was liked) | One puppet and one timing, three painters: a style can be compared in minutes |
+
 ## Rules that held up
 1. **Find the style before the story.** Study the reference at full size and list what the *drawing* does. Here: line width
    varies, shade is hatching on one side, the hero is flat colour, the world is muted, every frame is crowded.
@@ -28,6 +30,10 @@ Updated 2027-01-01. "Verdict" lines are the user's reactions; the rest is our ow
 10. **Look at contact sheets, name the three weakest things, fix them, repeat.** Automatic checks only catch breakage.
 11. **Original cast and voices.** Borrow craft from a reference, never its characters, setting or voice recordings. Voices are
     designed from written descriptions.
+
+12. **Test a style on one 10-second scene with the final sound** before building a video in it.
+13. **Real pictures add detail code cannot.** Museum open-access collections give public-domain photos and prints: check the
+    public-domain flag per picture, keep a credits file, and use places and objects, not photos of real people.
 
 ## Mistakes worth a check
 - Props in front of faces (lamp post over the hero's face).
