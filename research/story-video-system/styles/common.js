@@ -5,7 +5,7 @@ const back = (u) => { u = clamp(u); return 1 + 2.4 * (u - 1) ** 3 + 1.4 * (u - 1
 const track = (t, k) => { let v = k[0][1]; for (let i = 1; i < k.length; i++) { const [a, x] = k[i - 1], [b, y] = k[i]; if (t >= b) v = y; else { if (t > a) v = mix(x, y, ease((t - a) / (b - a))); break; } } return v; };
 const camera = (x, y, z, fn, r = 0) => { c.save(); c.translate(W / 2, H / 2); c.rotate(r); c.scale(z, z); c.translate(-x, -y); fn(); c.restore(); };
 const IMG = {}; // pictures from assets.js
-const load = async () => { for (const k in (typeof ASSETS === "undefined" ? {} : ASSETS)) { if (k === "font") { const f = new FontFace("Cut", `url(${ASSETS[k]})`); document.fonts.add(await f.load()); continue; } const i = new Image(); i.src = ASSETS[k]; await i.decode(); IMG[k] = i; } };
+const load = async () => { for (const k in (typeof ASSETS === "undefined" ? {} : ASSETS)) { if (k === "font") { const f = new FontFace("Cut", `url(${ASSETS[k]})`); document.fonts.add(await f.load()); continue; } const i = new Image(); i.src = ASSETS[k]; await i.decode(); IMG[k] = i; } for (const k in (typeof FONTS === "undefined" ? {} : FONTS)) { const f = new FontFace(k, `url(${FONTS[k]})`); document.fonts.add(await f.load()); } };
 const money = (n) => "$" + (Math.floor(n) / 100).toLocaleString("en-US", { minimumFractionDigits: 2 });
 // spoken moments in the sample: the opening (0 to 5.11) and day thirty (5.11 to 9.8)
 const SAY = { pip: 1.17, one: 2.25, terrible: 3.69, day: 5.8, more: 6.47, million: 7.33, pennies: 8.44 }, CUT = 5.113, END = 9.79;

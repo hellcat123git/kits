@@ -13,6 +13,7 @@ Updated 2027-01-01. "Verdict" lines are the user's reactions; the rest is our ow
 | Papercraft "fold to the Moon" | finished, verdict pending | One material for everything gives instant style; 942 frames took about five hours on two free GPUs |
 | Ink engine (this one) | silent preview: "Yes, keep this look" | Style found first, then everything built from the same few drawing rules; voices still to be judged |
 | Style samples: collage and flat vector of the same 10 s | collage: "also a good style", kept for another channel; no verdict on flat | One puppet and one timing, three painters: a style can be compared in minutes |
+| Style samples: comic book, paper theatre, pixel art | verdict pending | Each look needs its own staging (panels, a stage, a game screen), not only new paint |
 
 ## Rules that held up
 1. **Find the style before the story.** Study the reference at full size and list what the *drawing* does. Here: line width
@@ -33,6 +34,9 @@ Updated 2027-01-01. "Verdict" lines are the user's reactions; the rest is our ow
 12. **Test a style on one 10-second scene with the final sound** before building a video in it.
 13. **Real pictures add detail code cannot.** Museum open-access collections give public-domain photos and prints: check the
     public-domain flag per picture, keep a credits file, and use places and objects, not photos of real people.
+14. **Stage the scene in the style's own language.** A comic tells it in panels and captions, a theatre with curtains and
+    strings, a game with a score counter and text boxes. Repainting the same shot is not enough.
+15. **Text boxes must not cover the face.** The joke is in the expression; check every still with text on it.
 
 ## Mistakes worth a check
 - Props in front of faces (lamp post over the hero's face).

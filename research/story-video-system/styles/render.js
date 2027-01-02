@@ -1,4 +1,4 @@
-// node render.js <collage|flat> <out dir> [t1,t2,...]   WORKERS=n
+// node render.js <collage|flat|comic|theatre|pixel> <out dir> [t1,t2,...]   WORKERS=n
 const { chromium } = require("playwright"), fs = require("fs"), path = require("path");
 (async () => { const [style, out, stills] = process.argv.slice(2), N = +process.env.WORKERS || 3, fps = 24; fs.mkdirSync(out, { recursive: true });
   const times = stills ? stills.split(",").map(Number) : Array.from({ length: Math.round(9.79 * fps) }, (_, i) => i / fps);
